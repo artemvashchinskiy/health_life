@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЩО МИ ЇМО — Правда яку ховають</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@400;700;900&family=Literata:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8352A;
+    --orange: #F97316;
+    --yellow: #FACC15;
+    --green: #22C55E;
+    --teal: #14B8A6;
+    --white: #F5F0E8;
+    --off: #C8C2B4;
+    --muted: #7A7468;
+    --bg: #0E0D0B;
+    --bg2: #161410;
+    --bg3: #1E1C18;
+    --border: rgba(245,240,232,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(232,53,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(249,115,22,0.07) 0%, transparent 60%);
+  }
+
+  .hero-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 25vw, 280px);
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232,53,42,0.2);
+    position: absolute;
+    top: 1rem;
+    right: -1rem;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero-kicker {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--red);
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 120px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+
+  .hero-title span { color: var(--red); }
+
+  .hero-deck {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.6;
+    color: var(--off);
+    max-width: 600px;
+    margin-top: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    border-left: 2px solid var(--red);
+    padding-left: 1rem;
+  }
+
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--red);
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+  }
+
+  .scroll-hint {
+    margin-top: 3rem;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* SPECTRUM BAR */
+  .spectrum-section {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spectrum-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .spectrum-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #E8352A 0%, #F97316 25%, #FACC15 50%, #22C55E 75%, #14B8A6 100%);
+    margin-bottom: 1rem;
+  }
+
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .badge-deadly { background: rgba(232,53,42,0.15); color: var(--red); border: 1px solid rgba(232,53,42,0.3); }
+  .badge-danger { background: rgba(249,115,22,0.12); color: var(--orange); border: 1px solid rgba(249,115,22,0.25); }
+  .badge-relative { background: rgba(250,204,21,0.1); color: var(--yellow); border: 1px solid rgba(250,204,21,0.2); }
+  .badge-safe { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+  .badge-healthy { background: rgba(20,184,166,0.1); color: var(--teal); border: 1px solid rgba(20,184,166,0.2); }
+  .badge-special { background: rgba(232,53,42,0.2); color: #FF6B5E; border: 1px solid rgba(232,53,42,0.4); }
+  .badge-villain { background: rgba(245,240,232,0.05); color: var(--off); border: 1px solid var(--border); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title .accent-red { color: var(--red); }
+  .section-title .accent-orange { color: var(--orange); }
+  .section-title .accent-yellow { color: var(--yellow); }
+  .section-title .accent-green { color: var(--green); }
+  .section-title .accent-teal { color: var(--teal); }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--off);
+    font-weight: 300;
+  }
+
+  .body-text p { margin-bottom: 1rem; }
+  .body-text p:last-child { margin-bottom: 0; }
+  .body-text strong { color: var(--white); font-weight: 600; }
+
+  .pull-quote {
+    font-family: 'Literata', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--white);
+    border-left: 3px solid var(--red);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(232,53,42,0.04);
+  }
+
+  .pull-quote.green { border-color: var(--green); background: rgba(34,197,94,0.04); }
+  .pull-quote.teal { border-color: var(--teal); background: rgba(20,184,166,0.04); }
+  .pull-quote.orange { border-color: var(--orange); background: rgba(249,115,22,0.04); }
+
+  /* PILLS */
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+  }
+
+  .pill {
+    padding: 5px 14px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-family: 'Literata', serif;
+    font-weight: 400;
+    border: 1px solid;
+    transition: background 0.2s;
+  }
+
+  .pill-red { border-color: rgba(232,53,42,0.4); color: #FF6B5E; }
+  .pill-red:hover { background: rgba(232,53,42,0.1); }
+  .pill-orange { border-color: rgba(249,115,22,0.4); color: var(--orange); }
+  .pill-orange:hover { background: rgba(249,115,22,0.1); }
+  .pill-yellow { border-color: rgba(250,204,21,0.35); color: var(--yellow); }
+  .pill-yellow:hover { background: rgba(250,204,21,0.08); }
+  .pill-green { border-color: rgba(34,197,94,0.35); color: var(--green); }
+  .pill-green:hover { background: rgba(34,197,94,0.08); }
+  .pill-teal { border-color: rgba(20,184,166,0.35); color: var(--teal); }
+  .pill-teal:hover { background: rgba(20,184,166,0.08); }
+
+  /* STAT CARDS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+
+  .stat-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+    font-family: 'Literata', serif;
+    font-weight: 300;
+  }
+
+  .num-red { color: var(--red); }
+  .num-orange { color: var(--orange); }
+  .num-green { color: var(--green); }
+  .num-teal { color: var(--teal); }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+
+  .mini-card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--off);
+    margin-bottom: 0.75rem;
+  }
+
+  .mini-card-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* VILLAIN BLOCK */
+  .villain-block {
+    background: var(--bg2);
+    border: 1px solid rgba(245,240,232,0.12);
+    border-left: 4px solid var(--white);
+    border-radius: 0 4px 4px 0;
+    padding: 2rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .villain-block .body-text { color: var(--off); }
+
+  /* SPECIAL: YOUTH SECTION */
+  .youth-section {
+    background: linear-gradient(135deg, rgba(232,53,42,0.06) 0%, transparent 60%);
+    border: 1px solid rgba(232,53,42,0.2);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    margin: 2rem 0;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 5rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(232,53,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 9vw, 90px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title span { color: var(--red); }
+
+  .cta-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--off);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 2px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+  .btn-primary:hover { background: #c42d22; border-color: #c42d22; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(245,240,232,0.3);
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(245,240,232,0.05); }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,13,11,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* WARNBOX */
+  .warn-box {
+    border: 1px solid rgba(250,204,21,0.25);
+    background: rgba(250,204,21,0.04);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--off);
+  }
+  .warn-box strong { color: var(--yellow); }
+
+  /* ENERGY SPECIAL */
+  .energy-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .energy-bar:last-child { border-bottom: none; }
+
+  .energy-bar-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .energy-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .energy-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .energy-bar-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--red);
+    width: 60px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SECTION BIG NUMBER */
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245,240,232,0.05);
+    position: absolute;
+    right: -20px;
+    top: 2rem;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* SHARE BOX */
+  .share-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .share-box p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .btn-copy {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid rgba(245,240,232,0.2);
+    background: transparent;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+  .btn-copy:hover { background: rgba(245,240,232,0.08); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">їжа<span>.</span>правда</div>
+  <ul class="nav-links">
+    <li><a href="#deadly">Смертельно</a></li>
+    <li><a href="#chips">Чіпси/Енерго</a></li>
+    <li><a href="#safe">Безпечно</a></li>
+    <li><a href="#healthy">Корисно</a></li>
+    <li><a href="#villain">Хто стоїть</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-number">X</div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-kicker">Харчова безпека · Спецрепортаж 2024</div>
+    <h1 class="hero-title">ЩО МИ<br><span>КЛАДЕМО</span><br>У РОТ</h1>
+    <p class="hero-deck">Правда про те, що нас вбиває повільно і легально — від копченої ковбаси до банки Monster Energy. Факти, які ніхто не виносить на упаковку.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">18%</div>
+        <div class="hero-stat-label">зростання ризику раку від 100г переробленого м'яса щодня</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">×500</div>
+        <div class="hero-stat-label">перевищення норми акриламіду в чіпсах відносно питної води</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">директорів харчових корпорацій у тюрмі</div>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; гортай вниз</div>
+  </div>
+</section>
+
+<!-- SPECTRUM -->
+<div class="container">
+  <div class="spectrum-section">
+    <div class="spectrum-label">Шкала небезпечності</div>
+    <div class="spectrum-bar"></div>
+    <div class="spectrum-labels">
+      <span style="color:var(--red)">Смертельно</span>
+      <span style="color:var(--orange)">Небезпечно</span>
+      <span style="color:var(--yellow)">Відносно</span>
+      <span style="color:var(--green)">Безпечно</span>
+      <span style="color:var(--teal)">Корисно</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: DEADLY -->
+<div class="container" id="deadly">
+  <section class="section fade-in">
+    <div class="section-num">1</div>
+    <div class="section-badge badge-deadly">&#9888; Смертельно небезпечно</div>
+    <h2 class="section-title">КОПЧЕНЕ<br>В'ЯЛЕНЕ<br><span class="accent-red">ЗІПСОВАНЕ</span></h2>
+
+    <div class="body-text">
+      <p>Це найтемніший кут харчового спектру. Копчені та в'ялені продукти містять <strong>нітрозаміни</strong> — сполуки, що утворюються при взаємодії нітритів із білком під час термообробки. ВООЗ класифікує оброблене м'ясо як <strong>канцероген першої групи</strong> — тієї самої, що й тютюн та азбест.</p>
+      <p>Окремо варто говорити про зіпсовані продукти. Бактерія <em>Clostridium botulinum</em> виробляє <strong>один з найсильніших токсинів на Землі</strong>. Домашні консерви, здуті банки, риба сумнівного походження — все це потенційна смерть у красивій упаковці. Жодного смаку, запаху, кольору — ботулотоксин не видає себе нічим.</p>
+      <p>Промислове копчення з <strong>рідким димом</strong> — окрема катастрофа. Замість натурального диму використовують хімічні концентрати з поліциклічними ароматичними вуглеводнями (ПАВ). Та сама «копчена» скоринка на ковбасі за 80 гривень — це просто хімія, нанесена пензликом.</p>
+    </div>
+
+    <div class="pull-quote">«100 грамів переробленого м'яса на день підвищують ризик раку кишківника на 18%» — Міжнародне агентство з вивчення раку (IARC), 2015</div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-card-num num-red">Гр. 1</div>
+        <div class="stat-card-label">Клас канцерогенності оброблених м'ясних виробів за ВООЗ — той самий, що й тютюн</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num num-red">34 г</div>
+        <div class="stat-card-label">Стільки нітриту натрію у кілограмі промислової ковбаси — смертельна доза для дитини при прямому вживанні</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num num-red">1 мкг</div>
+        <div class="stat-card-label">Смертельна доза ботулотоксину для людини вагою 70 кг — менше піщинки</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>А як же домашнє сало на дровах?</strong> Натуральне копчення на дровах справді не містить хімічних прискорювачів. Але нітрозаміни утворюються при будь-якому копченні — просто в меншій кількості. Раз на місяць — не вирок. Щодня — інша розмова.
+    </div>
+
+    <div class="pill-list">
+      <span class="pill pill-red">Ковбаса варено-копчена</span>
+      <span class="pill pill-red">Сало гарячого копчення</span>
+      <span class="pill pill-red">В'ялена риба</span>
+      <span class="pill pill-red">Бекон промисловий</span>
+      <span class="pill pill-red">Домашні консерви</span>
+      <span class="pill pill-red">Сосиски з нітритами</span>
+      <span class="pill pill-red">Шинка промислова</span>
+      <span class="pill pill-red">М'ясо з рідким димом</span>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION: CHIPS & ENERGY -->
+<div style="background: linear-gradient(180deg, transparent, rgba(232,53,42,0.04) 20%, rgba(232,53,42,0.04) 80%, transparent); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+<div class="container" id="chips">
+  <section class="section fade-in">
+    <div class="section-badge badge-special">&#9889; Окрема тема · Отрута для молоді</div>
+    <h2 class="section-title">ЧІПСИ<br><span class="accent-red">&</span><br>ЕНЕРГЕТИКИ</h2>
+
+    <div class="body-text">
+      <p>Є категорія продуктів, яку варто виділити окремо — не тому що вона гірша за копчену ковбасу, а тому що <strong>її жертви молодші, і ніхто не попереджає їх достатньо голосно</strong>. Ці продукти спроектовані для підлітків — в маркетинговому, нейробіологічному і токсикологічному сенсах одночасно.</p>
+    </div>
+
+    <div class="pull-quote">Чіпси не просто шкідливі — вони спроектовані так, щоб ти не міг зупинитися. Це не слабкість волі. Це інженерія залежності.</div>
+
+    <div class="body-text">
+      <p><strong>Акриламід:</strong> коли крохмаль нагрівають вище 120°C — картоплю смажать, зерно печуть — утворюється акриламід. Це нейротоксин і ймовірний канцероген (група 2A за IARC). У чіпсах його концентрація в <strong>сотні разів перевищує норму для питної води</strong>.</p>
+      <p>Але акриламід — лише початок. Далі: пальмова олія для смаження (трансжири після нагрівання), глутамат натрію і підсилювачі смаку, що буквально <strong>вимикають сигнал насичення</strong>, штучні барвники, сіль у кількостях що б'є по нирках. Пачка чіпсів — це коктейль із 15–20 добавок, більшість з яких не існує в природі.</p>
+      <p>Найгірше — вони <strong>спроектовані так, щоб ти не міг зупинитися</strong>. Це не метафора, це нейробіологія: поєднання солі, жиру і хрускоту активує дофамінову систему так само, як наркотики. Харчові технологи отримують зарплату за те, щоб знайти «блаженну точку» — комбінацію що максимізує споживання.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-card-num num-red">×500</div>
+        <div class="stat-card-label">перевищення норми акриламіду в чіпсах відносно питної води</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num num-red">0</div>
+        <div class="stat-card-label">поживних речовин на пачку — лише порожні калорії та хімія</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num num-red">40%</div>
+        <div class="stat-card-label">підлітків їдять чіпси щодня або через день (дані опитувань)</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; margin-bottom: 1rem;">
+      <div class="section-badge badge-special" style="margin-bottom:1.25rem;">&#9889; Енергетики: серце у 16 років</div>
+    </div>
+
+    <div class="body-text">
+      <p>Банка популярного енергетика містить <strong>80–160 мг кофеїну</strong> — це 1–2 чашки еспресо. Але підліток з масою тіла 50 кг отримує ту саму дозу, що й дорослий 80-кілограмовий чоловік. Плюс таурин, плюс гуарана (теж кофеїн), плюс цукор — <strong>27 грамів в одній банці</strong>.</p>
+      <p><strong>Серце підлітка ще формується.</strong> Документально зафіксовані випадки серцевої аритмії, тахікардії і навіть зупинки серця у молодих людей після кількох банок енергетика. У США і ЄС є офіційні попередження педіатрів. В Україні — рекламні банери на кожному кутку і продаж без обмежень.</p>
+      <p>Коктейль <strong>«енергетик + алкоголь»</strong> — окрема катастрофа: кофеїн маскує відчуття сп'яніння, людина п'є більше і не відчуває меж. Цей мікс офіційно заборонений у кількох країнах.</p>
+    </div>
+
+    <!-- ENERGY BARS -->
+    <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem; margin: 1.5rem 0;" id="energy-bars">
+      <div style="font-family:'Unbounded',sans-serif; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:1.25rem;">Склад однієї банки Red Bull 250мл</div>
+      <div class="energy-bar">
+        <div class="energy-bar-label">Кофеїн</div>
+        <div class="energy-bar-track"><div class="energy-bar-fill" style="width:0%; background:var(--red);" data-width="80%"></div></div>
+        <div class="energy-bar-val">80мг</div>
+      </div>
+      <div class="energy-bar">
+        <div class="energy-bar-label">Цукор</div>
+        <div class="energy-bar-track"><div class="energy-bar-fill" style="width:0%; background:var(--orange);" data-width="90%"></div></div>
+        <div class="energy-bar-val">27г</div>
+      </div>
+      <div class="energy-bar">
+        <div class="energy-bar-label">Таурин</div>
+        <div class="energy-bar-track"><div class="energy-bar-fill" style="width:0%; background:#A78BFA;" data-width="100%"></div></div>
+        <div class="energy-bar-val">1000мг</div>
+      </div>
+      <div class="energy-bar">
+        <div class="energy-bar-label">Норма B3</div>
+        <div class="energy-bar-track"><div class="energy-bar-fill" style="width:0%; background:var(--yellow);" data-width="110%"></div></div>
+        <div class="energy-bar-val">100%+</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Що всередині банки</div>
+        <div class="mini-card-body">Кофеїн, таурин, гуарана, глюкуронолактон, вітаміни групи B у мегадозах, барвники, підсилювачі смаку, цукор або аспартам. Жоден з цих інгредієнтів не досліджений у довгостроковій перспективі для підлітків.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Симптоми передозу</div>
+        <div class="mini-card-body">Тремтіння рук, прискорене серцебиття, тривожність, безсоння, головний біль, підвищений тиск. При регулярному вживанні — залежність від кофеїну і синдром відміни.</div>
+      </div>
+    </div>
+
+    <div class="body-text" style="margin-top:1.5rem;">
+      <p>Monster Energy, Red Bull, Burn — це не харчові компанії. Це <strong>маркетингові машини</strong>, що використовують спорт, ігри, музику і стрімерів щоб вбудуватись у ідентичність підлітка. Логотип на джерсі кіберспортиста — це не реклама, це асоціація продукту зі статусом і крутістю.</p>
+      <p>Реклама енергетиків в Україні не має жодних обмежень за віком. Продаж — теж. У <strong>Великобританії з 2023 року</strong> заборонено продавати енергетики дітям до 16 років. В Україні подібні законопроєкти не виходять з комітетів — лобі працює.</p>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill pill-red">Monster Energy</span>
+      <span class="pill pill-red">Red Bull</span>
+      <span class="pill pill-red">Burn</span>
+      <span class="pill pill-red">Lay's усі смаки</span>
+      <span class="pill pill-red">Pringles</span>
+      <span class="pill pill-red">Doritos</span>
+      <span class="pill pill-red">Cheetos</span>
+      <span class="pill pill-red">Енергетик + алкоголь</span>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- SECTION 2: DANGEROUS -->
+<div class="container">
+  <section class="section fade-in">
+    <div class="section-badge badge-danger">&#9888; Небезпечно</div>
+    <h2 class="section-title">ТРАНСЖИРИ<br>І <span class="accent-orange">НАДМІРНИЙ</span><br>ЦУКОР</h2>
+
+    <div class="body-text">
+      <p>Трансжири — це промислово гідрогенізовані рослинні олії, що стали основою маргаринів, кексів та фастфуду у XX столітті. Вони підвищують «поганий» холестерин (LDL), знижують «хороший» (HDL) і провокують <strong>системне запалення</strong>. Данія заборонила їх ще у 2003 році; Україна досі ні.</p>
+      <p>Рафінований цукор у великих дозах запускає каскад: стрибки інсуліну → резистентність → переддіабет → <strong>діабет 2 типу</strong>. Окремо: фруктозний кукурудзяний сироп (HFCS), яким переповнені дешеві солодощі — він метаболізується виключно печінкою і прямо пов'язаний з жировим гепатозом.</p>
+      <p>У 1967 році <strong>цукрова індустрія заплатила гарвардським вченим</strong> за публікації, що знімали провину з цукру і перекладали її на жири. Це задокументовано. Це змінило харчову науку на покоління вперед — і саме тому ми досі боїмося масла більше, ніж Coca-Cola.</p>
+    </div>
+
+    <div class="pull-quote orange">«У 1967 цукрова індустрія заплатила гарвардським вченим щоб перекласти провину на жири. Ми харчувалися за брехливою наукою 50 років.»</div>
+
+    <div class="pill-list">
+      <span class="pill pill-orange">Маргарин</span>
+      <span class="pill pill-orange">Печиво промислове</span>
+      <span class="pill pill-orange">Солодкі газовані напої</span>
+      <span class="pill pill-orange">Шоколадні батончики дешеві</span>
+      <span class="pill pill-orange">Крекери в глазурі</span>
+      <span class="pill pill-orange">Фастфуд картопля-фрі</span>
+      <span class="pill pill-orange">Пончики</span>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RELATIVELY -->
+  <section class="section fade-in">
+    <div class="section-badge badge-relative">&#9679; Відносно небезпечно</div>
+    <h2 class="section-title">В МІРУ<br><span class="accent-yellow">ШКІДЛИВЕ</span><br>АЛЕ ЗВИЧНЕ</h2>
+
+    <div class="body-text">
+      <p>Алкоголь у будь-якій кількості є канцерогеном — але помірне вживання червоного вина давно стало культурною нормою. Білий хліб, шліфований рис, картопляне пюре — це <strong>порожні калорії</strong> з високим глікемічним індексом, що не вбивають одразу, але поступово виснажують метаболізм.</p>
+      <p>Сіль у надмірній кількості — провокатор гіпертонії. Червоне м'ясо (без копчення і нітритів) входить у цю категорію: 2–3 порції на тиждень — ще не вирок, <strong>щоденне вживання — вже ризик</strong>. Смажене у фритюрі переробляє навіть хорошу олію в токсини при повторному нагріванні.</p>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill pill-yellow">Алкоголь</span>
+      <span class="pill pill-yellow">Білий хліб</span>
+      <span class="pill pill-yellow">Червоне м'ясо часто</span>
+      <span class="pill pill-yellow">Надмірна сіль</span>
+      <span class="pill pill-yellow">Смажене у фритюрі</span>
+      <span class="pill pill-yellow">Консервовані соки</span>
+      <span class="pill pill-yellow">Плавлений сир</span>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SAFE -->
+  <section class="section fade-in" id="safe">
+    <div class="section-badge badge-safe">&#10003; Безпечно</div>
+    <h2 class="section-title">НЕЙТРАЛЬНЕ<br><span class="accent-green">ХАРЧУВАННЯ</span></h2>
+
+    <div class="body-text">
+      <p>Більшість звичайних необроблених продуктів — безпечні. Варена курятина, яйця в розумних кількостях, макарони з твердих сортів пшениці, натуральний сир (не плавлений), кисломолочні продукти без надміру цукру. Це не суперфуди, але і не загроза.</p>
+      <p>Картопля у вареному вигляді (не фрі, не чіпси) — також безпечна. <strong>Натуральне вершкове масло</strong> у невеликих кількостях краще за будь-який маргарин — це не парадокс, це наука останнього десятиліття, яка реабілітувала насичені жири.</p>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill pill-green">Варена птиця</span>
+      <span class="pill pill-green">Яйця (до 2 на день)</span>
+      <span class="pill pill-green">Натуральний сир</span>
+      <span class="pill pill-green">Кефір, йогурт без цукру</span>
+      <span class="pill pill-green">Паста з твердої пшениці</span>
+      <span class="pill pill-green">Варена картопля</span>
+      <span class="pill pill-green">Вершкове масло помірно</span>
+      <span class="pill pill-green">Каша гречана, вівсяна</span>
+    </div>
+  </section>
+
+  <!-- SECTION 5: HEALTHY -->
+  <section class="section fade-in" id="healthy">
+    <div class="section-badge badge-healthy">&#9733; Корисно</div>
+    <h2 class="section-title">ЇЖА<br>ЯК <span class="accent-teal">ЛІКИ</span></h2>
+
+    <div class="body-text">
+      <p>Середземноморська дієта — <strong>найдослідженіша модель харчування</strong> з доведеним зниженням смертності від серцево-судинних захворювань. Її основа: оливкова олія першого холодного відтиску, жирна морська риба (сардини, скумбрія, оселедець), бобові, горіхи та насіння.</p>
+      <p>Овочі та фрукти різних кольорів — це антиоксиданти, клітковина та фітонутрієнти. <strong>Куркума (куркумін), чорниця, темний шоколад від 70%, зелений чай</strong> — все це має доведений протизапальний ефект у клінічних дослідженнях, а не у рекламних буклетах.</p>
+      <p>Ферментовані продукти — <strong>квашена капуста, кімчі, натуральний кефір</strong> — відновлюють мікробіом кишківника. Мікробіом — це не модне слово, це 70% імунної системи і прямий вплив на психічне здоров'я через вісь «кишківник-мозок».</p>
+      <p>Волоські горіхи мають найкращий профіль омега-3 серед рослинних продуктів. Авокадо — це мононенасичені жири й калій. Лосось дикого вилову — найконцентрованіше джерело EPA і DHA для мозку.</p>
+    </div>
+
+    <div class="pull-quote teal">«Нехай їжа буде твоїм ліком, а ліки — твоєю їжею» — Гіппократ казав це 2500 років тому. Фармацевтична індустрія дуже рада що ми забули.</div>
+
+    <div class="pill-list">
+      <span class="pill pill-teal">Оливкова олія extra virgin</span>
+      <span class="pill pill-teal">Скумбрія, сардини</span>
+      <span class="pill pill-teal">Лосось дикий</span>
+      <span class="pill pill-teal">Чорниця, малина</span>
+      <span class="pill pill-teal">Броколі, шпинат</span>
+      <span class="pill pill-teal">Волоські горіхи</span>
+      <span class="pill pill-teal">Сочевиця, нут</span>
+      <span class="pill pill-teal">Куркума</span>
+      <span class="pill pill-teal">Зелений чай</span>
+      <span class="pill pill-teal">Темний шоколад 70%+</span>
+      <span class="pill pill-teal">Квашена капуста</span>
+      <span class="pill pill-teal">Авокадо</span>
+      <span class="pill pill-teal">Часник</span>
+      <span class="pill pill-teal">Імбир</span>
+    </div>
+  </section>
+
+  <!-- SECTION 6: VILLAIN -->
+  <section class="section fade-in" id="villain">
+    <div class="section-badge badge-villain">&#9760; Хто за цим стоїть</div>
+    <h2 class="section-title">ХАРЧОВА<br>ІНДУСТРІЯ:<br><span class="accent-red">ЛЕГАЛЬНИЙ</span><br>ТИХИЙ ГЕНОЦИД</h2>
+
+    <div class="body-text">
+      <p>Транснаціональні корпорації — <strong>Nestlé, Mondelēz, Unilever, Philip Morris</strong> (так, вони тепер і у харчовому секторі) — витрачають мільярди на те, щоб вчені сумнівалися там, де вони вже не сумніваються. Стратегія запозичена у тютюнових компаній: фінансування «незалежних» досліджень, лобіювання у регуляторних органах, просування термінів на кшталт «збалансоване харчування» — щоб зняти відповідальність з продукту і перекласти її на споживача.</p>
+      <p>У 1967 році <strong>цукрова індустрія заплатила гарвардським вченим</strong> за публікації, що знімали провину з цукру і перекладали її на жири. Це задокументовано у внутрішній переписці, розсекреченій у 2016 році. Це змінило харчову науку на покоління вперед — і саме тому кілька поколінь людей їли нежирне і повнішали від цукру.</p>
+      <p>Харчові лобісти у парламентах блокують маркування. <strong>«Світлофорне» маркування</strong> — де червоний колір означає шкідливий продукт — було заблоковане у ЄС у тому числі завдяки тиску харчового лобі. Замість нього впроваджена система «Nutri-Score», яку виробники активно маніпулюють складом для отримання вищої оцінки.</p>
+    </div>
+
+    <div class="villain-block">
+      <div class="body-text">
+        <p><strong>Ніхто не сидить у тюрмі.</strong> Жодного директора харчової корпорації не притягнуто до кримінальної відповідальності за смерті, спричинені доведено шкідливими продуктами. Фінансові штрафи — це просто витрати виробництва, вбудовані у бізнес-модель. Армії не воюють з тими, хто вбиває мільйони повільно і легально — лише з тими, хто робить це швидко і нелегально.</p>
+        <p style="margin-top:0.75rem;"><strong>Внутрішні дослідження Red Bull і Monster</strong> про вплив на серцево-судинну систему підлітків ніколи не були опубліковані публічно. Це не конспірологія — це стандартна практика індустрії: фінансувати дослідження і ховати незручні результати.</p>
+        <p style="margin-top:0.75rem;"><strong>Nestlé агресивно просувала замінники грудного молока</strong> у країнах, що розвиваються, де батьки розводили їх брудною водою. Тисячі дітей загинули. Бойкот Nestlé триває з 1977 року — найдовший споживчий бойкот в історії. Nestlé досі є однією з найбільших харчових компаній світу.</p>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-card-num num-red">$750М</div>
+        <div class="stat-card-label">щорічний бюджет харчового лобі у США на протидію регуляціям</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num num-red">0</div>
+        <div class="stat-card-label">кримінальних справ проти топ-менеджерів за смерті від їхніх продуктів</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num num-red">49р</div>
+        <div class="stat-card-label">на стільки харчові корпорації затягнули визнання шкоди цукру після першого дослідження</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <h2 class="cta-title">ТИ ЗНАЄШ.<br><span>ЩО ДАЛІ?</span></h2>
+    <p class="cta-text">Знання без дії — нічого. Перешли це комусь кому не байдуже. Або хоча б наступного разу зупинись перед полицею з чіпсами і подумай — хто на цьому заробляє і за чий рахунок.</p>
+    <div class="cta-buttons">
+      <button class="btn btn-primary" onclick="copyLink()">&#8599; Поділитись цією сторінкою</button>
+      <button class="btn btn-outline" onclick="copyText()">Скопіювати текст для TG</button>
+    </div>
+    <div class="share-box" style="margin-top:2rem; max-width:480px; margin-left:auto; margin-right:auto;">
+      <p>Збережи сторінку (Ctrl+S або File → Save) і надсилай як файл</p>
+      <button class="btn-copy" onclick="window.print()">&#128438; Зберегти як PDF</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Матеріал підготовлено на основі даних ВООЗ, Міжнародного агентства з вивчення раку (IARC), журналу JAMA Internal Medicine (дослідження цукрової індустрії 2016), Cochrane Reviews та рецензованих наукових публікацій. Не є медичною консультацією. Для персональних рекомендацій — зверніться до лікаря або дієтолога.</p>
+  </div>
+</footer>
+
+<script>
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Animate energy bars
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.energy-bar-fill').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.width; }, 200);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+const barsSection = document.getElementById('energy-bars');
+if (barsSection) barObserver.observe(barsSection);
+
+// Copy link
+function copyLink() {
+  const btn = event.target;
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    btn.textContent = '✓ Скопійовано!';
+    setTimeout(() => { btn.textContent = '↗ Поділитись цією сторінкою'; }, 2000);
+  });
+}
+
+// Copy TG text
+function copyText() {
+  const text = `🚨 ЩО МИ КЛАДЕМО У РОТ
+
+Факти, які ховають на упаковці:
+
+☠️ СМЕРТЕЛЬНО НЕБЕЗПЕЧНО: копчена ковбаса, бекон, сосиски з нітритами — ВООЗ ставить їх в один список з тютюном (канцероген 1 групи). 100г переробленого м'яса на день = +18% ризику раку кишківника.
+
+⚡ ЧІПСИ: акриламід перевищує норму питної води в 500 разів. Спроектовані як наркотик — сіль+жир+хрускіт = дофамін = неможливо зупинитись.
+
+🔋 ЕНЕРГЕТИКИ: 80-160мг кофеїну в банці для підліткового серця що ще формується. У Великобританії заборонено до 16 років. В Україні — реклама скрізь.
+
+⚠️ НЕБЕЗПЕЧНО: маргарин, промислова випічка, солодкі газовані напої, картопля-фрі.
+
+✅ БЕЗПЕЧНО: варена птиця, яйця, натуральний сир, кефір, гречка.
+
+🌿 КОРИСНО: оливкова олія, жирна риба, ягоди, горіхи, квашена капуста, куркума, темний шоколад 70%+.
+
+💼 І НІКОГО В ТЮРМІ: харчові корпорації вбивають мільйони повільно і легально. У 1967 Nestlé і цукрова індустрія платили вченим за брехливі дослідження. Задокументовано. Ніхто не покараний.
+
+Перешли далі 👇`;
+
+  const btn = event.target;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Скопійовано для Telegram!';
+    setTimeout(() => { btn.textContent = 'Скопіювати текст для TG'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>

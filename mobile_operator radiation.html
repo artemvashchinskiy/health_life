@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СИГНАЛ — Правда про мобільне випромінювання</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@400;700;900&family=Literata:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8352A;
+    --orange: #F97316;
+    --yellow: #FACC15;
+    --cyan: #06B6D4;
+    --violet: #8B5CF6;
+    --white: #F0EDE6;
+    --off: #C4C0B6;
+    --muted: #787268;
+    --bg: #0B0C0F;
+    --bg2: #13141A;
+    --bg3: #1A1C24;
+    --border: rgba(240,237,230,0.07);
+    --border-strong: rgba(240,237,230,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* SUBTLE GRID TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(6,182,212,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6,182,212,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,12,15,0.93);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--cyan); }
+
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 85% 15%, rgba(6,182,212,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 5% 85%, rgba(139,92,246,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 50% 50%, rgba(232,53,42,0.04) 0%, transparent 70%);
+  }
+
+  /* animated signal rings */
+  .signal-rings {
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(6,182,212,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 3s ease-out infinite;
+  }
+  .ring:nth-child(1) { width: 80px; height: 80px; animation-delay: 0s; }
+  .ring:nth-child(2) { width: 160px; height: 160px; animation-delay: 0.8s; }
+  .ring:nth-child(3) { width: 240px; height: 240px; animation-delay: 1.6s; }
+  .ring:nth-child(4) { width: 300px; height: 300px; animation-delay: 2.4s; }
+
+  @keyframes pulse-ring {
+    0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.8); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+  }
+
+  .tower-icon {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    background: var(--cyan);
+    border-radius: 50%;
+    opacity: 0.6;
+    box-shadow: 0 0 20px rgba(6,182,212,0.4);
+  }
+
+  .hero-kicker {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--cyan);
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 13vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+  .hero-title .acc-cyan { color: var(--cyan); }
+  .hero-title .acc-red { color: var(--red); }
+
+  .hero-deck {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.65;
+    color: var(--off);
+    max-width: 600px;
+    margin-top: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    border-left: 2px solid var(--cyan);
+    padding-left: 1rem;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--cyan);
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    max-width: 160px;
+    line-height: 1.4;
+  }
+
+  .scroll-hint {
+    margin-top: 3rem;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* LAYOUT */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+
+  /* TIMELINE INTRO */
+  .timeline-section {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tl-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--border-strong);
+  }
+
+  .tl-item {
+    flex: 1;
+    padding-top: 2.5rem;
+    position: relative;
+    padding-right: 1rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid var(--bg);
+  }
+
+  .tl-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .tl-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .badge-cyan { background: rgba(6,182,212,0.1); color: var(--cyan); border: 1px solid rgba(6,182,212,0.25); }
+  .badge-red { background: rgba(232,53,42,0.12); color: var(--red); border: 1px solid rgba(232,53,42,0.3); }
+  .badge-orange { background: rgba(249,115,22,0.1); color: var(--orange); border: 1px solid rgba(249,115,22,0.25); }
+  .badge-violet { background: rgba(139,92,246,0.1); color: var(--violet); border: 1px solid rgba(139,92,246,0.25); }
+  .badge-yellow { background: rgba(250,204,21,0.08); color: var(--yellow); border: 1px solid rgba(250,204,21,0.2); }
+  .badge-dark { background: rgba(240,237,230,0.04); color: var(--off); border: 1px solid var(--border-strong); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    line-height: 0.93;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .acc-cyan { color: var(--cyan); }
+  .acc-red { color: var(--red); }
+  .acc-orange { color: var(--orange); }
+  .acc-violet { color: var(--violet); }
+  .acc-yellow { color: var(--yellow); }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--off);
+    font-weight: 300;
+  }
+  .body-text p { margin-bottom: 1rem; }
+  .body-text p:last-child { margin-bottom: 0; }
+  .body-text strong { color: var(--white); font-weight: 600; }
+  .body-text em { font-style: italic; color: var(--off); }
+
+  .pull-quote {
+    font-family: 'Literata', serif;
+    font-size: clamp(17px, 2.5vw, 22px);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--white);
+    border-left: 3px solid var(--cyan);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(6,182,212,0.04);
+  }
+  .pull-quote.red { border-color: var(--red); background: rgba(232,53,42,0.04); }
+  .pull-quote.violet { border-color: var(--violet); background: rgba(139,92,246,0.04); }
+  .pull-quote.orange { border-color: var(--orange); background: rgba(249,115,22,0.04); }
+
+  /* STAT CARDS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .n-cyan { color: var(--cyan); }
+  .n-red { color: var(--red); }
+  .n-orange { color: var(--orange); }
+  .n-violet { color: var(--violet); }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+  .mini-card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--off);
+    margin-bottom: 0.75rem;
+  }
+  .mini-card-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* PILL LIST */
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+  }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-family: 'Literata', serif;
+    font-weight: 400;
+    border: 1px solid;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .pill-cyan { border-color: rgba(6,182,212,0.35); color: var(--cyan); }
+  .pill-red { border-color: rgba(232,53,42,0.4); color: #FF6B5E; }
+  .pill-orange { border-color: rgba(249,115,22,0.35); color: var(--orange); }
+  .pill-violet { border-color: rgba(139,92,246,0.35); color: var(--violet); }
+  .pill-yellow { border-color: rgba(250,204,21,0.3); color: var(--yellow); }
+  .pill-white { border-color: rgba(240,237,230,0.2); color: var(--off); }
+
+  /* SAR VISUAL */
+  .sar-visual {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .sar-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .sar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sar-row:last-child { border-bottom: none; }
+
+  .sar-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    width: 110px;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  .sar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(240,237,230,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .sar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.2s ease;
+  }
+
+  .sar-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    width: 50px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ICNIRP EXPOSE BOX */
+  .expose-box {
+    background: var(--bg2);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--off);
+    border-radius: 0 4px 4px 0;
+    padding: 2rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  /* SAFE TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .tip-card {
+    background: var(--bg3);
+    border: 1px solid rgba(6,182,212,0.15);
+    border-radius: 4px;
+    padding: 1.25rem;
+    position: relative;
+  }
+
+  .tip-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 0.9;
+    color: rgba(6,182,212,0.15);
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+  }
+
+  .tip-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tip-body {
+    font-size: 13px;
+    color: var(--off);
+    line-height: 1.6;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* WARN BOX */
+  .warn-box {
+    border: 1px solid rgba(250,204,21,0.2);
+    background: rgba(250,204,21,0.03);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--off);
+  }
+  .warn-box strong { color: var(--yellow); }
+
+  /* SECTION BIG GHOST NUM */
+  .ghost-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(6,182,212,0.05);
+    position: absolute;
+    right: -10px;
+    top: 2rem;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 5rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(6,182,212,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 9vw, 90px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-title span { color: var(--cyan); }
+
+  .cta-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--off);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 2px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid;
+    text-decoration: none;
+    background: transparent;
+  }
+
+  .btn-primary { background: var(--cyan); color: var(--bg); border-color: var(--cyan); }
+  .btn-primary:hover { background: #00a8c0; border-color: #00a8c0; transform: translateY(-1px); }
+  .btn-outline { color: var(--white); border-color: rgba(240,237,230,0.25); }
+  .btn-outline:hover { border-color: var(--white); background: rgba(240,237,230,0.05); }
+
+  /* SHARE BOX */
+  .share-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    text-align: center;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .share-box p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SIGNAL STRENGTH METER */
+  .signal-meter {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 40px;
+  }
+  .signal-bar {
+    width: 12px;
+    border-radius: 2px 2px 0 0;
+    transition: opacity 0.3s;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* FREQUENCY BADGE */
+  .freq-badge {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--cyan);
+    background: rgba(6,182,212,0.07);
+    border: 1px solid rgba(6,182,212,0.2);
+    padding: 2px 12px;
+    border-radius: 2px;
+    margin-right: 8px;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 1.5rem 0;
+  }
+  .compare-table th {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    text-align: left;
+  }
+  .compare-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--off);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { color: var(--white); font-weight: 400; }
+  .td-warn { color: var(--orange) !important; }
+  .td-bad { color: var(--red) !important; }
+  .td-ok { color: #86EFAC !important; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">сигнал<span>.</span>правда</div>
+  <ul class="nav-links">
+    <li><a href="#science">Наука</a></li>
+    <li><a href="#children">Діти</a></li>
+    <li><a href="#icnirp">ICNIRP</a></li>
+    <li><a href="#tips">Захист</a></li>
+    <li><a href="#villain">Хто стоїть</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="signal-rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="tower-icon"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-kicker">Мобільне випромінювання · Спецрепортаж 2024</div>
+    <h1 class="hero-title">
+      НЕВИДИМИЙ<br>
+      <span class="acc-cyan">СИГНАЛ</span><br>
+      <span class="acc-red">ЩО НАС</span><br>ВБИВАЄ
+    </h1>
+    <p class="hero-deck">30 мільярдів доларів витрачено на дослідження. Знайдено рак, пошкодження ДНК і серця. Американський уряд в 2024 році тихо закрив програму — і нічого не пояснив.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2B</div>
+        <div class="hero-stat-label">клас канцерогенності мобільного випромінювання за ВООЗ</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">×10</div>
+        <div class="hero-stat-label">більше радіації поглинає кістковий мозок черепа дитини порівняно з дорослим</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">$30М</div>
+        <div class="hero-stat-label">коштувало дослідження NTP яке знайшло зв'язок з раком — і було закрито</div>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; гортай вниз</div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div class="container">
+  <div class="timeline-section fade-in">
+    <div class="tl-label">Хронологія замовчування</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1996</div>
+        <div class="tl-text">ВООЗ засновує EMF Project — частково на кошти телекомунікаційної індустрії</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--orange)"></div>
+        <div class="tl-year">2011</div>
+        <div class="tl-text">IARC класифікує мобільне випромінювання як можливий канцероген (група 2B)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--red)"></div>
+        <div class="tl-year">2018</div>
+        <div class="tl-text">NTP публікує: «чіткі докази» зв'язку між випромінюванням і раком у щурів + пошкодження ДНК</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--violet)"></div>
+        <div class="tl-year">2024</div>
+        <div class="tl-text">NTP тихо закриває всю програму досліджень. Ніяких нових даних по 4G і 5G не буде</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: WHAT IS IT -->
+<div class="container" id="science">
+  <section class="section fade-in">
+    <div class="ghost-num">1</div>
+    <div class="section-badge badge-cyan">&#9889; Що таке РЧ-випромінювання</div>
+    <h2 class="section-title">НЕ<br><span class="acc-cyan">ІОНІЗУЮЧЕ</span><br>АЛЕ НЕ<br>БЕЗПЕЧНЕ</h2>
+
+    <div class="body-text">
+      <p>Телефони, башти операторів, Wi-Fi роутери, Bluetooth — все це випромінює <strong>радіочастотні електромагнітні поля (РЧ-ЕМП)</strong>. На відміну від рентгену чи гамма-випромінювання, РЧ-хвилі не розривають хімічні зв'язки напряму — саме тому їх назвали «безпечними». Але це спрощення яке коштує мільйонам здоров'я.</p>
+      <p>Існують два типи впливу: <strong>тепловий</strong> (нагрів тканин — саме від нього рахуються офіційні «безпечні» ліміти) і <strong>нетепловий</strong> (біологічні ефекти без помітного нагріву — саме їх заперечує індустрія і саме їх знаходять незалежні дослідники).</p>
+      <p>Стандарти ICNIRP і FCC захищають тільки від теплового ефекту. Вони були встановлені у 1990-х роках, коли мобільних телефонів майже не існувало у побуті, і <strong>не переглядались з урахуванням нових досліджень</strong>. Ліміти буквально розраховані на 6-хвилинний дзвінок раз на добу для 220-фунтового дорослого чоловіка — і залишились такими для всіх.</p>
+    </div>
+
+    <div class="pull-quote">«Норми ICNIRP захищають від нагрівання. Але ми не нагріваємо мозок телефоном — ми тримаємо його біля голови годинами. Це зовсім різні речі.» — незалежні дослідники ЕМП</div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Тип випромінювання</th>
+          <th>Розриває ДНК напряму</th>
+          <th>Нетеплові ефекти</th>
+          <th>Офіційна позиція</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Рентген / гамма</td>
+          <td class="td-bad">Так</td>
+          <td>—</td>
+          <td class="td-bad">Небезпечно</td>
+        </tr>
+        <tr>
+          <td>Мобільні мережі (2G-5G)</td>
+          <td class="td-ok">Ні</td>
+          <td class="td-warn">Задокументовані</td>
+          <td class="td-warn">«Можливо небезпечно»</td>
+        </tr>
+        <tr>
+          <td>Wi-Fi роутер</td>
+          <td class="td-ok">Ні</td>
+          <td class="td-warn">Досліджуються</td>
+          <td class="td-ok">«Безпечно»</td>
+        </tr>
+        <tr>
+          <td>5G (вище 6 ГГц)</td>
+          <td class="td-ok">Ні</td>
+          <td class="td-bad">Не досліджені достатньо</td>
+          <td class="td-ok">«Безпечно»</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- NTP STUDY -->
+  <section class="section fade-in">
+    <div class="ghost-num">2</div>
+    <div class="section-badge badge-red">&#9888; Дослідження яке закрили</div>
+    <h2 class="section-title">$30<br><span class="acc-red">МІЛЬЙОНІВ</span><br>І ТИША</h2>
+
+    <div class="body-text">
+      <p>Американська Національна токсикологічна програма (NTP) провела <strong>найбільше і найдетальніше дослідження</strong> впливу мобільного випромінювання на живих організмів. Десять років, тридцять мільйонів доларів, сотні вчених. Тварин опромінювали на рівнях, порівнянних з реальним людським впливом від телефону біля вуха.</p>
+      <p>Результати 2018 року виявились незручними: <strong>«чіткі докази»</strong> (найвищий рівень доказовості NTP) зв'язку між опроміненням і злоякісними шваномами серця у самців щурів. «Деякі докази» пухлин мозку. І найтривожніше — <strong>пошкодження ДНК</strong> у лобовій корі мозку мишей-самців, клітинах крові мишей-самок і гіпокампі щурів.</p>
+      <p>ДНК-пошкодження які не відновлюються — потенційно призводять до пухлин. Це не перестрашена інтерпретація — це стандартна онкологія.</p>
+      <p>У 2023 році NTP оголосила: ведемо продовження досліджень. У <strong>2024 році — тихо, без прес-конференцій — оголосила що припиняє всі дослідження</strong> мобільного випромінювання «через технічні труднощі і брак ресурсів». Результати продовжень не були опубліковані. Ніхто не пояснив що трапилось.</p>
+    </div>
+
+    <div class="pull-quote red">«Рішення уряду зупинити фінансування досліджень мобільного випромінювання — це відповідь на китайське прислів'я: якщо не хочеш знати — не питай.» — Девра Девіс, токсиколог, колишній радник NTP</div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-red">Чітко</div>
+        <div class="stat-label">«Чіткі докази» — найвищий рівень доказовості NTP — зв'язку з пухлинами серця у щурів</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-red">ДНК</div>
+        <div class="stat-label">Пошкодження ДНК знайдено у мозку, крові і гіпокампі — структурі пам'яті</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-red">0</div>
+        <div class="stat-label">Досліджень по 4G і 5G від NTP не буде — програма закрита назавжди</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Важливий контекст:</strong> NTP сама попередила — дослідження проводилось на 2G/3G і «не застосовується» до 4G і 5G. Тобто найпоширеніші сьогодні мережі не перевірені — і тепер уже не будуть.
+    </div>
+  </section>
+
+  <!-- IARC -->
+  <section class="section fade-in">
+    <div class="ghost-num">3</div>
+    <div class="section-badge badge-orange">&#9679; Класифікація ВООЗ</div>
+    <h2 class="section-title">ГРУПА 2B:<br><span class="acc-orange">МОЖЛИВИЙ</span><br>КАНЦЕРОГЕН</h2>
+
+    <div class="body-text">
+      <p>У 2011 році IARC (підрозділ ВООЗ з вивчення раку) класифікував <strong>радіочастотні поля як можливий канцероген — група 2B</strong>. Це означає: обмежені, але реальні докази зв'язку з раком у людей. Підставою слугував ризик гліоми (злоякісна пухлина мозку) у людей що багато говорять по телефону.</p>
+      <p>Що таке «важкі користувачі» за визначенням дослідження? <strong>30 хвилин на день протягом 10 років — і ризик гліоми зростає на 40%.</strong> Для більшості людей сьогодні — це не «важкі», а звичайні користувачі.</p>
+      <p>Ряд вчених наполягає що класифікацію треба підвищити до групи 2A («ймовірний канцероген»). Три незалежних дослідження — французьке CERENAT, шведські роботи Хардела і міжнародне Interphone — прийшли до схожих висновків щодо зв'язку з раком мозку при довготривалому використанні.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Група 2B (зараз)</div>
+        <div class="mini-card-body" style="color:var(--off);">«Можливий канцероген» — обмежені докази у людей. В цій же групі: кава, соління, хлороформ. Але кава — не тримають 8 годин біля голови.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Група 2A (деякі вчені)</div>
+        <div class="mini-card-body" style="color:var(--off);">«Ймовірний канцероген» — достатні докази у тварин і обмежені у людей. В цій же групі: червоне м'ясо, азатіоприн, гліфосат.</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-orange">40%</div>
+        <div class="stat-label">Зростання ризику гліоми при 30 хв/день телефонних розмов протягом 10 років</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-orange">71–89%</div>
+        <div class="stat-label">Відсоток незалежних досліджень РЧ-випромінювання що фіксують значущі біологічні ефекти</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-orange">9</div>
+        <div class="stat-label">Незалежних досліджень в Швеції і Франції підтвердили зв'язок РЧ-випромінювання з гліомою</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHILDREN SECTION -->
+  <section class="section fade-in" id="children">
+    <div class="ghost-num">4</div>
+    <div class="section-badge badge-red">&#9760; Найвразливіша мета</div>
+    <h2 class="section-title">ДІТИ<br>ПІД<br><span class="acc-red">УДАРОМ</span></h2>
+
+    <div class="body-text">
+      <p>Всі офіційні норми безпеки розраховані на <strong>дорослого чоловіка вагою 100 кг</strong>. Дитина отримує ту саму дозу — але з меншим тілом, тоншим черепом і мозком що ще формується.</p>
+      <p>Конкретні цифри з опублікованих досліджень: <strong>у 2 рази більше</strong> випромінювання поглинає мозочок дитини, <strong>у 2–5 разів більше</strong> — очі, <strong>у 10 разів більше</strong> — кістковий мозок черепа, і — найтривожніше — <strong>у 30 разів більше</strong> поглинає гіпокамп, ключова структура для пам'яті і навчання.</p>
+      <p>Шведське дослідження 2018 року: <strong>один рік використання телефону підлітками</strong> вже пов'язаний з пошкодженням пам'яті — через вимірювану дозу радіації до мозку. Американська академія педіатрії підтверджує: поглинання РЧ-енергії у дітей вдвічі вище в мозку і в 10 разів вище в кістковому мозку черепа.</p>
+      <p>Мієлінова оболонка — захисний шар навколо нейронів — у дітей ще не сформована. Вплив на неї може призводити до неврологічних порушень що проявляться лише через роки. Крім того, більша частка стовбурових клітин у дітей більш реактивна до випромінювання.</p>
+    </div>
+
+    <div class="pull-quote">«Діти — не маленькі дорослі. Їх непропорційно сильніше торкаються всі екологічні впливи, включно з мобільним випромінюванням» — Американська академія педіатрії</div>
+
+    <!-- SAR VISUAL -->
+    <div class="sar-visual" id="sar-bars">
+      <div class="sar-title">Поглинання РЧ-випромінювання: діти vs дорослі (за дослідженнями)</div>
+      <div class="sar-row">
+        <div class="sar-label">Мозок (загально)</div>
+        <div class="sar-track"><div class="sar-fill" style="width:0%; background:var(--cyan);" data-width="40%"></div></div>
+        <div class="sar-val" style="color:var(--cyan)">×2</div>
+      </div>
+      <div class="sar-row">
+        <div class="sar-label">Мозочок</div>
+        <div class="sar-track"><div class="sar-fill" style="width:0%; background:var(--orange);" data-width="40%"></div></div>
+        <div class="sar-val" style="color:var(--orange)">×2</div>
+      </div>
+      <div class="sar-row">
+        <div class="sar-label">Очі</div>
+        <div class="sar-track"><div class="sar-fill" style="width:0%; background:var(--orange);" data-width="70%"></div></div>
+        <div class="sar-val" style="color:var(--orange)">×5</div>
+      </div>
+      <div class="sar-row">
+        <div class="sar-label">Кістки черепа</div>
+        <div class="sar-track"><div class="sar-fill" style="width:0%; background:var(--red);" data-width="85%"></div></div>
+        <div class="sar-val" style="color:var(--red)">×10</div>
+      </div>
+      <div class="sar-row">
+        <div class="sar-label">Гіпокамп</div>
+        <div class="sar-track"><div class="sar-fill" style="width:0%; background:var(--red);" data-width="100%"></div></div>
+        <div class="sar-val" style="color:var(--red)">×30</div>
+      </div>
+    </div>
+
+    <div class="warn-box" style="margin-top:1.5rem;">
+      <strong>Гіпокамп × 30:</strong> Саме гіпокамп відповідає за формування нових спогадів і просторову орієнтацію. Його пошкодження у дитячому віці — це не абстракція. Це те, що може позначитись на навчанні, пам'яті і поведінці через 10–15 років.
+    </div>
+  </section>
+
+  <!-- 5G SECTION -->
+  <section class="section fade-in">
+    <div class="ghost-num">5</div>
+    <div class="section-badge badge-violet">&#9679; 5G — нова невідома</div>
+    <h2 class="section-title">5G:<br><span class="acc-violet">МІЛЬЙОН</span><br>МКВт/М²</h2>
+
+    <div class="body-text">
+      <p>5G відрізняється від попередніх поколінь не тільки швидкістю. Частина діапазонів 5G використовує <strong>міліметрові хвилі вище 6 ГГц</strong> — частоти яких раніше не існувало у побутовому оточенні людини в таких кількостях.</p>
+      <p>Шведська команда дослідників у 2024 році опублікувала перше у світі дослідження впливу 5G на здоров'я людини. Результат: рівні опромінення в досліджених будинках сягали <strong>кількох мільйонів мікроват на квадратний метр (мкВт/м²)</strong> — що більш ніж <strong>у 100 000 разів перевищує</strong> максимальні рівні рекомендовані незалежними вченими як безпечний максимум.</p>
+      <p>Для порівняння: офіційний ліміт ICNIRP — 10 мільйонів мкВт/м². Незалежний науковий ліміт Биоинициативи і ряду вчених — 10–100 мкВт/м². Різниця в 100 000 разів у трактуванні «безпечного» — не деталь, це прірва.</p>
+      <p>При цьому NTP прямо зазначила: її дослідження на 2G/3G «не застосовуються» до 5G. Окремих повноцінних досліджень 5G у людей немає — і тепер уже не буде, бо програму закрили.</p>
+    </div>
+
+    <div class="pull-quote violet">«5G розгортається з 2019 року. Перше дослідження здоров'я з'явилось у 2024. Ми — лабораторні щури у масштабному експерименті без контрольної групи.»</div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-violet">×100K</div>
+        <div class="stat-label">перевищення рекомендованих незалежними вченими норм в житлових будинках поблизу 5G</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-violet">2024</div>
+        <div class="stat-label">рік публікації першого дослідження здоров'я людини і 5G — через 5 років після масового розгортання</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-violet">0</div>
+        <div class="stat-label">Довгострокових незалежних досліджень впливу 5G на здоров'я до його розгортання</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICNIRP / WHO EXPOSE -->
+  <section class="section fade-in" id="icnirp">
+    <div class="ghost-num">6</div>
+    <div class="section-badge badge-dark">&#9760; Хто встановлює норми</div>
+    <h2 class="section-title">ICNIRP:<br><span style="color:var(--off)">ПРИВАТНИЙ</span><br>КЛУБ<br>БЕЗ НАГЛЯДУ</h2>
+
+    <div class="body-text">
+      <p>ICNIRP (Міжнародна комісія із захисту від неіонізуючого випромінювання) — організація яка де-факто визначає «безпечні» рівні мобільного випромінювання для більшості країн світу включно з ЄС і Україною. Вона звучить як офіційний орган ВООЗ. Насправді це <strong>приватна НКО в Мюнхені без жодного зовнішнього нагляду.</strong></p>
+      <p>Склад: <strong>лише 14 членів</strong>, що обирають один одного (самовідтворюваний клуб). Засновник — Майкл Репашолі — отримував галузеве фінансування через госпітальні рахунки і є промисловим консультантом досі. Він же заснував EMF Project ВООЗ — і привів до нього телеком-лобістів як основних фінансистів.</p>
+      <p>Розслідування Investigate Europe: виявлено групу з 14 вчених що <strong>перехресно фінансуються індустрією</strong> і перехресно захищають норми ICNIRP. Члени самого ICNIRP визнали у власних публікаціях: дослідження фінансовані індустрією стабільно знаходять менше доказів шкоди порівняно з незалежно фінансованими.</p>
+      <p>Доповідь Європейського парламенту 2020 року прямо назвала це <strong>«корпоративним захопленням науки»</strong> і порівняла тактику з тютюновою індустрією.</p>
+    </div>
+
+    <div class="expose-box">
+      <div class="body-text">
+        <p><strong>Тактика тютюнової індустрії, версія 2.0:</strong></p>
+        <p>Фінансувати «незалежні» дослідження → отримати нейтральні результати → цитувати їх як доказ безпеки → блокувати незручні дослідження від публікації → лобіювати проти нових норм. Це задокументована стратегія, описана в академічних роботах і парламентських звітах.</p>
+        <p style="margin-top:0.75rem;"><strong>«Відмивання грошей»</strong> описане у звіті ЄП: телекомунікаційна індустрія фінансує урядові регулятори (наприклад ARPANSA в Австралії) → ті фінансують ICNIRP → ICNIRP встановлює норми → оператори відповідають їм автоматично. Ланцюжок замкнений, незалежності немає.</p>
+        <p style="margin-top:0.75rem;">При цьому норми ICNIRP ніколи не переглядались з урахуванням довгострокового хронічного впливу. Вони встановлені для <strong>гострого короткого опромінення</strong> і захищають виключно від нагріву тканин — не від жодних нетеплових ефектів.</p>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill pill-white">ICNIRP — 14 осіб без нагляду</span>
+      <span class="pill pill-red">Засновник — промисловий консультант</span>
+      <span class="pill pill-red">Норми не захищають від нетеплових ефектів</span>
+      <span class="pill pill-white">FCC «захоплена» телекомом — книга Harvard Press</span>
+      <span class="pill pill-red">Конфлікти інтересів задокументовані ЄП</span>
+      <span class="pill pill-white">Норми 1990-х — для 6-хвилинного дзвінка</span>
+    </div>
+  </section>
+
+  <!-- PRACTICAL TIPS -->
+  <section class="section fade-in" id="tips">
+    <div class="ghost-num">7</div>
+    <div class="section-badge badge-cyan">&#10003; Як захиститись</div>
+    <h2 class="section-title">ПРОСТІ<br>КРОКИ<br><span class="acc-cyan">ЗАРАЗ</span></h2>
+
+    <div class="body-text">
+      <p>Телефони нікуди не зникнуть — і це нормально. Питання не в тому, щоб відмовитись від технологій. Питання в <strong>зниженні непотрібного ризику без зміни способу життя</strong>. Фізика однозначна: <strong>інтенсивність випромінювання знижується пропорційно квадрату відстані</strong>. Подвоїв відстань — отримав в 4 рази менше опромінення.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <div class="tip-title">Гучномовець або дротові навушники</div>
+        <div class="tip-body">Під час дзвінка тримай телефон подалі від голови. Дротові навушники кращі за Bluetooth — Bluetooth теж випромінює, хоч і слабше.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <div class="tip-num" style="font-size:48px;opacity:0.15;position:absolute;top:0.5rem;right:0.75rem;color:var(--cyan)">02</div>
+        <div class="tip-title">Не в кишені і не в ліжку</div>
+        <div class="tip-body">Телефон в кишені постійно шукає вежу і випромінює. Ніч з телефоном під подушкою — 8 годин непотрібного опромінення. Клади на стіл або вмикай режим «в літаку».</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <div class="tip-title">Слабкий сигнал = більше випромінювання</div>
+        <div class="tip-body">Коли сигнал слабкий (1–2 поділки), телефон підсилює передавач. Уникай тривалих дзвінків у підвалах, ліфтах, метро — або використовуй гучномовець.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <div class="tip-title">Режим польоту вночі</div>
+        <div class="tip-body">Просто вмикай. Будильник працює, але антени відключені. Нічого не втрачаєш — все повідомлення прийдуть зранку.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <div class="tip-title">Дітям — особлива увага</div>
+        <div class="tip-body">Не давай телефон дитині до вуха. Тільки гучномовець або навушники. Не клади телефон в сумку-кенгуру з немовлям. Режим польоту під час ігор без інтернету.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <div class="tip-title">Wi-Fi роутер подалі від спальні</div>
+        <div class="tip-body">Роутер постійно випромінює. Розміщуй його якнайдалі від місць де ти проводиш багато часу. Вночі можна вимикати — інтернет вночі тобі не потрібен.</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Що НЕ працює:</strong> Захисні наклейки, «анти-радіаційні» чохли що закривають тільки передню панель — дослідження показують вони або не дають ефекту, або змушують телефон працювати сильніше щоб знайти сигнал (більше випромінювання!). FCC попереджає про це прямо.
+    </div>
+  </section>
+
+  <!-- VILLAIN SECTION -->
+  <section class="section fade-in" id="villain">
+    <div class="ghost-num">8</div>
+    <div class="section-badge badge-dark">&#9760; Хто за цим стоїть</div>
+    <h2 class="section-title">ЛЕГАЛЬНИЙ<br><span style="color:var(--off)">ТИХИЙ</span><br><span class="acc-red">ГЕНОЦИД</span><br>V2.0</h2>
+
+    <div class="body-text">
+      <p>Мобільна індустрія — це понад <strong>1,5 трильйона доларів</strong> річного обороту. Це більше за ВВП більшості країн. Коли є такі гроші — купується все: вчені, регулятори, стандарти, журналістика.</p>
+      <p>Стратегія аналогічна тютюновій: <strong>«виробляти сумнів»</strong> там де його немає. Фінансувати дослідження що завідомо не знайдуть ефекту (короткострокові, з неоптимальними методами), цитувати їх як «доказ безпеки». Реально незалежні дослідження знаходять ефекти — але їх важче опублікувати у топ-журналах де рекламодавці — телеком-компанії.</p>
+      <p>Книга Гарвардського видавництва <em>«Захоплена агенція»</em> (Norm Alster, 2015) документує як FCC (американський регулятор) повністю контролюється бездротовою індустрією — через фінансування, кадрові переходи і системне лобіювання. Та сама картина відтворюється в ЄС через ICNIRP.</p>
+      <p><strong>Найрезонансніше: у 2024 році уряд США закрив єдину незалежну програму досліджень мобільного випромінювання</strong> — після того як вона знайшла незручні результати. Причини офіційно не пояснені. Продовження досліджень, оголошені у 2023 році, не опубліковані. Де результати — невідомо.</p>
+    </div>
+
+    <div class="expose-box">
+      <div class="body-text">
+        <p><strong>Ніхто не відповів:</strong> Apple, Samsung, Qualcomm, Ericsson, Nokia — ніхто з виробників не притягнутий до відповідальності за потенційну шкоду. Судові позови є, але тягнуться десятиліттями і тонуть у «науковій невизначеності» яку самі корпорації і фінансують.</p>
+        <p style="margin-top:0.75rem;">Стандарт SAR (питома поглинена потужність) — єдиний ліміт що вказується на телефонах — <strong>перевіряється на муляжі голови дорослого чоловіка заповненому рідиною</strong>. Не на реальній людині. Не на дитині. Тест триває 6 хвилин. Ти тримаєш телефон в кишені 16 годин на добу.</p>
+        <p style="margin-top:0.75rem;">Різниця між «не доведено шкоди» і «доведена безпека» — гігантська. Перша фраза означає «ніхто достатньо добре не дивився». Саме у цьому і є проблема.</p>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill pill-red">NTP закрито після незручних результатів</span>
+      <span class="pill pill-red">ICNIRP — самообраний клуб з індустрійними зв'язками</span>
+      <span class="pill pill-red">FCC «захоплена» бездротовою індустрією</span>
+      <span class="pill pill-white">SAR тест — муляж, 6 хвилин, дорослий чоловік</span>
+      <span class="pill pill-red">5G розгорнуто без довгострокових досліджень</span>
+      <span class="pill pill-white">Жодної кримінальної відповідальності</span>
+      <span class="pill pill-red">Доповідь ЄП: «корпоративне захоплення науки»</span>
+    </div>
+  </section>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <h2 class="cta-title">ТИ<br>НЕСЕШ ЦЕ<br><span>В КИШЕНІ</span></h2>
+    <p class="cta-text">Знання — це вже захист. Перешли це людям які важливі для тебе. Особливо батькам маленьких дітей.</p>
+    <div class="cta-buttons">
+      <button class="btn btn-primary" onclick="copyLink()">&#8599; Поділитись сторінкою</button>
+      <button class="btn btn-outline" onclick="copyTG()">Скопіювати для Telegram</button>
+    </div>
+    <div class="share-box">
+      <p>Зберегти як PDF для розповсюдження</p>
+      <button class="btn btn-outline" style="font-size:11px; padding:10px 20px;" onclick="window.print()">&#128438; Зберегти PDF</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Джерела: IARC/ВООЗ Monograph 102 (2011), National Toxicology Program (NTP) Final Reports (2018), NTP Fact Sheet (2024), Hardell et al., International Journal of Oncology (2017), Lennart Hardell & Mona Nilsson, De Gruyter (2024), Investigate Europe «ICNIRP Investigation» (2019), European Parliament Member Report on ICNIRP (2020), Environmental Health Trust, ScienceDirect — Absorption in child vs adult brain (2018). Матеріал є науково-популярним і не замінює консультацію лікаря.</p>
+  </div>
+</footer>
+
+<script>
+// Fade in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Animate SAR bars
+const sarObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.sar-fill').forEach((bar, i) => {
+        setTimeout(() => { bar.style.width = bar.dataset.width; }, i * 150);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const sarEl = document.getElementById('sar-bars');
+if (sarEl) sarObs.observe(sarEl);
+
+// Copy link
+function copyLink() {
+  const btn = event.target;
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    btn.textContent = '✓ Скопійовано!';
+    setTimeout(() => { btn.textContent = '↗ Поділитись сторінкою'; }, 2000);
+  });
+}
+
+// Copy TG
+function copyTG() {
+  const text = `📡 НЕВИДИМИЙ СИГНАЛ: правда про мобільне випромінювання
+
+🔬 ФАКТИ яких ніхто не виносить на упаковку:
+
+☢️ ВООЗ класифікувала мобільне випромінювання як «можливий канцероген» (група 2B) ще у 2011. 30 хв/день розмов по телефону протягом 10 років = +40% ризику гліоми мозку.
+
+💰 NTP (США) провела дослідження за $30 млн — знайшла рак серця у щурів + пошкодження ДНК мозку. У 2024 році уряд тихо ЗАКРИВ програму. Без пояснень. Результати по 5G ніколи не будуть опубліковані.
+
+👶 ДІТИ під особливою загрозою:
+• Черепний мозок дитини поглинає випромінювання в ×10 більше ніж у дорослого
+• Гіпокамп (пам'ять!) — в ×30 більше
+• Норми ICNIRP розраховані на 100кг дорослого чоловіка
+
+📡 5G розгорнуто з 2019. Перше дослідження здоров'я — 2024. Рівні в будинках поблизу башт у 100 000 разів перевищують незалежні наукові рекомендації.
+
+🏢 ICNIRP — «незалежна» комісія що встановлює норми — це клуб із 14 осіб без нагляду, заснований людиною що фінансувався телеком-індустрією.
+
+✅ ЩО РОБИТИ:
+→ Гучномовець або дротові навушники при дзвінках
+→ Телефон НЕ в кишені, НЕ під подушкою
+→ Режим польоту вночі
+→ Слабкий сигнал = більше випромінювання
+→ Дітям — тільки гучномовець або навушники
+
+Перешли батькам, особливо тим у кого маленькі діти. 👇`;
+
+  const btn = event.target;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Скопійовано для Telegram!';
+    setTimeout(() => { btn.textContent = 'Скопіювати для Telegram'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
