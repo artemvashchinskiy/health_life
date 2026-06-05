@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЧИМ МИ ДИХАЄМО — Отруєне повітря вашого дому</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@300;400;700;900&family=Literata:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:    #09090C;
+    --bg2:   #0F0F14;
+    --bg3:   #161620;
+    --white: #EDE8FF;
+    --off:   #B0ABCA;
+    --muted: #6A6580;
+    --border:  rgba(237,232,255,.06);
+    --border2: rgba(237,232,255,.12);
+    --purple: #9B6EFF;
+    --violet: #C084FC;
+    --red:    #E0404C;
+    --orange: #F59E0B;
+    --teal:   #2DD4BF;
+    --green:  #4ADE80;
+  }
+
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* floating particles */
+  .particles {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: .4; }
+    90%  { opacity: .15; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(9,9,12,.93);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 50px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+  }
+  .nav-logo {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: 22px; letter-spacing:.06em; color: var(--white);
+  }
+  .nav-logo span { color: var(--purple); }
+  .nav-links { display:flex; gap:1.5rem; list-style:none; }
+  .nav-links a {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .nav-links a:hover { color:var(--purple); }
+  @media(max-width:620px){ .nav-links{display:none;} }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 5rem 2rem 3rem;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 55% at 85% 10%, rgba(155,110,255,.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 85%, rgba(192,132,252,.07) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 50% 50%, rgba(224,64,76,.04) 0%, transparent 65%);
+  }
+
+  /* smoke wisps */
+  .smoke {
+    position: absolute; top: 0; right: 8%;
+    width: 200px; height: 100%;
+    pointer-events: none;
+  }
+  .wisp {
+    position: absolute; bottom: 30%;
+    width: 3px; border-radius: 2px;
+    animation: wisp ease-in-out infinite;
+    opacity: 0;
+  }
+  .wisp:nth-child(1){ left:20%; height:80px; background:rgba(155,110,255,.3); animation-duration:4s; animation-delay:0s; }
+  .wisp:nth-child(2){ left:50%; height:120px; background:rgba(155,110,255,.2); animation-duration:5s; animation-delay:1.5s; }
+  .wisp:nth-child(3){ left:80%; height:60px; background:rgba(192,132,252,.25); animation-duration:3.5s; animation-delay:0.7s; }
+  @keyframes wisp {
+    0%   { opacity:0; transform:translateY(0) scaleX(1); }
+    30%  { opacity:.6; transform:translateY(-40px) scaleX(2); }
+    70%  { opacity:.3; transform:translateY(-90px) scaleX(4); }
+    100% { opacity:0; transform:translateY(-150px) scaleX(6); }
+  }
+
+  .hero-kicker {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:400;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--purple);
+    margin-bottom:1.5rem; position:relative; z-index:1;
+  }
+  .hero-kicker::before {
+    content:''; display:inline-block;
+    width:24px; height:1px; background:var(--purple);
+    vertical-align:middle; margin-right:10px;
+  }
+  .hero-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(52px,13vw,136px);
+    line-height:.9; letter-spacing:.01em;
+    position:relative; z-index:1; max-width:900px;
+  }
+  .a-purple { color:var(--purple); }
+  .a-violet { color:var(--violet); }
+  .a-red    { color:var(--red); }
+  .a-orange { color:var(--orange); }
+  .a-teal   { color:var(--teal); }
+  .a-green  { color:var(--green); }
+
+  .hero-deck {
+    font-size:clamp(14px,2vw,17px); line-height:1.65;
+    color:var(--off); max-width:580px; margin-top:1.5rem;
+    font-style:italic; font-weight:300; position:relative; z-index:1;
+  }
+  .hero-stats {
+    display:flex; gap:2rem; margin-top:2.5rem;
+    flex-wrap:wrap; position:relative; z-index:1;
+  }
+  .hero-stat { border-left:2px solid var(--purple); padding-left:1rem; }
+  .hero-stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:38px; line-height:1; color:var(--purple);
+  }
+  .hero-stat-label {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); max-width:170px; line-height:1.4;
+  }
+  .scroll-hint {
+    margin-top:3rem; font-size:11px; color:var(--muted);
+    letter-spacing:.15em; text-transform:uppercase;
+    font-family:'Unbounded',sans-serif; font-weight:400;
+    display:flex; align-items:center; gap:8px;
+    position:relative; z-index:1;
+    animation:bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── LAYOUT ── */
+  .container { max-width:780px; margin:0 auto; padding:0 2rem; }
+
+  /* ── EPA FACT BOX ── */
+  .epa-fact {
+    background: linear-gradient(135deg, rgba(155,110,255,.08), rgba(192,132,252,.04));
+    border: 1px solid rgba(155,110,255,.2);
+    border-radius: 4px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+    text-align: center;
+  }
+  .epa-num {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: clamp(60px,12vw,110px);
+    line-height: .9; color: var(--purple);
+    margin-bottom: .5rem;
+  }
+  .epa-label {
+    font-size: 15px; color: var(--off);
+    font-style: italic; font-weight: 300; line-height: 1.5;
+    max-width: 500px; margin: 0 auto;
+  }
+  .epa-source {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:400;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--muted); margin-top:.75rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding:4rem 0; border-bottom:1px solid var(--border);
+    position:relative; overflow:hidden;
+  }
+  .section-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:5px 14px; border-radius:2px;
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    margin-bottom:1.25rem;
+  }
+  .b-purple { background:rgba(155,110,255,.1); color:var(--purple); border:1px solid rgba(155,110,255,.25); }
+  .b-red    { background:rgba(224,64,76,.1);   color:var(--red);    border:1px solid rgba(224,64,76,.28); }
+  .b-orange { background:rgba(245,158,11,.1);  color:var(--orange); border:1px solid rgba(245,158,11,.25); }
+  .b-teal   { background:rgba(45,212,191,.1);  color:var(--teal);   border:1px solid rgba(45,212,191,.25); }
+  .b-dark   { background:rgba(237,232,255,.04);color:var(--off);    border:1px solid var(--border2); }
+  .b-violet { background:rgba(192,132,252,.1); color:var(--violet); border:1px solid rgba(192,132,252,.25); }
+
+  .section-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(36px,7vw,72px);
+    line-height:.93; letter-spacing:.01em;
+    color:var(--white); margin-bottom:1.5rem;
+  }
+  .ghost {
+    font-family:'Bebas Neue',sans-serif; font-size:180px; line-height:.8;
+    color:transparent; -webkit-text-stroke:1px rgba(155,110,255,.05);
+    position:absolute; right:-10px; top:2rem;
+    user-select:none; pointer-events:none;
+  }
+
+  .body-text { font-size:15.5px; line-height:1.88; color:var(--off); font-weight:300; }
+  .body-text p { margin-bottom:1rem; }
+  .body-text p:last-child { margin-bottom:0; }
+  .body-text strong { color:var(--white); font-weight:600; }
+
+  .pull-quote {
+    font-family:'Literata',serif; font-size:clamp(17px,2.5vw,22px);
+    font-style:italic; line-height:1.45; color:var(--white);
+    border-left:3px solid var(--purple);
+    padding:1rem 1.5rem; margin:2rem 0;
+    background:rgba(155,110,255,.05);
+  }
+  .pq-red    { border-color:var(--red);    background:rgba(224,64,76,.04); }
+  .pq-orange { border-color:var(--orange); background:rgba(245,158,11,.04); }
+  .pq-teal   { border-color:var(--teal);   background:rgba(45,212,191,.04); }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+    gap:1rem; margin:2rem 0;
+  }
+  .stat-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.25rem;
+  }
+  .stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:44px; line-height:1; margin-bottom:5px;
+  }
+  .n-purple { color:var(--purple); }
+  .n-red    { color:var(--red); }
+  .n-orange { color:var(--orange); }
+  .n-teal   { color:var(--teal); }
+  .stat-label { font-size:13px; color:var(--muted); line-height:1.45; font-weight:300; }
+
+  /* ── TWO / THREE COL ── */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin:1.5rem 0; }
+  @media(max-width:600px){ .two-col,.three-col{ grid-template-columns:1fr; } }
+
+  .mini-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.25rem;
+  }
+  .mini-card-title {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--off); margin-bottom:.7rem;
+  }
+  .mini-card-body { font-size:13.5px; color:var(--muted); line-height:1.65; font-weight:300; }
+
+  /* ── PILL LIST ── */
+  .pill-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:1.5rem; }
+  .pill {
+    padding:4px 13px; border-radius:2px; font-size:12.5px;
+    font-family:'Literata',serif; font-weight:400; border:1px solid;
+  }
+  .p-purple { border-color:rgba(155,110,255,.4); color:var(--purple); }
+  .p-red    { border-color:rgba(224,64,76,.4);   color:#E87878; }
+  .p-orange { border-color:rgba(245,158,11,.4);  color:var(--orange); }
+  .p-teal   { border-color:rgba(45,212,191,.4);  color:var(--teal); }
+  .p-white  { border-color:var(--border2);       color:var(--off); }
+  .p-violet { border-color:rgba(192,132,252,.4); color:var(--violet); }
+
+  /* ── WARN BOX ── */
+  .warn-box {
+    border:1px solid rgba(245,158,11,.2); background:rgba(245,158,11,.03);
+    border-radius:3px; padding:1.2rem 1.4rem; margin:1.5rem 0;
+    font-size:14px; line-height:1.7; color:var(--off);
+  }
+  .warn-box strong { color:var(--orange); }
+
+  /* ── EXPOSE BOX ── */
+  .expose-box {
+    background:var(--bg2); border:1px solid var(--border2);
+    border-left:4px solid var(--off);
+    border-radius:0 3px 3px 0;
+    padding:2rem 1.75rem; margin-top:2rem;
+  }
+
+  /* ── CHEMICAL TABLE ── */
+  .chem-table { width:100%; border-collapse:collapse; font-size:13.5px; margin:1.5rem 0; }
+  .chem-table th {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+    padding:.7rem 1rem; border-bottom:1px solid var(--border2); text-align:left;
+  }
+  .chem-table td {
+    padding:.75rem 1rem; border-bottom:1px solid var(--border);
+    color:var(--off); line-height:1.4; font-weight:300; vertical-align:top;
+  }
+  .chem-table tr:last-child td { border-bottom:none; }
+  .chem-table td:first-child { color:var(--white); font-weight:500; font-size:14px; }
+  .td-r { color:var(--red) !important; }
+  .td-o { color:var(--orange) !important; }
+  .td-p { color:var(--purple) !important; }
+  .td-g { color:#86EFAC !important; }
+
+  /* ── DANGER METER ── */
+  .danger-meter {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.5rem; margin:1.5rem 0;
+  }
+  .dm-label {
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:1.25rem;
+  }
+  .dm-row {
+    display:flex; align-items:center; gap:12px;
+    padding:.7rem 0; border-bottom:1px solid var(--border);
+  }
+  .dm-row:last-child { border-bottom:none; }
+  .dm-name {
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    color:var(--off); width:160px; flex-shrink:0; line-height:1.3;
+  }
+  .dm-track {
+    flex:1; height:6px; background:rgba(237,232,255,.06);
+    border-radius:3px; overflow:hidden;
+  }
+  .dm-fill { height:100%; border-radius:3px; transition:width 1.2s ease; }
+  .dm-val {
+    font-family:'Bebas Neue',sans-serif; font-size:17px;
+    width:70px; text-align:right; flex-shrink:0;
+    color:var(--muted);
+  }
+
+  /* ── TIPS GRID ── */
+  .tips-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1rem; margin:1.5rem 0;
+  }
+  .tip-card {
+    background:var(--bg3); border:1px solid rgba(45,212,191,.15);
+    border-radius:3px; padding:1.25rem; position:relative; overflow:hidden;
+  }
+  .tip-num {
+    position:absolute; bottom:.4rem; right:.6rem;
+    font-family:'Bebas Neue',sans-serif; font-size:56px;
+    color:rgba(45,212,191,.07); line-height:1;
+  }
+  .tip-title {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:.6rem; position:relative; z-index:1;
+  }
+  .tip-body {
+    font-size:13px; color:var(--off); line-height:1.65;
+    font-weight:300; position:relative; z-index:1;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding:5rem 0; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-glow {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(155,110,255,.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .cta-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(38px,9vw,88px); line-height:.93;
+    color:var(--white); margin-bottom:1.5rem; position:relative; z-index:1;
+  }
+  .cta-title span { color:var(--purple); }
+  .cta-text {
+    font-size:16px; line-height:1.7; color:var(--off);
+    max-width:490px; margin:0 auto 2.5rem;
+    font-style:italic; font-weight:300; position:relative; z-index:1;
+  }
+  .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+  .btn {
+    padding:13px 26px; border-radius:2px;
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    cursor:pointer; transition:all .2s; border:1px solid;
+    background:transparent; text-decoration:none;
+  }
+  .btn-prim { background:var(--purple); color:var(--bg); border-color:var(--purple); }
+  .btn-prim:hover { background:#8050e0; border-color:#8050e0; transform:translateY(-1px); }
+  .btn-out  { color:var(--white); border-color:rgba(237,232,255,.25); }
+  .btn-out:hover { border-color:var(--white); background:rgba(237,232,255,.05); }
+  .share-box {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.4rem;
+    max-width:460px; margin:1.5rem auto 0; text-align:center;
+  }
+  .share-box p {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:1rem;
+  }
+
+  /* ── NAV BETWEEN ISSUES ── */
+  .issue-nav {
+    background:var(--bg2); border-top:1px solid var(--border);
+    padding:1rem 2rem;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .issue-nav a {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .issue-nav a:hover { color:var(--white); }
+  .issue-badge {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--purple);
+  }
+
+  footer {
+    border-top:1px solid var(--border); padding:2rem;
+    font-size:12px; color:var(--muted); line-height:1.7; font-style:italic;
+  }
+
+  /* ── FADE IN ── */
+  .fi { opacity:0; transform:translateY(20px); transition:opacity .65s ease,transform .65s ease; }
+  .fi.in { opacity:1; transform:translateY(0); }
+
+  /* ── COMPARE CARDS ── */
+  .compare-row {
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    background:var(--border); margin:1.5rem 0;
+    border:1px solid var(--border); border-radius:3px; overflow:hidden;
+  }
+  @media(max-width:520px){ .compare-row{ grid-template-columns:1fr; } }
+  .cmp-card { background:var(--bg3); padding:1.25rem; }
+  .cmp-label {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:700;
+    letter-spacing:.15em; text-transform:uppercase; margin-bottom:.75rem;
+  }
+  .cmp-bad  { color:var(--red); }
+  .cmp-good { color:var(--teal); }
+  .cmp-body { font-size:13.5px; color:var(--off); line-height:1.65; font-weight:300; }
+</style>
+</head>
+<body>
+
+<!-- particles -->
+<div class="particles" id="particles"></div>
+
+<nav class="nav">
+  <div class="nav-logo">повітря<span>.</span>дому</div>
+  <ul class="nav-links">
+    <li><a href="#fresheners">Освіжувачі</a></li>
+    <li><a href="#toilet">Туалетні блоки</a></li>
+    <li><a href="#candles">Свічки</a></li>
+    <li><a href="#cleaning">Побутхімія</a></li>
+    <li><a href="#furniture">Меблі</a></li>
+    <li><a href="#tips">Захист</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="smoke">
+    <div class="wisp"></div><div class="wisp"></div><div class="wisp"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-kicker">Випуск № 04 · Якість повітря у приміщеннях</div>
+    <h1 class="hero-title">
+      ЧИМ<br>МИ<br><span class="a-purple">ДИ</span><span class="a-red">ХА</span><span class="a-violet">ЄМО</span>
+    </h1>
+    <p class="hero-deck">Ваш дім може бути у 10 разів токсичнішим за вулицю. Освіжувачі повітря, свічки, туалетні блоки, побутова хімія і нові меблі — все це виділяє хімікати пов'язані з раком, пошкодженням ДНК і неврологічними порушеннями. Щогодини. Цілий рік.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">×10</div>
+        <div class="hero-stat-label">концентрація ЛОС у будинку порівняно з вулицею — дані EPA</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">90%</div>
+        <div class="hero-stat-label">часу проводить людина в приміщенні — EPA</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100+</div>
+        <div class="hero-stat-label">хімікатів виділяє один автомобільний освіжувач. 99% — не на етикетці</div>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; гортай вниз</div>
+  </div>
+</section>
+
+<!-- EPA MAIN FACT -->
+<div class="container">
+  <div class="epa-fact fi">
+    <div class="epa-num">×2–10</div>
+    <div class="epa-label">У стільки разів концентрація токсичних речовин у повітрі середньостатистичного будинку вища ніж на вулиці — навіть поруч з нафтохімічними заводами. Це офіційні дані дослідження TEAM Study Агентства з охорони довкілля США (EPA)</div>
+    <div class="epa-source">Джерело: EPA Total Exposure Assessment Methodology Study · підтверджено у 6 регіонах США</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 1: AIR FRESHENERS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi" id="fresheners">
+    <div class="ghost">1</div>
+    <div class="section-badge b-purple">🌬 Освіжувачі повітря</div>
+    <h2 class="section-title">СВІЖИЙ<br><span class="a-purple">ЗАПАХ</span><br>КАНЦЕРОГЕНУ</h2>
+
+    <div class="body-text">
+      <p>Освіжувачі повітря не очищують повітря. Вони додають до нього нові хімікати щоб замаскувати запахи. І це ключове: вони <strong>не прибирають забруднення — вони його створюють</strong>. Спреї, плагіни, гелі, тверді «ялинки» в машині — всі вони виділяють леткі органічні сполуки (ЛОС), і всі вони потенційно небезпечні.</p>
+      <p>Найнебезпечніші серед ЛОС в освіжувачах — <strong>бензол і формальдегід</strong>. Бензол — канцероген 1 групи за IARC, пов'язаний з лейкемією і раком крові. Формальдегід — також канцероген 1 групи, подразник і мутаген. Обидва прямо виявлені у викидах освіжувачів газовою хроматографією в кількох незалежних дослідженнях.</p>
+      <p>Особлива хімія: <strong>лімонен</strong> (той самий «цитрусовий» аромат) реагує з озоном у повітрі і перетворюється на формальдегід і ультрадрібні частки. Тобто приємний запах лимона запускає хімічну реакцію що виробляє канцероген прямо у вас у кімнаті. Цього не написано ні на якій упаковці.</p>
+      <p><strong>Фталати</strong> — стабілізатори аромату в більшості освіжувачів — це ті самі ендокринні руйнівники що ми розбирали у попередньому випуску. Пов'язані з безпліддям, вродженими дефектами і порушенням гормональної системи. Вони теж не вказуються на упаковці — ховаються під словом «аромат» (fragrance).</p>
+      <p>Виробники <strong>юридично не зобов'язані розкривати</strong> склад «аромату» — він захищений як комерційна таємниця. Одне дослідження виявило понад 100 різних хімікатів у викидах одного освіжувача, 99% яких не були вказані на упаковці.</p>
+    </div>
+
+    <div class="pull-quote">«Освіжувачі повітря маскують неприємні запахи, але насправді піддають людей впливу небезпечних хімікатів у свіжо ароматизованому середовищі» — дослідження NASA/університет Меріленду, 2021</div>
+
+    <table class="chem-table">
+      <thead>
+        <tr><th>Хімікат</th><th>Ефект на здоров'я</th><th>Офіційний статус</th><th>На етикетці?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Бензол</td><td>Лейкемія, рак крові, пошкодження ДНК</td><td class="td-r">IARC Гр.1 — доведений канцероген</td><td class="td-r">Ніколи</td></tr>
+        <tr><td>Формальдегід</td><td>Рак носоглотки, подразнення, мутаген</td><td class="td-r">IARC Гр.1 — доведений канцероген</td><td class="td-r">Ніколи</td></tr>
+        <tr><td>Толуол</td><td>Нейротоксин, головний біль, запаморочення, вроджені дефекти</td><td class="td-o">EPA — токсин з лімітами</td><td class="td-r">Ніколи</td></tr>
+        <tr><td>Фталати</td><td>Ендокринний руйнівник, безпліддя, вроджені дефекти</td><td class="td-o">IARC Гр.2B, обмежено ЄС</td><td class="td-r">Приховано як «аромат»</td></tr>
+        <tr><td>1,4-Дихлорбензол</td><td>Рак печінки, порушення нирок, зниження функції легень</td><td class="td-o">IARC Гр.2B, ЗАБОРОНЕНО ЄС у освіжувачах</td><td class="td-o">Іноді</td></tr>
+        <tr><td>Ксилол</td><td>Депресія ЦНС, порушення пам'яті, запаморочення</td><td class="td-o">EPA — небезпечний забруднювач</td><td class="td-r">Ніколи</td></tr>
+        <tr><td>Лімонен + озон</td><td>→ Формальдегід + ультрадрібні частки in situ</td><td class="td-r">Вторинний канцероген</td><td class="td-r">Реакція невідома споживачу</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>«Зелені» і «натуральні» освіжувачі — не кращі:</strong> дослідження Університету Массачусетс показало що всі типи освіжувачів — незалежно від заяв «еко», «натуральний», «без токсинів» — виділяють потенційно небезпечні сполуки. Емісії «зелених» продуктів не відрізнялись суттєво від звичайних. «Натуральний лимонний аромат» все одно містить лімонен що реагує з озоном.
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-purple">100+</div>
+        <div class="stat-label">хімікатів виділяє один освіжувач у замкнений простір</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-purple">99%</div>
+        <div class="stat-label">цих хімікатів не вказані на етикетці жодного продукту</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-purple">17</div>
+        <div class="stat-label">ЛОС знайдено в одному автомобільному освіжувачі «ялинка» — газова хроматографія 2021</div>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-purple">Febreze спрей</span>
+      <span class="pill p-purple">Glade plug-in</span>
+      <span class="pill p-purple">Little Trees «ялинка»</span>
+      <span class="pill p-purple">Освіжувачі-спреї будь-які</span>
+      <span class="pill p-purple">Гелеві освіжувачі</span>
+      <span class="pill p-purple">«Еко» і «натуральні» теж</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 1b: CAR FRESHENERS SPECIAL -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi">
+    <div class="ghost">1b</div>
+    <div class="section-badge b-red">🚗 Автомобільні освіжувачі · окрема небезпека</div>
+    <h2 class="section-title">МАШИНА:<br><span class="a-red">ТЕРМО</span><br>КАМЕРА<br>З ОТРУТОЮ</h2>
+
+    <div class="body-text">
+      <p>Автомобіль у спекотний день на сонці — це хімічний реактор. Температура в салоні сягає 60–80°C. Пропіленгліколь у «ялинці» при такій температурі термічно розкладається і генерує <strong>формальдегід і ацетальдегід</strong> — обох канцерогенів. Лімонен у цитрусовому ароматі реагує з озоном від кондиціонера і теж дає формальдегід.</p>
+      <p>Одне задокументоване дослідження: мати двох дітей (4 і 7 років) їздила 90 хвилин на день з «ялинкою» в машині. Через 18 місяців у доньки з'явився хронічний кашель і хрипи. Тест повітря в авто показав <strong>рівень формальдегіду 0.08 ppm — майже вдвічі вище ліміту EPA</strong> для хронічного впливу. Джерело — термічне розкладання лімонену з освіжувача.</p>
+      <p>Ключова проблема: замкнений малий об'єм + нагрів + тривала присутність людей (особливо дітей на задньому сидінні). <strong>Діти дихають на 50% більше повітря відносно ваги тіла ніж дорослі</strong> і мають вразливіші нервову і імунну системи. Стояти в пробці з «ялинкою» і дитиною — це регулярна доза канцерогенів у маленький організм.</p>
+    </div>
+
+    <div class="pull-quote pq-red">«Один автомобільний освіжувач при температурі 60°C генерує концентрацію формальдегіду вдвічі вищу за хронічний ліміт EPA — прямо в обличчя дітей на задньому сидінні»</div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title" style="color:var(--red);">Чому машина гірша за дім</div>
+        <div class="mini-card-body" style="color:var(--off);">Малий об'єм (≈3 м³ vs 50+ м³ кімнати), висока температура на сонці, мінімальна вентиляція при роботі кондиціонера, озон від HVAC реагує з ЛОС, тривале перебування людей щодня.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title" style="color:var(--red);">Хто під найбільшим ризиком</div>
+        <div class="mini-card-body" style="color:var(--off);">Діти на задньому сидінні (вищий обмін повітря, вразливіші органи), водії-профі (таксисти, далекобійники) з постійною «ялинкою», вагітні жінки (формальдегід пов'язаний з вродженими дефектами).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 2: TOILET BLOCKS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi" id="toilet">
+    <div class="ghost">2</div>
+    <div class="section-badge b-violet">🚽 Туалетні освіжувачі-блоки</div>
+    <h2 class="section-title">КУБИК<br>У БАЧКУ:<br><span class="a-violet">ТИХИЙ</span><br>КАНЦЕРОГЕН</h2>
+
+    <div class="body-text">
+      <p>Туалетні блоки-дезодоранти — кубики що вішаються на краї унітазу або кладуться у бачок — містять <strong>1,4-дихлорбензол (1,4-ДХБ)</strong>. Це та сама речовина що в нафталіні від молі. Саме від неї той характерний «свіжий» запах у громадських туалетах.</p>
+      <p>Що відомо про 1,4-ДХБ: <strong>IARC класифікує як «можливо канцерогенний» (група 2B)</strong>. Американське Міністерство охорони здоров'я визначає його як «обґрунтовано передбачуваний канцероген». Дослідження на тваринах: при регулярному вживанні або вдиханні — <strong>пухлини печінки у 100% самців мишей</strong> при вищих дозах, порушення функції нирок і крові.</p>
+      <p>Найважливіше рішення: <strong>Європейське хімічне агентство (ECHA) ще у 2012 році ініціювало заборону 1,4-ДХБ в освіжувачах і туалетних блоках</strong>, заявивши що «особи що використовують туалетні блоки і освіжувачі, а також прибиральники піддаються впливу вище безпечних рівнів». Євросоюз заборонив його у нафталінових кульках. У туалетних блоках — обмежив, але не повністю заборонив.</p>
+      <p>Крім 1,4-ДХБ, туалетні блоки містять парабени, ароматизатори з фталатами і поверхнево-активні речовини. Все це розчиняється у воді щоразу при зливі і потрапляє у каналізацію — але до цього <strong>постійно випаровується у повітря ванної кімнати</strong>, де люди проводять час у невентильованому просторі.</p>
+    </div>
+
+    <div class="pull-quote pq-orange">«Там де використовуються туалетні блоки з 1,4-ДХБ, рівні впливу на побутових користувачів і прибиральників перевищують безпечні. Ризики не можуть бути адекватно контрольовані» — ECHA, 2012</div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-purple">Гр.2B</div>
+        <div class="stat-label">1,4-дихлорбензол — «можливо канцерогенний» за IARC. Той же клас що й гліфосат</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-purple">100%</div>
+        <div class="stat-label">пухлини печінки у самців мишей при регулярному вдиханні 1,4-ДХБ у дослідженнях NTP</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-purple">2012</div>
+        <div class="stat-label">рік коли ECHA ініціювала заборону. Продукт досі продається у більшості країн</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Громадські туалети — найгірше місце:</strong> туалетні блоки в торгових центрах, ресторанах, офісах замінюються рідко і накопичують концентрацію 1,4-ДХБ у закритому просторі. Прибиральники що працюють з ними щодня — найбільш вражена група. Дослідження зафіксували у них рівні впливу що перевищують безпечні межі.
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-violet">Domestos toilet блоки</span>
+      <span class="pill p-violet">Duck toilet блоки</span>
+      <span class="pill p-violet">Будь-які блоки з «свіжим» запахом</span>
+      <span class="pill p-violet">Нафталінові кульки від молі</span>
+      <span class="pill p-violet">Урінальні дезодоранти</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: CANDLES -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi" id="candles">
+    <div class="ghost">3</div>
+    <div class="section-badge b-orange">🕯 Парафінові свічки</div>
+    <h2 class="section-title">РОМАНТИКА<br>З <span class="a-orange">БЕНЗОЛОМ</span><br>І ТОЛУОЛОМ</h2>
+
+    <div class="body-text">
+      <p>Парафін — це залишок після переробки нафти. Коли він горить, довгі вуглеводневі ланцюжки розпадаються і вивільняють <strong>бензол, толуол, ксилол, формальдегід і поліциклічні ароматичні вуглеводні (ПАВ)</strong>. Дослідники Університету Південної Кароліни виявили ці речовини у вимірюваних кількостях при горінні парафінових свічок у спеціальній камері — і підтвердили результати газовою хроматографією.</p>
+      <p>Бензол — <strong>канцероген 1 групи (IARC)</strong>, пов'язаний з лейкемією. Толуол — нейротоксин з встановленими лімітами EPA, CDC і OSHA — викликає головний біль, запаморочення, а при вдиханні вагітними — вроджені дефекти. Кіптяві чорні плями на стінях і стелі після тривалого використання свічок — це не естетична проблема, це <strong>частки вуглецю з незгорілим паливом що осідають на поверхнях і у легенях</strong>.</p>
+      <p>Ароматизовані парафінові свічки — ще гірші: синтетичні аромати додають додатковий коктейль ЛОС зверху. Одне дослідження пов'язало регулярне горіння свічок у будинках з підвищеним ризиком <strong>раку сечового міхура</strong> — через накопичення летких ароматичних вуглеводнів у крові.</p>
+      <p>Контекст важливий: одна свічка раз на місяць — не проблема. <strong>Щоденне горіння кількох свічок у погано вентильованому приміщенні — справжнє джерело хронічного впливу канцерогенів</strong>, порівнянне за деякими показниками з пасивним курінням.</p>
+    </div>
+
+    <div class="compare-row">
+      <div class="cmp-card">
+        <div class="cmp-label cmp-bad">☠ Парафінова свічка</div>
+        <div class="cmp-body">Похідна нафти. При горінні: бензол (канц. Гр.1), толуол (нейротоксин), формальдегід (канц. Гр.1), ксилол, ПАВ, кіптява. Аромати додають ЛОС з фталатами. Найдешевша і найпоширеніша.</div>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-label cmp-good">✓ Безпечніші альтернативи</div>
+        <div class="cmp-body">Соєвий або кокосовий віск (без нафтопохідних, менше кіптяви). Бджолиний віск (природний, найчистіше горіння). Але: ароматизовані — все одно ризик через синтетичні аромати. Беріть без аромату або з ефірними оліями.</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-orange">Гр.1</div>
+        <div class="stat-label">бензол що виділяється при горінні парафіну — доведений канцероген, пов'язаний з лейкемією</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-orange">≈ПК</div>
+        <div class="stat-label">пасивного куріння за рівнем бензолу і ПАВ при щоденному горінні кількох парафінових свічок у кімнаті</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-orange">↑ рак</div>
+        <div class="stat-label">сечового міхура пов'язаний з регулярним горінням свічок — кілька незалежних досліджень</div>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-orange">Будь-які парафінові свічки</span>
+      <span class="pill p-orange">Ароматизовані парафінові свічки</span>
+      <span class="pill p-orange">Вощина з парафіновою основою</span>
+      <span class="pill p-orange">Декоративні свічки без вентиляції</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: CLEANING PRODUCTS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi" id="cleaning">
+    <div class="ghost">4</div>
+    <div class="section-badge b-purple">🧹 Побутова хімія</div>
+    <h2 class="section-title">ЧИСТО<br>І <span class="a-purple">ТОКСИЧНО</span></h2>
+
+    <div class="body-text">
+      <p>Після використання спрею для чищення, дезінфектора або засобу для скла <strong>концентрація ЛОС у кімнаті різко стрибає і залишається підвищеною годинами</strong> навіть після закінчення прибирання. EPA задокументувала: під час використання продуктів з органічними хімікатами люди можуть піддавати себе рівням забруднення у 1 000 разів вищим за зовнішнє повітря.</p>
+      <p><strong>Аерозолі гірші за рідини</strong> у рази — вони створюють дрібнодисперсні краплі що проникають глибше в легені. Спрей для скла + погана вентиляція = концентрація ізопропанолу, 2-бутоксіетанолу і гліфосату в повітрі що перевищує промислові норми.</p>
+      <p><strong>Хлор і аміак</strong> — два найпоширеніших активних компоненти — не можна змішувати (утворюють хлорамін і хлоргаз). Але навіть окремо хлорвмісні засоби виділяють <strong>хлороформ і чотирихлористий вуглець</strong> — обидва ймовірні канцерогени — при розпиленні і нагріванні (гаряча вода в душі після чищення).</p>
+      <p>Пральні засоби і кондиціонери для тканин — окрема тема: <strong>синтетичні мускуси (galaxolide, tonalide)</strong> що дають «свіжий» запах чистої білизни — накопичуються в жировій тканині організму і знайдені у грудному молоці. Вони не розкладаються в довкіллі і досліджуються як потенційні ендокринні руйнівники.</p>
+    </div>
+
+    <div class="pull-quote">«Під час прибирання з аерозольними засобами концентрація ЛОС у кімнаті може у 1 000 разів перевищувати зовнішнє повітря. Підвищені рівні зберігаються ще кілька годин» — EPA</div>
+
+    <div class="danger-meter" id="cleaning-bars">
+      <div class="dm-label">Рівень ЛОС після використання — відносна шкала небезпеки</div>
+      <div class="dm-row">
+        <div class="dm-name">Аерозольний освіжувач</div>
+        <div class="dm-track"><div class="dm-fill" style="width:0%;background:var(--red);" data-w="95%"></div></div>
+        <div class="dm-val">ДУЖЕ ВИСОК.</div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-name">Спрей для скла</div>
+        <div class="dm-track"><div class="dm-fill" style="width:0%;background:var(--red);" data-w="85%"></div></div>
+        <div class="dm-val">ВИСОК.</div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-name">Засіб для ванни/туалету</div>
+        <div class="dm-track"><div class="dm-fill" style="width:0%;background:var(--orange);" data-w="70%"></div></div>
+        <div class="dm-val">СЕРЕД.</div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-name">Рідкий засіб для підлоги</div>
+        <div class="dm-track"><div class="dm-fill" style="width:0%;background:var(--orange);" data-w="50%"></div></div>
+        <div class="dm-val">СЕРЕД.</div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-name">Кондиціонер для білизни</div>
+        <div class="dm-track"><div class="dm-fill" style="width:0%;background:var(--purple);" data-w="40%"></div></div>
+        <div class="dm-val">ХРОН.</div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-name">Звичайне мило + вода</div>
+        <div class="dm-track"><div class="dm-fill" style="width:0%;background:var(--teal);" data-w="5%"></div></div>
+        <div class="dm-val">НИЗЬК.</div>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-purple">Аерозольні спреї для чищення</span>
+      <span class="pill p-purple">Засоби на основі хлору</span>
+      <span class="pill p-purple">Спрей для скла і дзеркал</span>
+      <span class="pill p-purple">Синтетичні кондиціонери</span>
+      <span class="pill p-purple">Освіжувачі для білизни з мускусами</span>
+      <span class="pill p-purple">Аміачні засоби</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 5: FURNITURE / RENOVATION -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi" id="furniture">
+    <div class="ghost">5</div>
+    <div class="section-badge b-teal">🪑 Меблі та ремонт</div>
+    <h2 class="section-title">НОВИЙ<br>РЕМОНТ:<br><span class="a-teal">2 РОКИ</span><br>ОТРУТИ</h2>
+
+    <div class="body-text">
+      <p>«Запах нового» — це запах <strong>формальдегіду, що випаровується з ДСП, МДФ і фанери</strong>. Всі ці матеріали виготовляються з деревних відходів скріплених формальдегідними смолами. Нові меблі, паркет, підвісні стелі, ламінат — все це «газить» формальдегід у ваше повітря. Інтенсивно — перші тижні, помірно — місяцями, слабко — роками.</p>
+      <p>Формальдегід — <strong>канцероген 1 групи за IARC</strong>. Пов'язаний з раком носоглотки і лейкемією. Подразнює очі, ніс і горло навіть при низьких концентраціях. <strong>При нагріванні (сонячне світло через вікно, батарея поряд з меблями) газовиділення збільшується</strong> — тому спальня з ДСП-шафою і батареєю за нею особливо небезпечна.</p>
+      <p>Фарби і лаки — окрема стаття: <strong>ЛОС-рівень після фарбування в закритому приміщенні може бути в сотні разів вищим за норму</strong>. Навіть «Low VOC» фарби виділяють ЛОС при висиханні і ще тижнями після нього. Клей для підлоги, герметики, просочення — теж джерела бензолу, толуолу і ізоціанатів.</p>
+      <p>EPA документує: після ремонту в закритому будинку <strong>концентрація ЛОС може у 10 разів перевищувати зовнішнє повітря протягом кількох тижнів</strong>. В'їжджати жити одразу після ремонту — означає дихати промисловою атмосферою.</p>
+    </div>
+
+    <div class="pull-quote pq-teal">«Нова дитяча кімната після ремонту з новими меблями — одне з найбільш забруднених приміщень в домі. Саме тоді коли нам здається що ми зробили все найкраще для дитини.»</div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title" style="color:var(--red);">Найбільші джерела формальдегіду</div>
+        <div class="mini-card-body" style="color:var(--off);">ДСП і МДФ у меблях і підлозі, фанера у конструкціях, ламінат (особливо дешевий), підвісні стелі, декоративні панелі, деякі килими і шпалери, клей для підлоги і плитки.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title" style="color:var(--teal);">Що шукати при купівлі</div>
+        <div class="mini-card-body" style="color:var(--off);">Маркування «NAF» (No Added Formaldehyde) або «ULEF» (Ultra-Low Emitting Formaldehyde). Сертифікати CARB Phase 2 (California Air Resources Board) і E1/E0 стандарти ЄС. Масив дерева замість ДСП там де можливо.</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-teal">Гр.1</div>
+        <div class="stat-label">формальдегід — доведений канцероген за IARC. Рак носоглотки і лейкемія</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-teal">×10</div>
+        <div class="stat-label">перевищення ЛОС після ремонту у закритому приміщенні — тижнями</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-teal">2 роки</div>
+        <div class="stat-label">може тривати активне газовиділення формальдегіду з дешевих ДСП-меблів</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 6: TIPS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi" id="tips">
+    <div class="ghost">6</div>
+    <div class="section-badge b-teal">✓ Що робити прямо зараз</div>
+    <h2 class="section-title">ЧИСТЕ<br>ПОВІТРЯ<br><span class="a-teal">БЕЗ ХІМІЇ</span></h2>
+
+    <div class="body-text">
+      <p>Повністю уникнути неможливо — але радикально знизити навантаження можна без великих витрат. Найпростіший і найефективніший крок завжди один і той самий.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <div class="tip-title">Відчиніть вікно</div>
+        <div class="tip-body">Провітрювання 15 хвилин двічі на день — найефективніший і безкоштовний метод. Зменшує концентрацію ЛОС у рази. Особливо важливо після прибирання, приготування їжі і вночі.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <div class="tip-title">Прибрати освіжувачі</div>
+        <div class="tip-body">Освіжувачі повітря і туалетні блоки — найлегша заміна. Замість них: сода з кількома краплями ефірної олії, активоване вугілля, кава в мисці, сухі трави. Джерело запаху краще прибрати ніж замаскувати.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <div class="tip-title">Замінити свічки</div>
+        <div class="tip-body">Соєвий або бджолиний віск без синтетичних ароматів. Або взагалі відмовитись від свічок у спальні і закритих кімнатах. Декоративне освітлення (LED) дає той же ефект без диму.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <div class="tip-title">Замінити «ялинку» в машині</div>
+        <div class="tip-body">Найкраще — взагалі нічого. Або кілька крапель ефірної олії на ватний диск у слоті вентиляції. Провітрюйте машину перед посадкою у спекотний день — навіть 2 хвилини з відчиненими дверима знижує концентрацію в рази.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <div class="tip-title">Рослини в домі</div>
+        <div class="tip-body">Спатіфілум, хлорофітум, фікус Беніна, алое — НАСА виявило їх здатність поглинати формальдегід, бензол і трихлоретилен. Одна рослина на 10 м² — відчутний ефект. Безкоштовний і красивий «фільтр».</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <div class="tip-title">Після ремонту</div>
+        <div class="tip-body">Не в'їжджати мінімум 2 тижні. Провітрювати інтенсивно 2–4 тижні щодня. Нагрів приміщення (якщо можна без людей) прискорює газовиділення і провітрювання. HEPA+активоване вугілля фільтр на 2–3 місяці.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">07</div>
+        <div class="tip-title">Побутова хімія</div>
+        <div class="tip-body">Рідка форма замість аерозолю скрізь де можливо. Прибирати з відчиненим вікном. Оцет + сода + лимон замінюють 80% хімії. Після прибирання — провітрити 30 хвилин.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">08</div>
+        <div class="tip-title">HEPA фільтр</div>
+        <div class="tip-body">Очищувач повітря з HEPA фільтром + активоване вугілля (для ЛОС) — найефективніший апаратний захист. Особливо для спальні, дитячої, після ремонту. Фільтр міняти за розкладом.</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Кімнатні рослини NASA:</strong> Агентство вивчало рослини для очищення повітря на космічних станціях. Хлорофітум поглинає до 95% СО і формальдегіду за 24 години у закритій камері. Спатіфілум — бензол, ацетон, аміак. У звичайній кімнаті ефект менший, але реальний і безкоштовний.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 7: VILLAIN -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section class="section fi">
+    <div class="ghost">7</div>
+    <div class="section-badge b-dark">☠ Хто і чому</div>
+    <h2 class="section-title">ІНДУСТРІЯ<br>«ЧИСТОТИ»:<br><span style="color:var(--off)">БРУДНА</span><br><span class="a-red">ПРАВДА</span></h2>
+
+    <div class="body-text">
+      <p>Ринок освіжувачів повітря — понад <strong>$12 млрд на рік</strong> глобально. Procter & Gamble (Febreze), SC Johnson (Glade), Reckitt (Air Wick) — ті самі корпорації що виробляють «засоби для дому» і «засоби гігієни». Їх бізнес-модель: продати вам продукт щоб усунути проблему яку вони ж і створюють.</p>
+      <p>Ключовий правовий щит: <strong>слово «fragrance» (аромат) на етикетці юридично дозволяє приховати сотні компонентів</strong> як комерційну таємницю. Це означає що виробник не зобов'язаний розкривати жоден з хімікатів що входять до «аромату» — навіть якщо серед них є канцерогени і ендокринні руйнівники. Це не недогляд — це лобійована норма.</p>
+      <p>EPA не регулює ЛОС у побутових продуктах з «ароматами». FDA — також. <strong>Єдиний регулятор в США — RIFM (Research Institute for Fragrance Materials) — фінансується самою індустрією</strong>. Структура точно така ж як ICNIRP у мобільному випромінюванні: приватна організація, фінансована галуззю, встановлює «безпечні» норми для галузі.</p>
+      <p>Туалетні блоки з 1,4-ДХБ — окремий скандал: ECHA у 2012 ініціювала заборону, виклавши конкретні докази перевищення безпечних рівнів у побутових користувачів. <strong>Заборони так і не відбулось — лобі заблокувало на рівні ЄС</strong>. Продукт продається далі.</p>
+    </div>
+
+    <div class="expose-box">
+      <div class="body-text">
+        <p><strong>«Fragrance loophole» — юридична дірка розміром з корпорацію.</strong> Закон США про безпечні речовини (TSCA) дозволяє компаніям зберігати склад «аромату» в таємниці від регуляторів, споживачів і навіть від лікарів у разі отруєння. Токсиколог не може дізнатись що вдихнув пацієнт — виробник не зобов'язаний розкривати.</p>
+        <p style="margin-top:.75rem;">У 2019 році Каліфорнія прийняла Закон про право знати (AB 1084) що зобов'язує розкривати окремі хімікати в ароматах. Це виняток. Решта 49 штатів США і більшість країн світу — без такої вимоги.</p>
+        <p style="margin-top:.75rem;"><strong>Результат:</strong> ринок «освіжувачів» і «засобів чистоти» продає вам хімічне забруднення у красивій упаковці, захищений законами що самі ж лобіювали, з «безпечними» нормами від організацій що самі ж фінансують. І жодного кримінального вироку.</p>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-red">Procter & Gamble — Febreze</span>
+      <span class="pill p-red">SC Johnson — Glade</span>
+      <span class="pill p-red">Reckitt — Air Wick, Dettol</span>
+      <span class="pill p-white">«Fragrance» = юридична таємниця</span>
+      <span class="pill p-red">RIFM фінансується індустрією</span>
+      <span class="pill p-red">ECHA 2012 — заборону заблоковано</span>
+      <span class="pill p-white">Кримінальних вироків: нуль</span>
+    </div>
+  </section>
+</div>
+
+<!-- CTA -->
+<section class="cta-section fi">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <h2 class="cta-title">ВІДКРИЙ<br><span>ВІКНО</span></h2>
+    <p class="cta-text">Буквально прямо зараз. Це найкращий і безкоштовний крок. А потім — викинь освіжувач і туалетний кубик. І поділись цим з тими в кого є діти.</p>
+    <div class="cta-btns">
+      <button class="btn btn-prim" onclick="copyLink()">↗ Поділитись сторінкою</button>
+      <button class="btn btn-out" onclick="copyTG()">Скопіювати для Telegram</button>
+    </div>
+    <div class="share-box">
+      <p>Зберегти як PDF</p>
+      <button class="btn btn-out" style="font-size:10px;padding:10px 18px;" onclick="window.print()">⬇ Зберегти PDF</button>
+    </div>
+  </div>
+</section>
+
+<div class="issue-nav">
+  <a href="index.html">← Всі випуски</a>
+  <span class="issue-badge">Випуск № 04</span>
+  <a href="nevidymi_vbyvtsi.html">← Випуск 03: Невидимі вбивці</a>
+</div>
+
+<footer>
+  <div class="container">
+    Джерела: EPA TEAM Study (1985, підтверджено 2023), EPA Volatile Organic Compounds Impact on Indoor Air Quality, UMass Amherst Environmental Health & Safety on Air Fresheners, NASA Langley Research Center — VOCs from Air Fresheners (2021), ECHA Restriction Proposal on 1,4-Dichlorobenzene (2012), IARC Monograph on Formaldehyde (Group 1), IARC on Benzene (Group 1), South Carolina State University — Paraffin Candle Emissions (ACS 2009), CNN Health — Scented Candles Research (2024), ATSDR ToxFAQs on 1,4-Dichlorobenzene, Center for Health Environment & Justice on 1,4-DCB, Made Safe — Toxic Chemicals in Air Fresheners. Матеріал науково-популярний, не є медичною консультацією.
+  </div>
+</footer>
+
+<script>
+// Particles
+const pc = document.getElementById('particles');
+for(let i=0;i<12;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const s = Math.random()*4+2;
+  p.style.cssText = `
+    width:${s}px; height:${s}px;
+    left:${Math.random()*100}%;
+    background:rgba(155,110,255,${Math.random()*.15+.05});
+    animation-duration:${Math.random()*12+8}s;
+    animation-delay:${Math.random()*8}s;
+  `;
+  pc.appendChild(p);
+}
+
+// Fade in
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), e.target.dataset.d||0);
+  });
+},{threshold:.07});
+document.querySelectorAll('.fi').forEach((el,i)=>{ el.dataset.d=(i%4)*80; obs.observe(el); });
+
+// Danger meter bars
+const dmObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.dm-fill').forEach((b,i)=>{
+        setTimeout(()=>{ b.style.width=b.dataset.w; },i*120);
+      });
+    }
+  });
+},{threshold:.3});
+const dmEl = document.getElementById('cleaning-bars');
+if(dmEl) dmObs.observe(dmEl);
+
+function copyLink(){
+  const btn=event.target;
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    btn.textContent='✓ Скопійовано!';
+    setTimeout(()=>btn.textContent='↗ Поділитись сторінкою',2000);
+  });
+}
+
+function copyTG(){
+  const text=`🌬 ЧИМ МИ ДИХАЄМО — випуск 04
+
+Ваш дім може бути в 10 разів токсичнішим за вулицю. EPA це задокументувала.
+
+🚗 АВТОМОБІЛЬНА «ЯЛИНКА»
+При температурі 60°C виділяє формальдегід (канц. Гр.1) вдвічі вище ліміту EPA. 100+ хімікатів. 99% — не на етикетці. Діти на задньому сидінні — найбільший ризик.
+
+🚽 ТУАЛЕТНІ БЛОКИ
+1,4-дихлорбензол = IARC Гр.2B = можливий канцероген. 100% пухлин печінки у мишей при тривалому впливі. ECHA 2012 ініціювала заборону — лобі заблокувало. Продається досі.
+
+🕯 ПАРАФІНОВІ СВІЧКИ
+Похідна нафти. При горінні: бензол (Гр.1 IARC), толуол (нейротоксин), формальдегід. Щоденне горіння ≈ пасивне куріння за рівнем ПАВ.
+
+🧹 ПОБУТОВА ХІМІЯ
+Аерозолі підіймають ЛОС в 1000 разів вище зовнішнього повітря. Хлор + нагріта вода = хлороформ. Синтетичні мускуси в кондиціонерах — в грудному молоці.
+
+🪑 НОВИЙ РЕМОНТ
+ДСП + МДФ газять формальдегід роками. Не в'їжджати 2 тижні. Провітрювати 4 тижні щодня.
+
+✅ ЩО РОБИТИ:
+→ Відкрити вікно (прямо зараз)
+→ Викинути освіжувачі і туалетні кубики
+→ Замінити парафінові свічки на соєві/бджолині
+→ Рідка хімія замість аерозолів
+→ Рослини в кімнатах
+
+Слово "аромат" на етикетці = юридична таємниця. Виробники не зобов'язані розкривати склад. RIFM що встановлює норми — фінансується тією ж індустрією.
+
+Перешли батькам і тим у кого є діти 👇`;
+  const btn=event.target;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Скопійовано!';
+    setTimeout(()=>btn.textContent='Скопіювати для Telegram',2500);
+  });
+}
+</script>
+</body>
+</html>

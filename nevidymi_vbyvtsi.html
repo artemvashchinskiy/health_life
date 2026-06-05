@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НЕВИДИМІ ВБИВЦІ — Пластик, PFAS, мікропластик, гліфосат</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@300;400;700;900&family=Literata:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0B0D;
+    --bg2: #111318;
+    --bg3: #181B22;
+    --white: #EEE9DF;
+    --off: #B8B3A8;
+    --muted: #72706A;
+    --border: rgba(238,233,223,0.07);
+    --border2: rgba(238,233,223,0.13);
+    --red: #D63C30;
+    --orange: #E8820C;
+    --yellow: #D4A017;
+    --green: #1A9E5A;
+    --violet: #7C5CBF;
+    --teal: #0E9B8A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.78;
+    overflow-x: hidden;
+  }
+
+  /* subtle scanlines */
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events:none;
+    z-index:999;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,11,13,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-back {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-back:hover { color: var(--white); }
+  .nav-links { display:flex; gap:1.5rem; list-style:none; }
+  .nav-links a {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .nav-links a:hover { color:var(--orange); }
+  @media(max-width:600px){ .nav-links{display:none;} }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 45% at 90% 10%, rgba(214,60,48,.09) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 55% at 5% 90%, rgba(124,92,191,.07) 0%, transparent 60%),
+      radial-gradient(ellipse 35% 35% at 55% 55%, rgba(14,155,138,.04) 0%, transparent 55%);
+  }
+
+  /* poison drip animation */
+  .drip-container {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .drip {
+    position: absolute;
+    top: -40px;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(214,60,48,.25), transparent);
+    border-radius: 1px;
+    animation: drip-fall linear infinite;
+  }
+  .drip:nth-child(1)  { left:8%;  height:120px; animation-duration:4s;  animation-delay:0s; }
+  .drip:nth-child(2)  { left:22%; height:80px;  animation-duration:5.5s;animation-delay:1.2s; }
+  .drip:nth-child(3)  { left:45%; height:150px; animation-duration:3.8s;animation-delay:0.5s; opacity:.5;}
+  .drip:nth-child(4)  { left:67%; height:90px;  animation-duration:6s;  animation-delay:2s; }
+  .drip:nth-child(5)  { left:84%; height:110px; animation-duration:4.5s;animation-delay:0.8s; opacity:.6;}
+  @keyframes drip-fall {
+    0%   { transform: translateY(0); opacity:0; }
+    10%  { opacity:1; }
+    90%  { opacity:.8; }
+    100% { transform: translateY(110vh); opacity:0; }
+  }
+
+  .hero-kicker {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:400;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--orange);
+    margin-bottom:1.5rem; position:relative; z-index:1;
+  }
+  .hero-kicker::before {
+    content:''; display:inline-block;
+    width:24px; height:1px; background:var(--orange);
+    vertical-align:middle; margin-right:10px;
+  }
+
+  .hero-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: clamp(52px,13vw,136px);
+    line-height:.9; letter-spacing:.01em;
+    color:var(--white); position:relative; z-index:1; max-width:900px;
+  }
+  .hero-title .acc-orange { color:var(--orange); }
+  .hero-title .acc-red    { color:var(--red); }
+  .hero-title .acc-violet { color:var(--violet); }
+
+  .hero-deck {
+    font-size: clamp(14px,2vw,17px);
+    line-height:1.65; color:var(--off);
+    max-width:580px; margin-top:1.5rem;
+    font-style:italic; font-weight:300;
+    position:relative; z-index:1;
+  }
+
+  .hero-stats {
+    display:flex; gap:2rem; margin-top:2.5rem;
+    flex-wrap:wrap; position:relative; z-index:1;
+  }
+  .hero-stat { border-left:2px solid var(--orange); padding-left:1rem; }
+  .hero-stat-num {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:38px; line-height:1; color:var(--orange);
+  }
+  .hero-stat-label {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); max-width:160px; line-height:1.4;
+  }
+
+  .scroll-hint {
+    margin-top:3rem; font-size:11px; color:var(--muted);
+    letter-spacing:.15em; text-transform:uppercase;
+    font-family:'Unbounded',sans-serif; font-weight:400;
+    display:flex; align-items:center; gap:8px;
+    position:relative; z-index:1;
+    animation:bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100%{ transform:translateY(0); }
+    50%    { transform:translateY(6px); }
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width:780px; margin:0 auto; padding:0 2rem; }
+
+  /* ── INTRO GRID ── */
+  .intro-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap:1px; background:var(--border);
+    border:1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+  .intro-cell {
+    background:var(--bg);
+    padding:1.5rem 1.25rem;
+    position:relative; overflow:hidden;
+  }
+  .intro-cell-icon { font-size:32px; margin-bottom:.6rem; opacity:.7; }
+  .intro-cell-title {
+    font-family:'Bebas Neue',sans-serif; font-size:22px;
+    line-height:.95; color:var(--white); margin-bottom:.4rem;
+  }
+  .intro-cell-sub {
+    font-size:12px; color:var(--muted); line-height:1.5; font-weight:300;
+  }
+  .intro-cell-num {
+    position:absolute; bottom:.5rem; right:.75rem;
+    font-family:'Bebas Neue',sans-serif; font-size:64px;
+    color:rgba(238,233,223,.04); line-height:1;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding:4rem 0;
+    border-bottom:1px solid var(--border);
+    position:relative; overflow:hidden;
+  }
+
+  .section-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:5px 14px; border-radius:2px;
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    margin-bottom:1.25rem;
+  }
+  .b-orange { background:rgba(232,130,12,.1); color:var(--orange); border:1px solid rgba(232,130,12,.25); }
+  .b-red    { background:rgba(214,60,48,.1);  color:var(--red);    border:1px solid rgba(214,60,48,.28); }
+  .b-violet { background:rgba(124,92,191,.1); color:var(--violet); border:1px solid rgba(124,92,191,.25); }
+  .b-teal   { background:rgba(14,155,138,.1); color:var(--teal);   border:1px solid rgba(14,155,138,.25); }
+  .b-yellow { background:rgba(212,160,23,.08);color:var(--yellow); border:1px solid rgba(212,160,23,.2); }
+  .b-dark   { background:rgba(238,233,223,.04);color:var(--off);   border:1px solid var(--border2); }
+
+  .section-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: clamp(36px,7vw,72px);
+    line-height:.93; letter-spacing:.01em;
+    color:var(--white); margin-bottom:1.5rem;
+  }
+  .a-orange { color:var(--orange); }
+  .a-red    { color:var(--red); }
+  .a-violet { color:var(--violet); }
+  .a-teal   { color:var(--teal); }
+  .a-yellow { color:var(--yellow); }
+
+  .body-text { font-size:15.5px; line-height:1.88; color:var(--off); font-weight:300; }
+  .body-text p { margin-bottom:1rem; }
+  .body-text p:last-child { margin-bottom:0; }
+  .body-text strong { color:var(--white); font-weight:600; }
+
+  .pull-quote {
+    font-family:'Literata',serif; font-size:clamp(17px,2.5vw,22px);
+    font-style:italic; line-height:1.45; color:var(--white);
+    border-left:3px solid var(--orange);
+    padding:1rem 1.5rem; margin:2rem 0;
+    background:rgba(232,130,12,.04);
+  }
+  .pq-red    { border-color:var(--red);    background:rgba(214,60,48,.04); }
+  .pq-violet { border-color:var(--violet); background:rgba(124,92,191,.04); }
+  .pq-teal   { border-color:var(--teal);   background:rgba(14,155,138,.04); }
+  .pq-yellow { border-color:var(--yellow); background:rgba(212,160,23,.04); }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+    gap:1rem; margin:2rem 0;
+  }
+  .stat-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.25rem;
+  }
+  .stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:46px;
+    line-height:1; margin-bottom:5px;
+  }
+  .n-orange { color:var(--orange); }
+  .n-red    { color:var(--red); }
+  .n-violet { color:var(--violet); }
+  .n-teal   { color:var(--teal); }
+  .n-yellow { color:var(--yellow); }
+  .stat-label { font-size:13px; color:var(--muted); line-height:1.45; font-weight:300; }
+
+  /* ── TWO COL ── */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0; }
+  @media(max-width:560px){ .two-col{ grid-template-columns:1fr; } }
+
+  .mini-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.25rem;
+  }
+  .mini-card-title {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--off); margin-bottom:.7rem;
+  }
+  .mini-card-body { font-size:13.5px; color:var(--muted); line-height:1.65; font-weight:300; }
+
+  /* ── PILL LIST ── */
+  .pill-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:1.5rem; }
+  .pill {
+    padding:4px 13px; border-radius:2px; font-size:12.5px;
+    font-family:'Literata',serif; font-weight:400; border:1px solid;
+  }
+  .p-orange { border-color:rgba(232,130,12,.4); color:var(--orange); }
+  .p-red    { border-color:rgba(214,60,48,.4);  color:#E07068; }
+  .p-violet { border-color:rgba(124,92,191,.4); color:var(--violet); }
+  .p-teal   { border-color:rgba(14,155,138,.4); color:var(--teal); }
+  .p-yellow { border-color:rgba(212,160,23,.35);color:var(--yellow); }
+  .p-white  { border-color:var(--border2);      color:var(--off); }
+
+  /* ── WARN BOX ── */
+  .warn-box {
+    border:1px solid rgba(212,160,23,.22); background:rgba(212,160,23,.03);
+    border-radius:3px; padding:1.2rem 1.4rem; margin:1.5rem 0;
+    font-size:14px; line-height:1.7; color:var(--off);
+  }
+  .warn-box strong { color:var(--yellow); }
+
+  /* ── EXPOSE BOX ── */
+  .expose-box {
+    background:var(--bg2); border:1px solid var(--border2);
+    border-left:4px solid var(--off);
+    border-radius:0 3px 3px 0;
+    padding:2rem 1.75rem; margin-top:2rem;
+  }
+
+  /* ── PROGRESS BARS ── */
+  .prog-block {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.5rem; margin:1.5rem 0;
+  }
+  .prog-label-top {
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:1.25rem;
+  }
+  .prog-row {
+    display:flex; align-items:center; gap:12px;
+    padding:.65rem 0; border-bottom:1px solid var(--border);
+  }
+  .prog-row:last-child { border-bottom:none; }
+  .prog-name {
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    color:var(--muted); width:130px; flex-shrink:0; line-height:1.3;
+  }
+  .prog-track {
+    flex:1; height:6px; background:rgba(238,233,223,.06);
+    border-radius:3px; overflow:hidden;
+  }
+  .prog-fill { height:100%; border-radius:3px; transition:width 1.2s ease; }
+  .prog-val {
+    font-family:'Bebas Neue',sans-serif; font-size:18px;
+    width:55px; text-align:right; flex-shrink:0;
+  }
+
+  /* ── GHOST NUM ── */
+  .ghost { 
+    font-family:'Bebas Neue',sans-serif; font-size:180px; line-height:.8;
+    color:transparent; -webkit-text-stroke:1px rgba(238,233,223,.04);
+    position:absolute; right:-10px; top:2rem;
+    user-select:none; pointer-events:none;
+  }
+
+  /* ── BODY MAP ── */
+  .body-map {
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0;
+  }
+  @media(max-width:500px){ .body-map{ grid-template-columns:1fr; } }
+  .bm-organ {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1rem 1.25rem;
+    display:flex; align-items:flex-start; gap:.75rem;
+  }
+  .bm-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+  .bm-name {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase;
+    color:var(--off); margin-bottom:.3rem;
+  }
+  .bm-detail { font-size:12.5px; color:var(--muted); line-height:1.55; font-weight:300; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding:5rem 0; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-glow {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(232,130,12,.06) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .cta-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(38px,9vw,88px);
+    line-height:.93; color:var(--white);
+    margin-bottom:1.5rem; position:relative; z-index:1;
+  }
+  .cta-title span { color:var(--orange); }
+  .cta-text {
+    font-size:16px; line-height:1.7; color:var(--off);
+    max-width:490px; margin:0 auto 2.5rem;
+    font-style:italic; font-weight:300;
+    position:relative; z-index:1;
+  }
+  .cta-btns {
+    display:flex; gap:1rem; justify-content:center;
+    flex-wrap:wrap; position:relative; z-index:1;
+  }
+  .btn {
+    padding:13px 26px; border-radius:2px;
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    cursor:pointer; transition:all .2s; border:1px solid;
+    background:transparent; text-decoration:none;
+  }
+  .btn-prim { background:var(--orange); color:var(--bg); border-color:var(--orange); }
+  .btn-prim:hover { background:#c86d06; border-color:#c86d06; transform:translateY(-1px); }
+  .btn-out  { color:var(--white); border-color:rgba(238,233,223,.25); }
+  .btn-out:hover { border-color:var(--white); background:rgba(238,233,223,.05); }
+
+  .share-box {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.4rem;
+    max-width:460px; margin:1.5rem auto 0; text-align:center;
+  }
+  .share-box p {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:1rem;
+  }
+
+  /* ── HOME LINK ── */
+  .home-link-bar {
+    background:var(--bg2); border-top:1px solid var(--border);
+    padding:1rem 2rem;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .home-link-bar a {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .home-link-bar a:hover { color:var(--white); }
+  .issue-badge {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--orange);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top:1px solid var(--border); padding:2rem;
+    font-size:12px; color:var(--muted); line-height:1.7;
+    font-style:italic;
+  }
+
+  /* ── FADE IN ── */
+  .fi { opacity:0; transform:translateY(20px); transition:opacity .65s ease, transform .65s ease; }
+  .fi.in { opacity:1; transform:translateY(0); }
+
+  /* ── TABLE ── */
+  .data-table { width:100%; border-collapse:collapse; font-size:14px; margin:1.5rem 0; }
+  .data-table th {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+    padding:.7rem 1rem; border-bottom:1px solid var(--border2); text-align:left;
+  }
+  .data-table td {
+    padding:.7rem 1rem; border-bottom:1px solid var(--border);
+    color:var(--off); line-height:1.4; font-weight:300;
+  }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--white); font-weight:400; }
+  .td-r { color:var(--red) !important; }
+  .td-o { color:var(--orange) !important; }
+  .td-g { color:#6EE7A0 !important; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">невидимі<span>.</span>вбивці</div>
+  <ul class="nav-links">
+    <li><a href="#plastics">Пластик</a></li>
+    <li><a href="#pfas">PFAS</a></li>
+    <li><a href="#micro">Мікропластик</a></li>
+    <li><a href="#glyphosate">Гліфосат</a></li>
+    <li><a href="#villain">Хто стоїть</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="drip-container">
+    <div class="drip"></div><div class="drip"></div>
+    <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-kicker">Випуск № 03 · Хімічна безпека</div>
+    <h1 class="hero-title">
+      НЕ<span class="acc-orange">ВИДИМІ</span><br>
+      <span class="acc-red">ВБИВ</span>ЦІ<br>
+    </h1>
+    <p class="hero-deck">Пластик у мозку. Вічні хімікати у крові. Гербіцид у сечі дітей. Всього цього немає на жодній упаковці — але всі ці речовини вже всередині вас прямо зараз.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">97%</div>
+        <div class="hero-stat-label">американців мають PFAS у крові. Україна — не виняток</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">87%</div>
+        <div class="hero-stat-label">дітей мають гліфосат у сечі — дані CDC</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">+50%</div>
+        <div class="hero-stat-label">мікропластику в мозку людини за 8 років — 2016 vs 2024</div>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; гортай вниз</div>
+  </div>
+</section>
+
+<!-- INTRO GRID -->
+<div class="container">
+  <div class="intro-grid fi">
+    <div class="intro-cell">
+      <div class="intro-cell-icon">🧴</div>
+      <div class="intro-cell-title">ПЛАСТИК<br>& ЕРС</div>
+      <div class="intro-cell-sub">144 токсичних хімікати в побутовому пластику — BPA, фталати, ПАВ</div>
+      <div class="intro-cell-num">01</div>
+    </div>
+    <div class="intro-cell">
+      <div class="intro-cell-icon">♾️</div>
+      <div class="intro-cell-title">PFAS<br>ВІЧНІ</div>
+      <div class="intro-cell-sub">«Вічні хімікати» — у сковорідках, одязі, воді, крові кожного</div>
+      <div class="intro-cell-num">02</div>
+    </div>
+    <div class="intro-cell">
+      <div class="intro-cell-icon">🔬</div>
+      <div class="intro-cell-title">МІКРО<br>ПЛАСТИК</div>
+      <div class="intro-cell-sub">Знайдений у мозку, серці, яєчках, плаценті і грудному молоці</div>
+      <div class="intro-cell-num">03</div>
+    </div>
+    <div class="intro-cell">
+      <div class="intro-cell-icon">🌾</div>
+      <div class="intro-cell-title">ГЛІФО<br>САТ</div>
+      <div class="intro-cell-sub">Найпоширеніший гербіцид світу — в хлібі, вівсянці, сечі дітей</div>
+      <div class="intro-cell-num">04</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECTION 1: PLASTICS / EDC -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="container" id="plastics">
+<section class="section fi">
+  <div class="ghost">1</div>
+  <div class="section-badge b-orange">🧴 Ендокринні руйнівники</div>
+  <h2 class="section-title">ПЛАСТИК:<br><span class="a-orange">ГОРМОНАЛЬНА</span><br>ЗБРОЯ</h2>
+
+  <div class="body-text">
+    <p>В одному реченні: <strong>пластик що оточує вас щодня містить хімікати що імітують ваші гормони — і тіло не може відрізнити їх від власного естрогену.</strong> Наслідки: рак, безпліддя, діабет, неврологічні порушення у дітей — і все це накопичується роками без жодних гострих симптомів.</p>
+    <p>Ендокринні руйнівники (ЕРС) — це речовини що блокують, імітують або порушують роботу гормональної системи. <strong>За оцінками Ендокринного товариства, з 85 000 штучних хімікатів у світі 1 000 або більше є потенційними ЕРС.</strong> Вони в упаковці їжі, дитячих іграшках, косметиці, побутовій хімії, килимах, оббивці меблів і навіть медичних трубках.</p>
+    <p><strong>BPA (бісфенол А)</strong> — найвідоміший. Використовується для виготовлення полікарбонатних пластиків і епоксидних смол. Мігрує у їжу і напої, особливо при нагріванні. Навіть упаковки «BPA-Free» часто містять BPS або BPF — аналоги з не меншою ендокринною активністю.</p>
+    <p><strong>Фталати</strong> — пластифікатори у сотнях продуктів: лак для нігтів, лак для волосся, шампунь, харчова упаковка, ПВХ-підлога, дитячі іграшки. DEHP — найпоширеніший фталат у пластиках — класифікований IARC як <strong>можливий канцероген і руйнівник репродуктивної системи</strong>. Зв'язаний з ранньою статевою зрілістю у хлопчиків.</p>
+  </div>
+
+  <div class="pull-quote">«Пластик що ми використовуємо щодня виділяє "шкідливий коктейль" ендокринних руйнівників. Це не метафора — це задокументована хімія» — Джоді Флос, Університет Іллінойсу, 2024</div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num n-orange">144</div>
+      <div class="stat-label">небезпечних хімікати або хімічних групи виявлені у побутових пластиках за звітом ООН</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-orange">1000+</div>
+      <div class="stat-label">потенційних ендокринних руйнівників серед 85 000 штучних хімікатів у світі</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-orange">$250B</div>
+      <div class="stat-label">щорічні витрати системи охорони здоров'я США спричинені ЕРС у пластиках — 2018</div>
+    </div>
+  </div>
+
+  <div class="body-text" style="margin-top:1.5rem;">
+    <p>Ключовий принцип який індустрія заперечує: <strong>«доза не завжди визначає отруту»</strong> у випадку ЕРС. На відміну від класичних токсинів, ендокринні руйнівники часто більш небезпечні у низьких дозах — саме тому існуючі методи тестування безпечності, засновані на великих дозах, принципово не виявляють їх реальної небезпеки. Це не помилка системи — це її «фіча» зручна для виробників.</p>
+    <p>Найвразливіший момент — <strong>внутрішньоутробний розвиток і раннє дитинство</strong>. Вплив у цей час пов'язаний з порушеннями що виявляться тільки через роки або десятиліття: ожиріння, діабет 2 типу, рак у дорослому віці, когнітивні порушення.</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Речовина</th><th>Де міститься</th><th>Ефект</th><th>Офіц. статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>BPA</td><td>Пластик, консерви, чеки</td><td class="td-o">Імітує естроген</td><td class="td-o">Обмежено в ЄС</td></tr>
+      <tr><td>DEHP фталат</td><td>ПВХ, іграшки, упаковка</td><td class="td-r">Руйнує репрод. систему</td><td class="td-o">IARC Гр.2B</td></tr>
+      <tr><td>Паrabens</td><td>Косметика, шампуні</td><td class="td-o">Блокує гормони</td><td class="td-o">Частково заборонено</td></tr>
+      <tr><td>Діоксини</td><td>Спалювання ПВХ, м'ясо</td><td class="td-r">Канцероген Гр.1</td><td class="td-r">Заборонені, але скрізь</td></tr>
+      <tr><td>BPS / BPF</td><td>«BPA-Free» пластик</td><td class="td-o">Ті ж ефекти що BPA</td><td class="td-g">«Безпечна» заміна</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pill-list">
+    <span class="pill p-orange">Пляшки BPA</span>
+    <span class="pill p-orange">ПВХ-підлога</span>
+    <span class="pill p-orange">Лак для нігтів</span>
+    <span class="pill p-orange">Консерви (внутр. покриття)</span>
+    <span class="pill p-orange">Термопаперові чеки</span>
+    <span class="pill p-orange">Харчова плівка PVC</span>
+    <span class="pill p-orange">Дитячі іграшки з м'якого пластику</span>
+    <span class="pill p-orange">Шампуні з парабенами</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECTION 2: PFAS -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="section fi" id="pfas">
+  <div class="ghost">2</div>
+  <div class="section-badge b-violet">♾️ PFAS — вічні хімікати</div>
+  <h2 class="section-title">ВІЧНІ<br><span class="a-violet">ХІМІКАТИ</span><br>У КОЖНОМУ</h2>
+
+  <div class="body-text">
+    <p>PFAS (перфторалкільні та поліфторалкільні речовини) — клас із тисяч хімікатів що використовуються з 1940-х. Їх цінують за водо- і жировідштовхувальні властивості. <strong>Їх називають «вічними» бо вони не розкладаються в природі і накопичуються в організмі роками.</strong> Тефлонові сковорідки, непромокаючий одяг, упаковка для фастфуду, деякі засоби для миття зубів — PFAS скрізь.</p>
+    <p>Найтривожніший факт: <strong>як мінімум 97% протестованих американців мають з'єднання PFAS в рідинах організму.</strong> Це не вибіркові люди з промислових зон — це репрезентативна вибірка населення. Україна тестування не проводить, але джерела впливу ті самі.</p>
+    <p>Дослідження USC 2025 року проаналізувало дані про рак у 156 мільйонів американців (половина населення) і з'єднало їх з даними PFAS у питній воді. Висновок: <strong>райони з забрудненою PFAS водою мають на 33% вищу захворюваність певними видами раку</strong> — дихальної, травної, ендокринної систем, ротоглотки. Оціночно PFAS у питній воді додає від 4 000 до 7 000 випадків раку щороку тільки у США.</p>
+    <p>PFOA (компонент тефлону) вже класифікований IARC як <strong>канцероген 1 групи</strong> — той самий клас що й тютюн. Пов'язаний з раком нирок. PFOS — з раком яєчок. Вся група PFAS пов'язана з порушенням фертильності, затримкою розвитку дітей, порушенням функції щитовидної залози, зниженням ефективності вакцин і ожирінням.</p>
+  </div>
+
+  <div class="pull-quote pq-violet">«PFAS від виробництва потрапляють у ґрунт і воду. Вони вже у добривах, худобі, питній воді — і в нас. Ланцюжок замкнений» — Endocrine Society, 2024</div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num n-violet">97%</div>
+      <div class="stat-label">протестованих мають PFAS у крові — найповсюдніший хімічний забруднювач в тілі людини</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-violet">+33%</div>
+      <div class="stat-label">підвищення захворюваності раком у районах з PFAS-забрудненою питною водою</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-violet">7 000</div>
+      <div class="stat-label">додаткових випадків раку на рік у США від PFAS у питній воді — оцінка USC 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-violet">Гр.1</div>
+      <div class="stat-label">PFOA (тефлон) — канцероген 1 групи за IARC з 2023. Той самий клас що й тютюн</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title">Де PFAS у побуті</div>
+      <div class="mini-card-body" style="color:var(--off);">Тефлонові та антипригарні сковорідки, непромокаючий одяг Gore-Tex і аналоги, упаковка для піци та фастфуду, мікрохвильовий попкорн (внутр. покриття пакету), зубна нитка Oral-B Glide, килими та меблева оббивка з покриттям Scotchguard, деякі засоби для догляду за взуттям.</div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title">Задокументовані ефекти на здоров'я</div>
+      <div class="mini-card-body" style="color:var(--off);">Рак нирок (PFOA), рак яєчок (PFOS), порушення фертильності, гіпотиреоз, затримка розвитку у дітей, підвищений холестерин, зниження ефективності вакцин (зокрема від кору у дітей), ожиріння.</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>Як мінімізувати:</strong> Відмовитись від тефлонових сковорідок на користь чавуну, нержавійки або кераміки без PFAS. Уникати паперових стаканчиків з внутрішнім покриттям. Фільтр для води з активованим вугіллям або зворотним осмосом затримує частину PFAS. Перевіряти одяг — компанії що відмовились від PFAS зазначають це явно.
+  </div>
+
+  <div class="pill-list">
+    <span class="pill p-violet">Тефлонові сковорідки</span>
+    <span class="pill p-violet">Gore-Tex одяг</span>
+    <span class="pill p-violet">Упаковка фастфуду</span>
+    <span class="pill p-violet">Пакети для попкорну</span>
+    <span class="pill p-violet">Зубна нитка Glide</span>
+    <span class="pill p-violet">Scotchguard покриття</span>
+    <span class="pill p-violet">Пожежні піни AFFF</span>
+    <span class="pill p-violet">Питна вода (в більшості країн)</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECTION 3: MICROPLASTICS -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="section fi" id="micro">
+  <div class="ghost">3</div>
+  <div class="section-badge b-red">🔬 Мікропластик · Nature Medicine 2024</div>
+  <h2 class="section-title">ПЛАСТИК<br>У <span class="a-red">МОЗКУ</span><br>ПРЯМО ЗАРАЗ</h2>
+
+  <div class="body-text">
+    <p>У лютому 2024 року журнал Nature Medicine опублікував дослідження Університету Нью-Мексико: вчені виміряли мікропластик у мозку, печінці і нирках людей що померли у 2016 і 2024 роках. Результат шокував навіть авторів: <strong>мозок містив більше пластику ніж печінка чи нирки, і концентрація зросла на 50% за 8 років.</strong></p>
+    <p>Автор дослідження Метью Кемпен заявив: <strong>«Я ніколи б не уявив що це так багато. Мені некомфортно від такої кількості пластику у мозку — і я не збираюсь чекати ще 30 років щоб дізнатись що трапиться коли концентрації зростуть учетверо».</strong></p>
+    <p>Паралельно дослідження у New England Journal of Medicine 2024 виявило: пацієнти з мікропластиком в атеросклеротичних бляшках мали <strong>значно вищий ризик інфаркту, інсульту і смерті</strong> протягом наступних двох років — порівняно з пацієнтами без мікропластику у бляшках.</p>
+    <p>Нанопластики — частки у 1 000 разів менші — <strong>перетинають гематоенцефалічний бар'єр</strong> (захисний фільтр мозку). Дослідження Science Advances 2024: нанопластики поглинаються клітинами і блокують капіляри мозку, провокуючи мікротромби і зниження мозкового кровотоку. Французький дослідник Фабьєн Лагард повідомила парламенту: <strong>«Людина 2024 року має пластик майже у всіх органах тіла. І для дітей народжених у 2040-му буде ще гірше».</strong></p>
+  </div>
+
+  <div class="pull-quote pq-red">«Ми народжуємось попередньо забрудненими» — мікропластик знаходять у плаценті, меконії новонароджених, грудному молоці. Починається ще до першого подиху.</div>
+
+  <!-- BODY MAP -->
+  <div style="margin:1.5rem 0;">
+    <div class="prog-label-top" style="margin-bottom:1rem;">Де знайдений мікропластик у людині — задокументовано</div>
+    <div class="body-map">
+      <div class="bm-organ"><div class="bm-icon">🧠</div><div><div class="bm-name">Мозок</div><div class="bm-detail">Nature Medicine 2024: концентрація вища ніж у печінці або нирках. +50% за 8 років.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">❤️</div><div><div class="bm-name">Серце та судини</div><div class="bm-detail">NEJM 2024: у бляшках артерій — пов'язано з ↑ ризиком інфаркту і інсульту.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">🫁</div><div><div class="bm-name">Легені</div><div class="bm-detail">Вдихання мікроволокон — особливо синтетичний одяг і килими.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">🩸</div><div><div class="bm-name">Кров</div><div class="bm-detail">Виявлений у зразках крові дорослих та дітей у кількох незалежних дослідженнях.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">🧬</div><div><div class="bm-name">Яєчка</div><div class="bm-detail">Серпень 2024: у чоловіків середня концентрація 328 мкг/г тканини.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">🤱</div><div><div class="bm-name">Плацента і молоко</div><div class="bm-detail">Мікропластик передається дитині ще до народження і через грудне молоко.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">🦷</div><div><div class="bm-name">Лімфовузли</div><div class="bm-detail">Частки накопичуються в лімфатичній системі — вузлові ворота імунітету.</div></div></div>
+      <div class="bm-organ"><div class="bm-icon">🫀</div><div><div class="bm-name">Печінка та нирки</div><div class="bm-detail">Nature Medicine: зафіксовано у всіх зразках, але концентрація нижча ніж у мозку.</div></div></div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num n-red">+50%</div>
+      <div class="stat-label">більше мікропластику в мозку людей у 2024 порівняно з 2016 — за 8 років</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-red">0.5%</div>
+      <div class="stat-label">тканини мозку складає пластик у деяких зразках 2024 року — 4 800 мкг/г</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-red">2024</div>
+      <div class="stat-label">рік першої публікації у Nature Medicine про мікропластик у мозку живих людей</div>
+    </div>
+  </div>
+
+  <div class="body-text" style="margin-top:1.5rem;">
+    <p>Як він потрапляє всередину? <strong>Вода у пластикових пляшках</strong> — одне дослідження виявило 240 000 частинок нанопластику в одному літрі бутильованої води. Морепродукти — риби і молюски що живуть у забрудненому пластиком океані. Вдихання — синтетичний одяг у пральній машині виділяє мікроволокна що потрапляють у повітря. Кухонне приладдя — дряпана антипригарна поверхня, пластикові лопатки і дошки для різання.</p>
+    <p>Наука про здоров'я тільки починається. Але вже є зв'язки: запалення, порушення імунної системи, зміни в генній експресії клітин, пошкодження тканин, порушення метаболізму. <strong>Найгірше — ми не знаємо довгострокових наслідків бо дослідження просто ще не встигли їх відстежити. Нас використовують як піддослідних кролів у режимі реального часу.</strong></p>
+  </div>
+
+  <div class="pill-list">
+    <span class="pill p-red">Пластикові пляшки</span>
+    <span class="pill p-red">Синтетичний одяг</span>
+    <span class="pill p-red">Дряпаний антипригар</span>
+    <span class="pill p-red">Пластикові дошки для різання</span>
+    <span class="pill p-red">Морепродукти</span>
+    <span class="pill p-red">Чайні пакетики (деякі)</span>
+    <span class="pill p-red">Сіль морська</span>
+    <span class="pill p-red">Пиво (пляшкове)</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECTION 4: GLYPHOSATE -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="section fi" id="glyphosate">
+  <div class="ghost">4</div>
+  <div class="section-badge b-yellow">🌾 Гліфосат · Roundup · Bayer</div>
+  <h2 class="section-title">ГЛІФОСАТ:<br><span class="a-yellow">В ХЛІБІ</span><br>В ДІТЯХ<br>СКРІЗЬ</h2>
+
+  <div class="body-text">
+    <p>Гліфосат — активна речовина гербіциду Roundup від Monsanto (тепер Bayer). Це <strong>найпоширеніший гербіцид в історії людства</strong> — щороку в США вносять понад 90 000 тонн. Він не просто на полях: його розпилюють безпосередньо на пшеницю і овес перед збором врожаю <em>як десикант</em> (для висушування) — тому він у хлібі, вівсянці, пластівцях і навіть дитячому харчуванні.</p>
+    <p>CDC перевірив 2 310 зразків сечі репрезентативної вибірки американців — <strong>80% мали гліфосат</strong>. Серед дітей — <strong>87%</strong>. Дослідники назвали це «тривожним». Bayer і Monsanto стверджують що це безпечно.</p>
+    <p>IARC у 2015 класифікував гліфосат як <strong>«ймовірний канцероген» (група 2A)</strong> — переважно через зв'язок з неходжкінською лімфомою. Bayer успадкував від Monsanto близько <strong>125 000 позовів</strong> від людей що стверджують: Roundup спричинив їхній рак. Виплачено вже понад $10 млрд компенсацій — але гербіцид досі продається.</p>
+    <p>Нові дані 2023–2024: гліфосат <strong>порушує розвиток мозку дітей</strong> (дослідження вагітних жінок Пуерто-Ріко — затримки нейророзвитку у 24 місяці), <strong>пов'язаний з чоловічим безпліддям</strong> (2024), пошкоджує ДНК (2024, Chemosphere). Підлітки з вищими рівнями гліфосату гірше виконують тести на пам'ять і соціальне сприйняття.</p>
+  </div>
+
+  <div class="pull-quote pq-yellow">«Перейшовши на органічне харчування лише на 6 днів, дорослі і діти знижують рівень гліфосату в сечі на 70%» — це і є відповідь на питання звідки він береться.</div>
+
+  <!-- PROGRESS BARS -->
+  <div class="prog-block" id="glyph-bars">
+    <div class="prog-label-top">Гліфосат у продуктах — дані EWG і незалежних лабораторій</div>
+    <div class="prog-row">
+      <div class="prog-name">Вівсянка Quaker</div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:var(--red);" data-w="95%"></div></div>
+      <div class="prog-val" style="color:var(--red)">HIGH</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-name">Cheerios (Nestle)</div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:var(--red);" data-w="88%"></div></div>
+      <div class="prog-val" style="color:var(--red)">HIGH</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-name">Kellogg's NutriGrain</div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:var(--orange);" data-w="72%"></div></div>
+      <div class="prog-val" style="color:var(--orange)">MED</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-name">Пшеничний хліб</div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:var(--orange);" data-w="60%"></div></div>
+      <div class="prog-val" style="color:var(--orange)">MED</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-name">Органічна вівсянка</div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:var(--green);" data-w="8%"></div></div>
+      <div class="prog-val" style="color:var(--green)">LOW</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num n-yellow">87%</div>
+      <div class="stat-label">дітей у репрезентативній вибірці CDC мають гліфосат у сечі</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-yellow">2A</div>
+      <div class="stat-label">клас канцерогенності за IARC — «ймовірний» рак, переважно неходжкінська лімфома</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-yellow">$10B+</div>
+      <div class="stat-label">виплачено Bayer у компенсаціях за позовами рак-Roundup. Продукт досі продається</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-yellow">−70%</div>
+      <div class="stat-label">зниження гліфосату в сечі після 6 днів органічного харчування</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>Нова Зеландія 2024:</strong> Міністерство первинних галузей пропонує підвищити допустимий рівень гліфосату в пшениці, ячмені і вівсі на <strong>9 900%</strong> — з 0.1 до 10 мг/кг. Поки вчені документують шкоду — регулятори в деяких країнах йдуть у протилежному напрямку.
+  </div>
+
+  <div class="pill-list">
+    <span class="pill p-yellow">Вівсяні пластівці</span>
+    <span class="pill p-yellow">Пшеничний хліб</span>
+    <span class="pill p-yellow">Дитяче харчування на зерновій основі</span>
+    <span class="pill p-yellow">Сухі сніданки / мюслі</span>
+    <span class="pill p-yellow">Пиво і пшеничні напої</span>
+    <span class="pill p-yellow">Соєві продукти</span>
+    <span class="pill p-yellow">Кукурудзяні продукти</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECTION 5: WHAT TO DO -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="section fi" id="protect">
+  <div class="ghost">5</div>
+  <div class="section-badge b-teal">✓ Що робити прямо зараз</div>
+  <h2 class="section-title">ПРАКТИ<br>ЧНИ<br><span class="a-teal">КРОКИ</span></h2>
+
+  <div class="body-text">
+    <p>Повністю уникнути неможливо — але значно знизити навантаження реально. Кожен з цих кроків має наукове обґрунтування і не вимагає радикальних змін у способі життя.</p>
+  </div>
+
+  <div class="two-col" style="margin-top:1.5rem;">
+    <div class="mini-card" style="border-color:rgba(14,155,138,.2);">
+      <div class="mini-card-title" style="color:var(--teal);">Від пластику і ЕРС</div>
+      <div class="mini-card-body" style="color:var(--off); line-height:1.75;">
+        → Скляна або нержавіюча тара замість пластику<br>
+        → Ніколи не нагрівати їжу в пластику (мікрохвильовка!)<br>
+        → Скляні або металеві контейнери для зберігання<br>
+        → Косметика без парабенів і фталатів<br>
+        → Уникати м'якого ПВХ в іграшках і підлозі<br>
+        → Термопаперові чеки — не тримати довго в руках
+      </div>
+    </div>
+    <div class="mini-card" style="border-color:rgba(14,155,138,.2);">
+      <div class="mini-card-title" style="color:var(--teal);">Від PFAS</div>
+      <div class="mini-card-body" style="color:var(--off); line-height:1.75;">
+        → Чавунна або нержавіюча сковорідка замість тефлону<br>
+        → Фільтр зворотного осмосу для питної води<br>
+        → Уникати упаковки фастфуду — вона просочена PFAS<br>
+        → Перевіряти одяг (деякі бренди вже без PFAS)<br>
+        → Не купувати меблі/килими з "захисним покриттям"
+      </div>
+    </div>
+    <div class="mini-card" style="border-color:rgba(14,155,138,.2);">
+      <div class="mini-card-title" style="color:var(--teal);">Від мікропластику</div>
+      <div class="mini-card-body" style="color:var(--off); line-height:1.75;">
+        → Фільтрована або кип'ячена вода, не бутильована<br>
+        → Замінити пластикові дошки для різання<br>
+        → Не дряпати антипригарні поверхні<br>
+        → Фільтр Guppy Bag для прання синтетики<br>
+        → Вентиляція — часте провітрювання знижує частки у повітрі
+      </div>
+    </div>
+    <div class="mini-card" style="border-color:rgba(14,155,138,.2);">
+      <div class="mini-card-title" style="color:var(--teal);">Від гліфосату</div>
+      <div class="mini-card-body" style="color:var(--off); line-height:1.75;">
+        → Органічна вівсянка і злакові — найефективніший крок<br>
+        → За 6 днів органіки рівень гліфосату у сечі падає на 70%<br>
+        → Мити усі фрукти і овочі<br>
+        → Обирати продукти без ГМО (їх менше обробляють Roundup)<br>
+        → Урізноманітнити раціон — менше залежати від зернових
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECTION 6: VILLAIN -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="section fi" id="villain">
+  <div class="ghost">6</div>
+  <div class="section-badge b-dark">☠ Хто і чому не зупиняється</div>
+  <h2 class="section-title">ЛЕГАЛЬНИЙ<br>ХІМІЧНИЙ<br><span style="color:var(--off);">ГЕНОЦИД</span><br><span class="a-red">V3.0</span></h2>
+
+  <div class="body-text">
+    <p>Три чверті з описаного вище — не секретна інформація. Вона задокументована в рецензованих наукових журналах, парламентських звітах і навіть у виграних судових справах. Проте жоден CEO Dow Chemical, 3M, Bayer чи DuPont не сидить у тюрмі. Чому?</p>
+    <p><strong>3M виробляла PFAS з 1940-х. Вже у 1970-х мала внутрішні дані про накопичення у крові людей.</strong> Публічно нічого не повідомляла. Виплатила $10 млрд у 2023 році за забруднення питної води і погодилась припинити виробництво до 2025-го. Штраф = 1.5 місяці прибутку. Після цього акції компанії навіть зросли.</p>
+    <p>Monsanto (тепер Bayer) <strong>десятиліттями фінансувала підставні наукові роботи</strong> через практику «ghostwriting» — компанія писала статті, а вчені підписували як свої. Це розкрилось у судових документах «Monsanto Papers» 2017 року. Нікого не засудили. Bayer виплатила $11 млрд, придбала нові компанії і продовжує продавати Roundup.</p>
+    <p>DuPont знала про небезпеку PFOA з 1960-х — і продовжувала виробляти тефлон без попереджень. Фільм «Темні води» (2019) документує як один юрист і одна компанія змінили хід справи — і як DuPont тягнула її роками. Компанія виплатила $671 млн. Бонуси топ-менеджерів не постраждали.</p>
+    <p><strong>Механізм захисту однаковий у всіх випадках:</strong> виробляти наукову невизначеність, фінансувати «незалежні» дослідження що не знаходять ефекту, лобіювати регуляторів, затягувати позови роками поки жертви вмирають, і зрештою платити штраф менший за прибуток від продажу небезпечного продукту.</p>
+  </div>
+
+  <div class="expose-box">
+    <div class="body-text">
+      <p><strong>«Регуляторне захоплення» — офіційний термін.</strong> EPA (американський регулятор довкілля), FDA (харчова і медична безпека), EFSA в ЄС — всі вони частково укомплектовані людьми що прийшли з індустрії або підуть туди після служби. Феномен «обертових дверей» задокументований в академічних роботах і є системним а не виключенням.</p>
+      <p style="margin-top:.75rem;"><strong>Чому армії не воюють з ними:</strong> бо вони не порушують законів. Вони допомагають писати закони. Різниця між «вбивати швидко і нелегально» і «вбивати повільно і легально» — у першому випадку є прокурор, у другому — є лобіст.</p>
+      <p style="margin-top:.75rem;"><strong>Що змінюється:</strong> судові позови з відкриттям внутрішніх документів (Monsanto Papers, PFAS litigation) стали найефективнішим інструментом. Не регулятори — а присяжні. Кожна виплата компенсацій — це визнання через цивільне а не кримінальне право. Повільно, недостатньо, але рухається.</p>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num n-red">1960-і</div>
+      <div class="stat-label">DuPont знала про небезпеку PFOA — і мовчала до 2000-х. Понад 40 років замовчування</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-red">$10B</div>
+      <div class="stat-label">3M виплатила за PFAS у воді. 1.5 місяці прибутку. Акції зросли після новини</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-red">125K</div>
+      <div class="stat-label">позовів успадкував Bayer від Monsanto. Виплатив $11 млрд. Roundup досі продається</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num n-red">0</div>
+      <div class="stat-label">кримінальних вироків топ-менеджерам за свідоме приховування токсичності їх продуктів</div>
+    </div>
+  </div>
+
+  <div class="pill-list">
+    <span class="pill p-red">3M — PFAS приховувала з 1970-х</span>
+    <span class="pill p-red">DuPont — PFOA з 1960-х</span>
+    <span class="pill p-red">Monsanto Papers — ghostwriting</span>
+    <span class="pill p-white">EPA «обертові двері» з індустрією</span>
+    <span class="pill p-red">Штрафи = бюджет виробництва</span>
+    <span class="pill p-white">Кримінальних вироків: нуль</span>
+    <span class="pill p-red">Bayer: $11B виплат — продукт продається</span>
+  </div>
+</section>
+</div><!-- /container -->
+
+<!-- CTA -->
+<section class="cta-section fi">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <h2 class="cta-title">ТИ<br>ВЖЕ<br><span>ВСЕРЕДИНІ</span></h2>
+    <p class="cta-text">Мікропластик у мозку. PFAS у крові. Гліфосат у сечі. Це не майбутнє — це вже зараз. Але знання — перший крок. Поділись з тими хто важливий.</p>
+    <div class="cta-btns">
+      <button class="btn btn-prim" onclick="copyLink()">↗ Поділитись сторінкою</button>
+      <button class="btn btn-out" onclick="copyTG()">Скопіювати для Telegram</button>
+    </div>
+    <div class="share-box">
+      <p>Зберегти як PDF</p>
+      <button class="btn btn-out" style="font-size:10px;padding:10px 18px;" onclick="window.print()">⬇ Зберегти PDF</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOME LINK BAR -->
+<div class="home-link-bar">
+  <a href="index.html">← Всі випуски</a>
+  <span class="issue-badge">Випуск № 03</span>
+  <a href="yizha_pravda.html">Випуск 01: Що ми їмо →</a>
+</div>
+
+<footer>
+  <div class="container">
+    Джерела: NIEHS Endocrine Disruptors Database, UNEP/WHO Report on EDCs in Plastics (2024), Endocrine Society Global Report (2024), USC Keck School of Medicine — PFAS and Cancer (2025, J. Exposure Science), University of New Mexico — Microplastics in Human Brain (Nature Medicine, 2025), NEJM — Microplastics and Cardiovascular Risk (2024), Science Advances — Nanoplastics and Brain (2024), CDC NHANES Glyphosate Report (2022), EWG Glyphosate in Children's Foods (2018–2024), IARC Monograph on Glyphosate (2015). Матеріал науково-популярний, не є медичною консультацією.
+  </div>
+</footer>
+
+<script>
+// Fade in
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), e.target.dataset.d||0);
+  });
+}, {threshold:.07});
+document.querySelectorAll('.fi').forEach((el,i)=>{ el.dataset.d=(i%4)*80; obs.observe(el); });
+
+// Progress bars
+const pObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.prog-fill').forEach((b,i)=>{
+        setTimeout(()=>{ b.style.width=b.dataset.w; },i*130);
+      });
+    }
+  });
+},{threshold:.3});
+['glyph-bars'].forEach(id=>{ const el=document.getElementById(id); if(el) pObs.observe(el); });
+
+function copyLink(){
+  const btn=event.target;
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    btn.textContent='✓ Скопійовано!';
+    setTimeout(()=>btn.textContent='↗ Поділитись сторінкою',2000);
+  });
+}
+
+function copyTG(){
+  const text=`☢️ НЕВИДИМІ ВБИВЦІ — випуск 03
+
+Речовини яких немає на жодній упаковці — але вони вже у вас всередині:
+
+♾️ PFAS — «ВІЧНІ ХІМІКАТИ»
+97% людей мають їх у крові. Тефлонові сковорідки, непромокаючий одяг, упаковка фастфуду. Райони з PFAS у питній воді мають +33% раку. 3M знала з 1970-х — мовчала. Виплатила $10 млрд → акції зросли.
+
+🧠 МІКРОПЛАСТИК У МОЗКУ
+Nature Medicine 2024: пластику в мозку більше ніж у нирках. +50% за 8 років. Пов'язаний з інфарктом і інсультом. Ми «народжуємось попередньо забрудненими» — є у плаценті і грудному молоці.
+
+🌾 ГЛІФОСАТ У ДІТЯХ  
+87% дітей мають Roundup у сечі — дані CDC. IARC: ймовірний канцероген. Bayer виплатив $11 млрд компенсацій. Roundup досі продається. 6 днів органіки = −70% гліфосату.
+
+🧴 ПЛАСТИК — ГОРМОНАЛЬНА ЗБРОЯ
+144 токсичних хімікати у побутовому пластику. Імітують естроген, руйнують репродуктивну систему. BPA-Free часто просто замінено на BPS — той самий ефект.
+
+✅ ЩО РОБИТИ:
+→ Скляна тара замість пластику
+→ Чавун замість тефлону  
+→ Фільтр зворотного осмосу для води
+→ Органічна вівсянка і злакові
+→ Косметика без парабенів і фталатів
+
+0 кримінальних вироків. Всі платять штрафи менші за прибуток. Так працює легальний хімічний геноцид.
+
+Перешли далі 👇`;
+  const btn=event.target;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Скопійовано!';
+    setTimeout(()=>btn.textContent='Скопіювати для Telegram',2500);
+  });
+}
+</script>
+</body>
+</html>
