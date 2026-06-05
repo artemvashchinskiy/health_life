@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФАРМА ПРАВДА — Як нас вбивають ліками</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@300;400;700;900&family=Literata:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #080A0F;
+    --bg2:    #0D1018;
+    --bg3:    #141820;
+    --white:  #E8F0FF;
+    --off:    #A8B4CC;
+    --muted:  #606878;
+    --border:  rgba(232,240,255,.06);
+    --border2: rgba(232,240,255,.12);
+    --blue:   #3B82F6;
+    --cyan:   #06B6D4;
+    --red:    #EF4444;
+    --orange: #F59E0B;
+    --green:  #22C55E;
+    --violet: #A855F7;
+  }
+
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 16px; line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* pill dissolve animation */
+  .dissolve-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .pill-shape {
+    position: absolute;
+    border-radius: 50px;
+    opacity: 0;
+    animation: pill-drift linear infinite;
+  }
+  @keyframes pill-drift {
+    0%   { opacity:0; transform: translateY(110vh) rotate(0deg); }
+    10%  { opacity:.12; }
+    90%  { opacity:.06; }
+    100% { opacity:0; transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top:0; z-index:100;
+    background: rgba(8,10,15,.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 50px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+  }
+  .nav-logo {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px; letter-spacing:.06em; color:var(--white);
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display:flex; gap:1.5rem; list-style:none; }
+  .nav-links a {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .nav-links a:hover { color:var(--blue); }
+  @media(max-width:620px){ .nav-links{display:none;} }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 5rem 2rem 3rem;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-glow {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 55% 50% at 85% 10%, rgba(59,130,246,.1) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 45% at 8% 88%, rgba(168,85,247,.07) 0%, transparent 60%),
+      radial-gradient(ellipse 35% 35% at 50% 50%, rgba(239,68,68,.04) 0%, transparent 65%);
+  }
+
+  .hero-kicker {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:400;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--blue);
+    margin-bottom:1.5rem; position:relative; z-index:1;
+  }
+  .hero-kicker::before {
+    content:''; display:inline-block;
+    width:24px; height:1px; background:var(--blue);
+    vertical-align:middle; margin-right:10px;
+  }
+  .hero-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(52px,13vw,136px);
+    line-height:.9; letter-spacing:.01em;
+    position:relative; z-index:1; max-width:900px;
+  }
+  .a-blue   { color:var(--blue); }
+  .a-red    { color:var(--red); }
+  .a-orange { color:var(--orange); }
+  .a-cyan   { color:var(--cyan); }
+  .a-violet { color:var(--violet); }
+  .a-green  { color:var(--green); }
+
+  .hero-deck {
+    font-size:clamp(14px,2vw,17px); line-height:1.65;
+    color:var(--off); max-width:580px; margin-top:1.5rem;
+    font-style:italic; font-weight:300; position:relative; z-index:1;
+  }
+  .hero-stats {
+    display:flex; gap:2rem; margin-top:2.5rem;
+    flex-wrap:wrap; position:relative; z-index:1;
+  }
+  .hero-stat { border-left:2px solid var(--blue); padding-left:1rem; }
+  .hero-stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:38px; line-height:1; color:var(--blue);
+  }
+  .hero-stat-label {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); max-width:170px; line-height:1.4;
+  }
+  .scroll-hint {
+    margin-top:3rem; font-size:11px; color:var(--muted);
+    letter-spacing:.15em; text-transform:uppercase;
+    font-family:'Unbounded',sans-serif; font-weight:400;
+    display:flex; align-items:center; gap:8px;
+    position:relative; z-index:1;
+    animation:bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── LAYOUT ── */
+  .container { max-width:780px; margin:0 auto; padding:0 2rem; }
+
+  /* ── BIG STAT ── */
+  .big-stat-box {
+    background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(168,85,247,.04));
+    border: 1px solid rgba(59,130,246,.2);
+    border-radius: 4px; padding: 2rem; margin: 2.5rem 0; text-align: center;
+  }
+  .big-stat-num {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(60px,12vw,110px);
+    line-height:.9; color:var(--blue); margin-bottom:.5rem;
+  }
+  .big-stat-label {
+    font-size:15px; color:var(--off);
+    font-style:italic; font-weight:300; line-height:1.55;
+    max-width:520px; margin:0 auto;
+  }
+  .big-stat-source {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:400;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--muted); margin-top:.75rem;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position:relative; padding-left:2rem; margin:2rem 0; }
+  .timeline::before {
+    content:''; position:absolute; left:.5rem; top:0; bottom:0;
+    width:1px; background:var(--border2);
+  }
+  .tl-item { position:relative; padding-bottom:2rem; }
+  .tl-item:last-child { padding-bottom:0; }
+  .tl-dot {
+    position:absolute; left:-1.75rem; top:.3rem;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--blue); border:2px solid var(--bg);
+    flex-shrink:0;
+  }
+  .tl-year {
+    font-family:'Bebas Neue',sans-serif; font-size:22px;
+    color:var(--blue); line-height:1; margin-bottom:.3rem;
+  }
+  .tl-title {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase;
+    color:var(--white); margin-bottom:.4rem;
+  }
+  .tl-body {
+    font-size:14px; color:var(--off); line-height:1.65; font-weight:300;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding:4rem 0; border-bottom:1px solid var(--border);
+    position:relative; overflow:hidden;
+  }
+  .section-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:5px 14px; border-radius:2px;
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    margin-bottom:1.25rem;
+  }
+  .b-blue   { background:rgba(59,130,246,.1);  color:var(--blue);   border:1px solid rgba(59,130,246,.25); }
+  .b-red    { background:rgba(239,68,68,.1);   color:var(--red);    border:1px solid rgba(239,68,68,.28); }
+  .b-orange { background:rgba(245,158,11,.1);  color:var(--orange); border:1px solid rgba(245,158,11,.25); }
+  .b-violet { background:rgba(168,85,247,.1);  color:var(--violet); border:1px solid rgba(168,85,247,.25); }
+  .b-cyan   { background:rgba(6,182,212,.1);   color:var(--cyan);   border:1px solid rgba(6,182,212,.25); }
+  .b-dark   { background:rgba(232,240,255,.04);color:var(--off);    border:1px solid var(--border2); }
+
+  .section-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(36px,7vw,72px);
+    line-height:.93; letter-spacing:.01em;
+    color:var(--white); margin-bottom:1.5rem;
+  }
+  .ghost {
+    font-family:'Bebas Neue',sans-serif; font-size:180px; line-height:.8;
+    color:transparent; -webkit-text-stroke:1px rgba(59,130,246,.05);
+    position:absolute; right:-10px; top:2rem;
+    user-select:none; pointer-events:none;
+  }
+
+  .body-text { font-size:15.5px; line-height:1.88; color:var(--off); font-weight:300; }
+  .body-text p { margin-bottom:1rem; }
+  .body-text p:last-child { margin-bottom:0; }
+  .body-text strong { color:var(--white); font-weight:600; }
+
+  .pull-quote {
+    font-family:'Literata',serif; font-size:clamp(17px,2.5vw,22px);
+    font-style:italic; line-height:1.45; color:var(--white);
+    border-left:3px solid var(--blue);
+    padding:1rem 1.5rem; margin:2rem 0;
+    background:rgba(59,130,246,.05);
+  }
+  .pq-red    { border-color:var(--red);    background:rgba(239,68,68,.04); }
+  .pq-orange { border-color:var(--orange); background:rgba(245,158,11,.04); }
+  .pq-violet { border-color:var(--violet); background:rgba(168,85,247,.04); }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+    gap:1rem; margin:2rem 0;
+  }
+  .stat-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.25rem;
+  }
+  .stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:44px; line-height:1; margin-bottom:5px;
+  }
+  .n-blue   { color:var(--blue); }
+  .n-red    { color:var(--red); }
+  .n-orange { color:var(--orange); }
+  .n-violet { color:var(--violet); }
+  .n-cyan   { color:var(--cyan); }
+  .stat-label { font-size:13px; color:var(--muted); line-height:1.45; font-weight:300; }
+
+  /* ── TWO COL ── */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0; }
+  @media(max-width:560px){ .two-col{ grid-template-columns:1fr; } }
+
+  .mini-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.25rem;
+  }
+  .mini-card-title {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--off); margin-bottom:.7rem;
+  }
+  .mini-card-body { font-size:13.5px; color:var(--muted); line-height:1.65; font-weight:300; }
+
+  /* ── PILL LIST ── */
+  .pill-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:1.5rem; }
+  .pill {
+    padding:4px 13px; border-radius:2px; font-size:12.5px;
+    font-family:'Literata',serif; font-weight:400; border:1px solid;
+  }
+  .p-blue   { border-color:rgba(59,130,246,.4);  color:var(--blue); }
+  .p-red    { border-color:rgba(239,68,68,.4);   color:#F87171; }
+  .p-orange { border-color:rgba(245,158,11,.4);  color:var(--orange); }
+  .p-violet { border-color:rgba(168,85,247,.4);  color:var(--violet); }
+  .p-cyan   { border-color:rgba(6,182,212,.4);   color:var(--cyan); }
+  .p-white  { border-color:var(--border2);       color:var(--off); }
+
+  /* ── WARN BOX ── */
+  .warn-box {
+    border:1px solid rgba(245,158,11,.2); background:rgba(245,158,11,.03);
+    border-radius:3px; padding:1.2rem 1.4rem; margin:1.5rem 0;
+    font-size:14px; line-height:1.7; color:var(--off);
+  }
+  .warn-box strong { color:var(--orange); }
+
+  /* ── EXPOSE BOX ── */
+  .expose-box {
+    background:var(--bg2); border:1px solid var(--border2);
+    border-left:4px solid var(--off);
+    border-radius:0 3px 3px 0;
+    padding:2rem 1.75rem; margin-top:2rem;
+  }
+
+  /* ── ANTIDEPRESSANT DATA VIZ ── */
+  .data-viz {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.5rem; margin:1.5rem 0;
+  }
+  .dv-label {
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:1.5rem;
+  }
+  .dv-row {
+    display:flex; align-items:center; gap:1rem;
+    padding:.7rem 0; border-bottom:1px solid var(--border);
+  }
+  .dv-row:last-child { border-bottom:none; }
+  .dv-name {
+    font-size:13px; color:var(--off); width:180px;
+    flex-shrink:0; font-weight:300; line-height:1.3;
+  }
+  .dv-bar-wrap { flex:1; }
+  .dv-track {
+    height:20px; background:rgba(232,240,255,.05);
+    border-radius:2px; overflow:hidden; position:relative;
+  }
+  .dv-fill {
+    height:100%; border-radius:2px;
+    transition: width 1.2s ease;
+    display:flex; align-items:center; justify-content:flex-end;
+    padding-right:8px;
+  }
+  .dv-fill-label {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:700;
+    letter-spacing:.08em; color:rgba(8,10,15,.8); white-space:nowrap;
+  }
+  .dv-pct {
+    font-family:'Bebas Neue',sans-serif; font-size:22px;
+    width:55px; text-align:right; flex-shrink:0;
+  }
+
+  /* ── REVOLVING DOOR VISUAL ── */
+  .door-diagram {
+    display:grid; grid-template-columns:1fr auto 1fr; gap:0;
+    margin:1.5rem 0; border:1px solid var(--border);
+    border-radius:3px; overflow:hidden;
+  }
+  .door-side {
+    padding:1.5rem; background:var(--bg3);
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center; gap:.75rem;
+  }
+  .door-middle {
+    background:rgba(59,130,246,.08);
+    border-left:1px solid var(--border);
+    border-right:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    padding:1rem;
+    writing-mode:vertical-rl;
+    font-family:'Bebas Neue',sans-serif; font-size:18px;
+    color:var(--blue); letter-spacing:.1em;
+  }
+  .door-icon { font-size:36px; }
+  .door-title {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--white);
+  }
+  .door-items {
+    font-size:12px; color:var(--muted); line-height:1.8; font-weight:300;
+    list-style:none;
+  }
+  .door-items li::before { content:'→ '; color:var(--blue); }
+  @media(max-width:500px){ .door-diagram{ grid-template-columns:1fr; } .door-middle{ writing-mode:horizontal-tb; } }
+
+  /* ── DATA TABLE ── */
+  .data-table { width:100%; border-collapse:collapse; font-size:13.5px; margin:1.5rem 0; }
+  .data-table th {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+    padding:.7rem 1rem; border-bottom:1px solid var(--border2); text-align:left;
+  }
+  .data-table td {
+    padding:.75rem 1rem; border-bottom:1px solid var(--border);
+    color:var(--off); line-height:1.4; font-weight:300; vertical-align:top;
+  }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--white); font-weight:500; }
+  .td-r { color:var(--red) !important; }
+  .td-o { color:var(--orange) !important; }
+  .td-b { color:var(--blue) !important; }
+  .td-g { color:#86EFAC !important; }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1rem; margin:1.5rem 0;
+  }
+  .tip-card {
+    background:var(--bg3); border:1px solid rgba(6,182,212,.15);
+    border-radius:3px; padding:1.25rem; position:relative; overflow:hidden;
+  }
+  .tip-num {
+    position:absolute; bottom:.4rem; right:.6rem;
+    font-family:'Bebas Neue',sans-serif; font-size:56px;
+    color:rgba(6,182,212,.07); line-height:1;
+  }
+  .tip-title {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--cyan); margin-bottom:.6rem; position:relative; z-index:1;
+  }
+  .tip-body {
+    font-size:13px; color:var(--off); line-height:1.65;
+    font-weight:300; position:relative; z-index:1;
+  }
+
+  /* ── CTA ── */
+  .cta-section { padding:5rem 0; text-align:center; position:relative; overflow:hidden; }
+  .cta-glow {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(59,130,246,.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .cta-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(38px,9vw,88px); line-height:.93;
+    color:var(--white); margin-bottom:1.5rem; position:relative; z-index:1;
+  }
+  .cta-title span { color:var(--blue); }
+  .cta-text {
+    font-size:16px; line-height:1.7; color:var(--off);
+    max-width:490px; margin:0 auto 2.5rem;
+    font-style:italic; font-weight:300; position:relative; z-index:1;
+  }
+  .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+  .btn {
+    padding:13px 26px; border-radius:2px;
+    font-family:'Unbounded',sans-serif; font-size:10px;
+    font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    cursor:pointer; transition:all .2s; border:1px solid;
+    background:transparent; text-decoration:none;
+  }
+  .btn-prim { background:var(--blue); color:var(--bg); border-color:var(--blue); }
+  .btn-prim:hover { background:#2563eb; border-color:#2563eb; transform:translateY(-1px); }
+  .btn-out  { color:var(--white); border-color:rgba(232,240,255,.25); }
+  .btn-out:hover { border-color:var(--white); background:rgba(232,240,255,.05); }
+  .share-box {
+    background:var(--bg3); border:1px solid var(--border);
+    border-radius:3px; padding:1.4rem;
+    max-width:460px; margin:1.5rem auto 0; text-align:center;
+  }
+  .share-box p {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:1rem;
+  }
+
+  /* ── ISSUE NAV ── */
+  .issue-nav {
+    background:var(--bg2); border-top:1px solid var(--border);
+    padding:1rem 2rem;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem;
+  }
+  .issue-nav a {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  .issue-nav a:hover { color:var(--white); }
+  .issue-badge {
+    font-family:'Unbounded',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--blue);
+  }
+
+  footer {
+    border-top:1px solid var(--border); padding:2rem;
+    font-size:12px; color:var(--muted); line-height:1.7; font-style:italic;
+  }
+
+  /* ── FADE IN ── */
+  .fi { opacity:0; transform:translateY(20px); transition:opacity .65s ease,transform .65s ease; }
+  .fi.in { opacity:1; transform:translateY(0); }
+
+  /* ── CASE CARD ── */
+  .case-card {
+    background:var(--bg3); border:1px solid var(--border);
+    border-left:4px solid var(--red);
+    border-radius:0 3px 3px 0; padding:1.5rem; margin:1.25rem 0;
+  }
+  .case-card.orange { border-left-color:var(--orange); }
+  .case-card.violet { border-left-color:var(--violet); }
+  .case-card.blue   { border-left-color:var(--blue); }
+  .case-title {
+    font-family:'Bebas Neue',sans-serif; font-size:24px; line-height:.95;
+    color:var(--white); margin-bottom:.6rem; letter-spacing:.01em;
+  }
+  .case-meta {
+    font-family:'Unbounded',sans-serif; font-size:9px; font-weight:700;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--red); margin-bottom:.75rem;
+  }
+  .case-card.orange .case-meta { color:var(--orange); }
+  .case-card.violet .case-meta { color:var(--violet); }
+  .case-card.blue   .case-meta { color:var(--blue); }
+  .case-body { font-size:14px; color:var(--off); line-height:1.7; font-weight:300; }
+  .case-body strong { color:var(--white); font-weight:600; }
+  .case-footer {
+    display:flex; gap:1.5rem; margin-top:1rem; flex-wrap:wrap;
+  }
+  .case-stat { border-left:2px solid var(--border2); padding-left:.75rem; }
+  .case-stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:28px; line-height:1; color:var(--red);
+  }
+  .case-card.orange .case-stat-num { color:var(--orange); }
+  .case-card.violet .case-stat-num { color:var(--violet); }
+  .case-card.blue   .case-stat-num { color:var(--blue); }
+  .case-stat-label { font-size:11px; color:var(--muted); line-height:1.3; font-weight:300; }
+</style>
+</head>
+<body>
+
+<!-- dissolving pills bg -->
+<div class="dissolve-bg" id="dissolve"></div>
+
+<nav class="nav">
+  <div class="nav-logo">фарма<span>.</span>правда</div>
+  <ul class="nav-links">
+    <li><a href="#hidden">Приховані дані</a></li>
+    <li><a href="#vioxx">Vioxx</a></li>
+    <li><a href="#study329">Study 329</a></li>
+    <li><a href="#fda">FDA</a></li>
+    <li><a href="#protect">Захист</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-kicker">Випуск № 05 · Фармацевтична індустрія</div>
+    <h1 class="hero-title">
+      ЛІ<span class="a-blue">КИ</span><br>
+      ЯКІ<br>
+      <span class="a-red">ВБИ</span><span class="a-orange">ВА</span><span style="color:var(--violet)">ЮТЬ</span>
+    </h1>
+    <p class="hero-deck">Від третини до половини всіх клінічних досліджень ніколи не публікуються. Негативні результати зникають. Препарати отримують схвалення на основі вибіркових даних. FDA фінансується тією ж індустрією що регулює. І ніхто не сидить у тюрмі.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">50%</div>
+        <div class="hero-stat-label">клінічних досліджень ніколи не публікуються — AllTrials</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">55 000</div>
+        <div class="hero-stat-label">смертей від Vioxx — препарату Merck де дані приховувались роками</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">65%</div>
+        <div class="hero-stat-label">бюджету FDA надходить від фармацевтичної індустрії через «збори користувачів»</div>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; гортай вниз</div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- BIG STAT -->
+  <div class="big-stat-box fi">
+    <div class="big-stat-num">97% vs 39%</div>
+    <div class="big-stat-label">Фармацевтичні компанії публікують <strong>97% позитивних</strong> результатів досліджень антидепресантів — і лише <strong>39% негативних або сумнівних</strong>. Ваш лікар приймає рішення на основі цієї вибірки.</div>
+    <div class="big-stat-source">Джерело: аналіз досліджень антидепресантів, поданих до FDA · New England Journal of Medicine, 2008</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 1: HIDDEN TRIALS -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi" id="hidden">
+    <div class="ghost">1</div>
+    <div class="section-badge b-blue">🔬 Приховані клінічні дослідження</div>
+    <h2 class="section-title">ПОЛОВИНА<br>НАУКИ<br><span class="a-blue">ЗНИКАЄ</span></h2>
+
+    <div class="body-text">
+      <p>Коли фармацевтична компанія проводить клінічне дослідження свого препарату — і результати виявляються поганими — вона просто його не публікує. Не порушуючи жодного закону. Це явище називається <strong>«publication bias» (упередження публікацій)</strong> і воно системно спотворює всю медичну науку.</p>
+      <p>Кампанія AllTrials оцінила: <strong>від третини до половини всіх клінічних досліджень в медицині ніколи не публікуються</strong>. А ті що публікуються — непропорційно позитивні. Це не підозра і не теорія змови — це задокументований статистичний факт підтверджений у десятках мета-аналізів.</p>
+      <p>Механізм простий: компанія фінансує 10 досліджень. 3 показують що препарат працює. 7 — що не працює або шкодить. Публікуються 3 позитивних. Медична спільнота читає літературу і бачить: <strong>«препарат ефективний, 3 з 3 досліджень підтверджують»</strong>. Лікар виписує. Пацієнт приймає. Реальна картина — 3 з 10 — залишається невидимою.</p>
+      <p>Вчений Бен Голдакр у книзі «Bad Pharma» (2012) задокументував цей механізм настільки детально, що це призвело до парламентських слухань у Великобританії. <strong>Висновок слухань: система зламана фундаментально.</strong> Реформи відбулись частково — реєстрація досліджень до початку стала обов'язковою в багатьох юрисдикціях. Але дані про старі дослідження досі закриті, а нові правила мають численні лазівки.</p>
+    </div>
+
+    <div class="pull-quote">«Якби ліки були мостами, і половина інженерних розрахунків зникала до будівництва — ми б назвали це злочином. В фармацевтиці ми називаємо це бізнесом.» — Бен Голдакр, Bad Pharma, 2012</div>
+
+    <!-- DATA VIZ: published vs unpublished -->
+    <div class="data-viz fi" id="pub-bars">
+      <div class="dv-label">Публікація результатів: позитивні vs негативні дослідження фармкомпаній</div>
+      <div class="dv-row">
+        <div class="dv-name">Позитивні результати<br><span style="font-size:11px;color:var(--muted)">(препарат «працює»)</span></div>
+        <div class="dv-bar-wrap">
+          <div class="dv-track">
+            <div class="dv-fill" style="width:0%;background:var(--blue);" data-w="97%">
+              <span class="dv-fill-label">ПУБЛІКУЮТЬСЯ</span>
+            </div>
+          </div>
+        </div>
+        <div class="dv-pct" style="color:var(--blue)">97%</div>
+      </div>
+      <div class="dv-row">
+        <div class="dv-name">Негативні результати<br><span style="font-size:11px;color:var(--muted)">(препарат не працює)</span></div>
+        <div class="dv-bar-wrap">
+          <div class="dv-track">
+            <div class="dv-fill" style="width:0%;background:var(--red);" data-w="39%">
+              <span class="dv-fill-label">ПУБЛІКУЮТЬСЯ</span>
+            </div>
+          </div>
+        </div>
+        <div class="dv-pct" style="color:var(--red)">39%</div>
+      </div>
+      <div class="dv-row">
+        <div class="dv-name">Усі дослідження<br><span style="font-size:11px;color:var(--muted)">(загальна публікація)</span></div>
+        <div class="dv-bar-wrap">
+          <div class="dv-track">
+            <div class="dv-fill" style="width:0%;background:var(--orange);" data-w="50%">
+              <span class="dv-fill-label">НІКОЛИ НЕ ПУБЛ.</span>
+            </div>
+          </div>
+        </div>
+        <div class="dv-pct" style="color:var(--orange)">50%</div>
+      </div>
+    </div>
+
+    <div class="body-text">
+      <p>Статті у провідних медичних журналах — NEJM, JAMA, The Lancet — часто пишуться співробітниками фармкомпаній і підписуються відомими вченими що ніколи не бачили вихідних даних. Це явище називається <strong>«ghostwriting» (примарне авторство)</strong>. Merck використовував цю тактику в 16 з 20 статей про Vioxx. GSK — при просуванні Paxil підліткам. В обох випадках це розкрилось лише завдяки судовим позовам що зобов'язали відкрити внутрішні документи.</p>
+      <p><strong>Вчені що піднімали тривогу — знищувались кар'єрно.</strong> Девід Грем, лікар FDA що розрахував 55 000 смертей від Vioxx, описав як його начальники намагались заблокувати його свідчення в Сенаті. Він підготував 5 різних сценаріїв — і всі показували тисячі смертей. Vioxx залишався на ринку ще місяці після того як FDA знала про ризики.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-blue">½</div>
+        <div class="stat-label">всіх клінічних досліджень ніколи не публікуються — AllTrials / Cochrane оцінки</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-red">97%</div>
+        <div class="stat-label">позитивних vs 39% негативних досліджень антидепресантів опубліковано — NEJM 2008</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-blue">60</div>
+        <div class="stat-label">з 73 досліджень нових препаратів у NEJM фінансовані фармкомпаніями — Washington Post</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-orange">15–50%</div>
+        <div class="stat-label">завершених клінічних досліджень ніколи не публікуються — NIH / Cochrane</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 2: VIOXX -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi" id="vioxx">
+    <div class="ghost">2</div>
+    <div class="section-badge b-red">☠ Кейс · Merck / Vioxx · 1999–2004</div>
+    <h2 class="section-title">VIOXX:<br><span class="a-red">55 000</span><br>СМЕРТЕЙ<br>І $4.85B</h2>
+
+    <div class="body-text">
+      <p>Vioxx (рофекоксиб) — знеболювальний і протизапальний препарат від Merck. Схвалений FDA у травні 1999 року для лікування артриту і болю. До 2004 року його прийняли <strong>84 мільйони людей по всьому світу</strong>, щорічні продажі перевищували $2.5 млрд.</p>
+      <p>Що Merck знав і коли: ще <strong>до схвалення FDA у 1999 році</strong> внутрішній медичний офіцер зафіксував підвищений ризик серцево-судинних подій у пацієнтів що приймали Vioxx. Дослідження VIGOR (2000) показало що ризик серцевого нападу у пацієнтів на Vioxx у <strong>4.25 рази вищий</strong> ніж у тих хто приймав напроксен. Merck опублікував результати VIGOR у NEJM — але видалив дані про 3 додаткових серцеві напади з датасету.</p>
+      <p>Merck розробив маркетингову стратегію ADVANTAGE — де представники компанії навчались <strong>«відбивати» питання лікарів про серцевий ризик</strong>, не відповідаючи прямо. Внутрішні документи показують що співробітники Merck знали про проблему і свідомо обходили її в комунікаціях з лікарями.</p>
+      <p>Merck відкликав Vioxx у вересні 2004 року — <strong>після того як дізнався що медичний журнал збирається опублікувати дослідження FDA що показує зв'язок з 55 000 смертями</strong>. Відкликання відбулось за 7 днів після того як Merck офіційно визнав що пацієнти на Vioxx мають вдвічі більший ризик серцевого нападу. Препарат вже 5 років продавався.</p>
+    </div>
+
+    <div class="pull-quote pq-red">«Vioxx — це найбільша катастрофа безпеки ліків в історії цієї країни і в історії світу» — Девід Грем, лікар FDA, свідчення перед Сенатом США, 2004</div>
+
+    <div class="timeline fi">
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--orange)"></div>
+        <div class="tl-year">1996</div>
+        <div class="tl-title">Перші внутрішні попередження</div>
+        <div class="tl-body">Вчені Merck піднімають питання про можливий серцево-судинний ризик. Компанія не зупиняє розробку.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--orange)"></div>
+        <div class="tl-year">1999</div>
+        <div class="tl-title">FDA схвалює Vioxx. Відразу — попередження про ризик</div>
+        <div class="tl-body">Медичний офіцер FDA нотує ризик серцево-судинних подій. Схвалення відбувається. Merck починає масову рекламу — $67 млн за перші 4 місяці.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--red)"></div>
+        <div class="tl-year">2000</div>
+        <div class="tl-title">VIGOR: ризик у 4.25 рази вищий — Merck приховує дані</div>
+        <div class="tl-body">Дослідження VIGOR публікується в NEJM без даних про 3 серцеві напади. Merck каже що напроксен «захищає» серце — не що Vioxx шкодить.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--red)"></div>
+        <div class="tl-year">2004</div>
+        <div class="tl-title">Відкликання — за 7 днів до публікації FDA-розслідування</div>
+        <div class="tl-body">Merck «добровільно» відкликає Vioxx. FDA-лікар Девід Грем свідчить у Сенаті: 55 000 смертей. 13 000 позовів одразу. NEJM визнає що їх «ввели в оману».</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--violet)"></div>
+        <div class="tl-year">2007</div>
+        <div class="tl-title">Merck платить $4.85 млрд. Жодного вироку.</div>
+        <div class="tl-body">60 000 позовів. Виплата $4.85 млрд — менш ніж 2 роки прибутку компанії. Жоден топ-менеджер не притягнутий до кримінальної відповідальності.</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-red">55 000</div>
+        <div class="stat-label">передчасних смертей від Vioxx за розрахунками FDA лікаря Девіда Грема</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-red">100 000</div>
+        <div class="stat-label">зайвих серцевих нападів у США спричинених Vioxx</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-orange">$4.85B</div>
+        <div class="stat-label">виплатив Merck. Менш ніж 2 роки прибутку. Акції впали на 8% і відновились.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-red">0</div>
+        <div class="stat-label">кримінальних вироків топ-менеджерам Merck за свідоме приховування даних</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Ghostwriting у 16 з 20 статей про Vioxx:</strong> внутрішні документи Merck що стали публічними у ході позовів показали: в 16 з 20 наукових статей про Vioxx першим автором першого чернетки був співробітник Merck. У опублікованих версіях — зовнішній академічний вчений. В одній незавершеній статті автор був просто підписаний «External author?» з питальним знаком.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 3: STUDY 329 / ANTIDEPRESSANTS -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi" id="study329">
+    <div class="ghost">3</div>
+    <div class="section-badge b-orange">⚠ Кейс · GSK / Study 329 · 2001–2015</div>
+    <h2 class="section-title">STUDY 329:<br><span class="a-orange">СУЇЦИД</span><br>ПІДЛІТКІВ<br>ПРИХОВАНИЙ</h2>
+
+    <div class="body-text">
+      <p>У 2001 році у Journal of the American Academy of Child & Adolescent Psychiatry вийшла стаття: антидепресант Paxil (пароксетин) від GlaxoSmithKline «загалом добре переноситься і ефективний» при підлітковій депресії. Ця стаття — відома як <strong>Study 329</strong> — стала одним з найгучніших випадків наукового шахрайства в сучасній психіатрії.</p>
+      <p>Що насправді показали дані: <strong>GSK знав з власних даних що Paxil не перевершує плацебо і несе серйозний ризик суїцидальної поведінки</strong>. Замість того щоб повідомити правду — GSK найняв PR-фірму для написання статті, залучив академічних авторів-підписантів що ніколи не бачили вихідних даних, і використав публікацію для просування Paxil лікарям що лікують дітей.</p>
+      <p>Реальні цифри з прихованих даних: з 275 підлітків у дослідженні <strong>11 що приймали Paxil розвинули суїцидальну або самоушкоджуючу поведінку</strong> — проти 1 у групі плацебо. Ці дані були закодовані у звіті як «емоційна лабільність» — щоб сховати від регуляторів. Повторний аналіз 2015 року показав більш ніж <strong>подвоєння рівня суїцидальності</strong> і потрійне перевищення частоти подій порівняно з тим що спочатку повідомлялось.</p>
+      <p>Незважаючи на відомі ризики, <strong>у 2002 році — рік після публікації — понад 2 мільйони рецептів виписано американським дітям і підліткам</strong>, підстьобнуті маркетинговою кампанією що цитувала Study 329 як доказ «видатної ефективності і безпеки». FDA оголосила Study 329 «невдалим дослідженням» — але не зупинила маркетинг.</p>
+    </div>
+
+    <div class="pull-quote pq-orange">«GSK найняла PR-фірму щоб написати статтю. Залучила вчених що не бачили даних щоб підписати. Сховала суїцидальні події як "емоційну лабільність". Журнал досі не відкликав статтю» — Brownstone Institute, 2025</div>
+
+    <div class="case-card orange">
+      <div class="case-meta">GSK / Study 329 · Ключові факти</div>
+      <div class="case-title">ДАНІ ПРО СУЇЦИД СХОВАНИХ ЯК «ЕМОЦІЙНА ЛАБІЛЬНІСТЬ»</div>
+      <div class="case-body">
+        <p><strong>1994–1998:</strong> Дослідження проводиться. GSK бачить що Paxil не ефективний і підвищує суїцидальність у підлітків.</p>
+        <p style="margin-top:.6rem;"><strong>2001:</strong> Публікація Study 329 із висновком «ефективний і безпечний». Ghostwritten PR-фірмою. Академічні автори не бачили вихідних даних.</p>
+        <p style="margin-top:.6rem;"><strong>2002:</strong> 2 млн рецептів дітям у США. GSK маркетинг цитує Study 329.</p>
+        <p style="margin-top:.6rem;"><strong>2003:</strong> FDA вимагає «чорну рамку» попередження для всіх SSRI щодо суїцидального ризику у дітей.</p>
+        <p style="margin-top:.6rem;"><strong>2012:</strong> GSK виплачує $3 млрд Dept. of Justice за Study 329 та інші порушення.</p>
+        <p style="margin-top:.6rem;"><strong>2015:</strong> Повторний аналіз у BMJ: Paxil неефективний, суїцидальність подвоєна. Журнал ДОСІ не відкликав оригінальну статтю.</p>
+      </div>
+      <div class="case-footer">
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--orange)">11 vs 1</div>
+          <div class="case-stat-label">суїцидальних подій у Paxil vs плацебо групах — сховано</div>
+        </div>
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--orange)">$3B</div>
+          <div class="case-stat-label">штраф GSK. Study 329 досі не відкликана журналом.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body-text" style="margin-top:1.5rem;">
+      <p>Study 329 — не виняток. Той самий патерн було виявлено у дослідженнях флуоксетину (Prozac) для дитячої депресії. Повторний аналіз показав: <strong>спроби суїциду і суїцидальні думки були приховані, а ефективність перебільшена</strong>. Один автор, д-р Грем Емслі, фігурує і у Paxil, і у Prozac дослідженнях. Журнал JAACAP відмовився виправити жоден з матеріалів.</p>
+      <p>Після введення FDA «чорної рамки» попередження у 2004 році про подвоєний ризик суїцидальних думок у дітей при прийомі антидепресантів — використання цих препаратів у підлітків різко впало. Деякі епідеміологи зафіксували пов'язане <strong>зростання реальних суїцидів серед підлітків</strong> — бо частина пацієнтів з реальною депресією перестала отримувати лікування через паніку навколо попередження. Медицина складна. Але обман даних — ні.</p>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-orange">Paxil / Paroxetine (GSK)</span>
+      <span class="pill p-orange">Prozac / Fluoxetine підлітки</span>
+      <span class="pill p-white">Study 329 досі не відкликана</span>
+      <span class="pill p-red">Суїцидальність закодована як «емоційна лабільність»</span>
+      <span class="pill p-orange">Ghostwriting PR-фірмою</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 4: MORE CASES -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi">
+    <div class="ghost">4</div>
+    <div class="section-badge b-violet">📁 Інші задокументовані кейси</div>
+    <h2 class="section-title">НЕ VIOXX<br>І <span class="a-violet">PAXIL</span><br>ЄДИНІ</h2>
+
+    <div class="body-text">
+      <p>Vioxx і Study 329 — найвідоміші випадки. Але вони не унікальні. Нижче — ще кілька добре задокументованих прикладів з тієї ж системної проблеми.</p>
+    </div>
+
+    <div class="case-card violet">
+      <div class="case-meta">Purdue Pharma / OxyContin · 1996–2019</div>
+      <div class="case-title">ОПІОЇДНА КРИЗА: 500 000 СМЕРТЕЙ</div>
+      <div class="case-body">
+        <p>Purdue Pharma просувала OxyContin як «низькоризиковий» з точки зору залежності опіоїд, спираючись на <strong>одне п'ятирядкове листування в медичному журналі</strong> — не на клінічне дослідження. Продавці Purdue казали лікарям що препарат «менше за 1%» пацієнтів викликає залежність. Реальний рівень залежності — значно вищий.</p>
+        <p style="margin-top:.75rem;">Результат: <strong>понад 500 000 смертей від передозування опіоїдів у США з 1999 по 2019 рік</strong>. Родина Саклер що контролювала Purdue виплатила $6 млрд і уникнула кримінального переслідування завдяки процедурі банкрутства. Жоден член родини не проведе і дня у в'язниці.</p>
+      </div>
+      <div class="case-footer">
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--violet)">500K</div>
+          <div class="case-stat-label">смертей від опіоїдів у США 1999–2019</div>
+        </div>
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--violet)">$6B</div>
+          <div class="case-stat-label">виплата родини Саклер. Кримінальних вироків: 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card orange">
+      <div class="case-meta">Johnson & Johnson / Baby Powder · 1971–2023</div>
+      <div class="case-title">ТАЛЬК І РАК: 40 РОКІВ ЗАМОВЧУВАННЯ</div>
+      <div class="case-body">
+        <p>Внутрішні документи J&J що стали публічними у ході позовів показали: <strong>компанія знала про забруднення тальку азбестом ще з 1971 року</strong>. Тальк використовувався в дитячій присипці і жіночих гігієнічних продуктах. Азбест — канцероген 1 групи за IARC, пов'язаний з раком яєчників і мезотеліомою. J&J продовжував продавати продукт ще десятиліттями.</p>
+        <p style="margin-top:.75rem;">У 2023 J&J виплатив <strong>$8.9 млрд у позасудовому врегулюванні</strong> близько 40 000 позовів. Компанія заявила що це «не визнання відповідальності». Baby powder знятий з продажу в США в 2020 — і досі продається в деяких інших країнах.</p>
+      </div>
+      <div class="case-footer">
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--orange)">1971</div>
+          <div class="case-stat-label">рік першого внутрішнього повідомлення про азбест. Продавали до 2020.</div>
+        </div>
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--orange)">$8.9B</div>
+          <div class="case-stat-label">врегулювання 40 000 позовів. Кримінальних вироків: 0.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card blue">
+      <div class="case-meta">Антидепресанти загалом · мета-аналіз Kirsch 2008</div>
+      <div class="case-title">АНТИДЕПРЕСАНТИ: ЕФЕКТ — ПЛАЦЕБО?</div>
+      <div class="case-body">
+        <p>Ірвінг Кірш з Гарвардської медичної школи проаналізував <strong>усі дослідження антидепресантів подані до FDA</strong> — включно з неопублікованими, отриманими через Закон про свободу інформації. Висновок: для пацієнтів з легкою і середньою депресією <strong>різниця між антидепресантами і плацебо клінічно незначуща</strong>. Тільки у важких випадках різниця значима.</p>
+        <p style="margin-top:.75rem;">Важливо: це не означає що антидепресанти «не працюють» взагалі. Але це означає що вся картина ефективності що лікарі бачили в медичній літературі — <strong>була спотворена публікаційним упередженням</strong>. Повна картина з неопублікованими даними виглядає значно менш оптимістично.</p>
+      </div>
+      <div class="case-footer">
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--blue)">~80%</div>
+          <div class="case-stat-label">ефекту антидепресантів пояснюється ефектом плацебо — аналіз Кірша</div>
+        </div>
+        <div class="case-stat">
+          <div class="case-stat-num" style="color:var(--blue)">FOIA</div>
+          <div class="case-stat-label">лише через Закон про свободу інформації Кірш отримав неопубліковані дані</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 5: FDA REVOLVING DOOR -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi" id="fda">
+    <div class="ghost">5</div>
+    <div class="section-badge b-blue">🚪 «Обертові двері» FDA</div>
+    <h2 class="section-title">FDA<br><span class="a-blue">ФІНАНСУЄТЬСЯ</span><br>ТИМИ КОГО<br>РЕГУЛЮЄ</h2>
+
+    <div class="body-text">
+      <p>FDA (Управління з харчових продуктів і медикаментів США) — регулятор якому довіряють мільярди людей у всьому світі. Але є кілька фактів що суттєво змінюють картину цієї «незалежності».</p>
+      <p><strong>65% бюджету FDA на оцінку ліків надходить від самих фармацевтичних компаній</strong> через систему «prescription drug user fees» (PDUFA) — збори за розгляд заявок. Це означає що FDA буквально залежить від фармацевтичної індустрії фінансово. Ця система введена у 1992 році і з тих пір FDA схвалює ліки значно швидше за більшість інших країн.</p>
+      <p>«Обертові двері»: дослідження BMJ 2024 показало що <strong>колишні співробітники FDA юридично можуть лобіювати «за лаштунками»</strong> на користь фармкомпаній після звільнення — не порушуючи жодного правила. Science Magazine виявив: 15 з 26 співробітників FDA що проводили огляди ліків в онкогематології пізніше працювали або консультували ту саму фармацевтичну індустрію.</p>
+      <p>Це не американський виняток: <strong>80–90% бюджету Європейського агентства з лікарських засобів (EMA) теж надходить від фармацевтичної індустрії</strong>. Та сама структурна проблема відтворюється по всьому світу.</p>
+    </div>
+
+    <div class="pull-quote">«Ніщо так швидко не руйнує суспільну довіру до регулятора як відчуття що його старші посадовці виставляють кандидатури на роботу в тих самих компаніях що вони регулюють.» — STAT News, 2025</div>
+
+    <div class="door-diagram">
+      <div class="door-side">
+        <div class="door-icon">🏛</div>
+        <div class="door-title">FDA / EMA</div>
+        <ul class="door-items">
+          <li>Схвалення препаратів</li>
+          <li>Нагляд за безпекою</li>
+          <li>65% бюджету від індустрії</li>
+          <li>Кар'єрний «плацдарм»</li>
+        </ul>
+      </div>
+      <div class="door-middle">ОБЕРТОВІ ДВЕРІ</div>
+      <div class="door-side">
+        <div class="door-icon">💊</div>
+        <div class="door-title">Big Pharma</div>
+        <ul class="door-items">
+          <li>Pfizer, Merck, GSK</li>
+          <li>Eli Lilly, Novartis</li>
+          <li>Вищі зарплати</li>
+          <li>Регуляторна «мудрість»</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num n-blue">65%</div>
+        <div class="stat-label">бюджету FDA на оцінку ліків надходить від фармкомпаній через збори за розгляд</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-blue">15/26</div>
+        <div class="stat-label">FDA-онкологів пізніше працювали в тій самій фармацевтичній індустрії — Science Mag</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-blue">80–90%</div>
+        <div class="stat-label">бюджету EMA (ЄС) теж від фармацевтичної індустрії — та сама структурна проблема</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num n-blue">1992</div>
+        <div class="stat-label">рік введення PDUFA — з того часу FDA схвалює ліки значно швидше за інші країни</div>
+      </div>
+    </div>
+
+    <div class="expose-box">
+      <div class="body-text">
+        <p><strong>Системна проблема — не окремі погані люди.</strong> Більшість людей що переходять між FDA і фармацевтичною індустрією — не корумповані зловмисники. Вони просто раціонально реагують на систему стимулів: блискуча кар'єра в фармі після FDA-досвіду, культура прискореного схвалення як показник «ефективності» регулятора, фінансова залежність від зборів які платять ті кого регулюєш.</p>
+        <p style="margin-top:.75rem;"><strong>Практичний наслідок для пацієнтів:</strong> препарати що проходять прискорені шляхи схвалення FDA частіше відкликаються через проблеми з безпекою — дослідження JAMA Internal Medicine. Швидкість схвалення і ретельність перевірки — в напрузі. У цій напрузі фінансування від індустрії грає роль.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 6: WHAT TO DO -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi" id="protect">
+    <div class="ghost">6</div>
+    <div class="section-badge b-cyan">✓ Що робити пацієнту</div>
+    <h2 class="section-title">НЕ<br>ВІДМОВ<br><span class="a-cyan">ЛЯЙСЯ</span><br>ВІД ЛІКІВ</h2>
+
+    <div class="body-text">
+      <p>Найважливіше що треба сказати на початку: <strong>не кидайте ліки без консультації з лікарем</strong>. Фармацевтична індустрія корумпована і системно спотворює науку — але сучасна медицина все одно рятує мільйони життів. Антибіотики, вакцини, інсулін, хіміотерапія — все це реально працює. Проблема не в тому що ліків не існує — а в тому що система схвалення і інформування зламана. Критичне мислення — не анти-наука.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <div class="tip-title">Питайте про NNT</div>
+        <div class="tip-body">«Number Needed to Treat» — скільки пацієнтів треба пролікувати щоб один отримав користь. Лікар каже «знижує ризик на 50%»? Питайте: «з якої бази?» — з 2% до 1% і з 40% до 20% — обидва «50%» але дуже різні.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <div class="tip-title">Перевіряйте ClinicalTrials.gov</div>
+        <div class="tip-body">Всі зареєстровані клінічні дослідження публічні. Можна перевірити чи дослідження реєструвалось до початку (добрий знак) або після (підозрілий). Сайт безкоштовний і загальнодоступний.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <div class="tip-title">Хто фінансував?</div>
+        <div class="tip-body">Завжди перевіряйте джерело фінансування дослідження — це завжди вказується в публікації. Дослідження фінансоване виробником препарату — приймайте з суттєвою знижкою довіри. Незалежне фінансування — надійніше.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <div class="tip-title">Cochrane Reviews</div>
+        <div class="tip-body">Cochrane Library — незалежні систематичні огляди всіх доступних досліджень. Найнадійніший джерело в доказовій медицині. Безкоштовний доступ до більшості оглядів на cochrane.org.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <div class="tip-title">Нові ліки — обережно</div>
+        <div class="tip-body">«Щойно схвалений» препарат — не обов'язково кращий. Рідкісні побічні ефекти виявляються тільки після схвалення на мільйонах пацієнтів. Якщо є перевірений аналог з 10-річною історією — він часто кращий вибір ніж новинка.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <div class="tip-title">Другий лікар</div>
+        <div class="tip-body">Для будь-якого серйозного діагнозу і серйозного лікування — запитуйте другу думку. Не як недовіра до лікаря — а як стандартна медична практика яку самі лікарі рекомендують.</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Де шукати незалежну інформацію:</strong> Cochrane Library (cochrane.org), PubMed (pubmed.ncbi.nlm.nih.gov) — прямий доступ до наукових статей, ClinicalTrials.gov — реєстр досліджень, OpenPayments (cms.gov/openpayments) — хто з лікарів отримує гроші від фармкомпаній у США. Книги: «Bad Pharma» Бена Голдакра (2012), «Deadly Medicines and Organised Crime» Петера Гетцша (2013).
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 7: VILLAIN -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="section fi">
+    <div class="ghost">7</div>
+    <div class="section-badge b-dark">☠ Система захисту</div>
+    <h2 class="section-title">ЧОМУ<br>НІХТО<br><span style="color:var(--off)">НЕ</span><br><span class="a-red">СИДИТЬ</span></h2>
+
+    <div class="body-text">
+      <p>Merck приховував дані про Vioxx і 55 000 людей померли — штраф $4.85 млрд, жодного вироку. GSK знав що Paxil підвищує суїцидальність у дітей і просував його з фальшивими даними — штраф $3 млрд, жодного вироку. Purdue Pharma запустила опіоїдну кризу — банкрутство, виплата $6 млрд, жодного вироку для родини Саклер. J&J знав про азбест у тальку 40 років — $8.9 млрд, жодного вироку.</p>
+      <p><strong>Загальна сума штрафів «великої фарми» з 1991 по 2017 рік перевищує $33 млрд.</strong> Це звучить як покарання. Але це менш ніж 5% сукупного доходу індустрії за той самий період. Це не штраф — це витрати виробництва закладені в ціну ліків.</p>
+      <p>Чому немає кримінальних вироків? По-перше — юридична складність: треба довести персональну «mens rea» (злочинний умисел) конкретної людини, а не корпорації. По-друге — ресурси: захист топ-менеджерів фармкомпаній коштує більше ніж бюджет багатьох прокуратур. По-третє — <strong>«обертові двері»</strong>: прокурори Dept. of Justice які виграли справи проти фармкомпаній — часто потім отримували роботу в тих самих компаніях або їх адвокатських фірмах.</p>
+      <p>Є й позитивні зрушення: кампанія AllTrials досягла обов'язкової реєстрації досліджень в ЄС та США. У жовтні 2024 Всесвітня медична асоціація оновила Гельсінську декларацію — публікація результатів тепер <strong>«етичне зобов'язання»</strong>, негативні результати мають публікуватись. Але реальне дотримання — ще попереду.</p>
+    </div>
+
+    <div class="expose-box">
+      <div class="body-text">
+        <p><strong>$33 млрд+ штрафів з 1991 по 2017 рік.</strong> Звучить багато. Але це менше 5% від доходів індустрії за той самий час. Математика проста: якщо препарат приносить $2.5 млрд на рік і штраф за приховування даних — $4 млрд через 15 років — продавати небезпечний препарат <em>фінансово вигідно</em>. Система не зламана — вона працює саме так як задумана лобістами що її писали.</p>
+        <p style="margin-top:.75rem;"><strong>Єдине що реально змінювало ситуацію</strong> — судові позови що зобов'язували відкрити внутрішні документи. Monsanto Papers, Vioxx litigation, Study 329, J&J talc — у всіх випадках правда вийшла назовні через судовий відкритий процес, а не через регуляторів. Це означає що підтримка незалежних журналістів і юристів що ведуть такі справи — практичний внесок кожного хто читає цей матеріал.</p>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <span class="pill p-red">Merck / Vioxx — $4.85B, 0 вироків</span>
+      <span class="pill p-red">GSK / Study 329 — $3B, 0 вироків</span>
+      <span class="pill p-red">Purdue / OxyContin — $6B, 0 вироків</span>
+      <span class="pill p-red">J&J / Тальк — $8.9B, 0 вироків</span>
+      <span class="pill p-white">$33B+ штрафів = &lt;5% доходу</span>
+      <span class="pill p-blue">FDA 65% бюджету від індустрії</span>
+      <span class="pill p-white">AllTrials — позитивний рух</span>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<!-- CTA -->
+<section class="cta-section fi">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <h2 class="cta-title">ЧИТАЙ<br><span>ДРІБНИЙ ШРИФТ</span></h2>
+    <p class="cta-text">Не відмовляйтесь від ліків. Але питайте хто фінансував дослідження. Шукайте незалежні огляди. І поділіться цим з людьми що вирішують чи приймати призначення.</p>
+    <div class="cta-btns">
+      <button class="btn btn-prim" onclick="copyLink()">↗ Поділитись сторінкою</button>
+      <button class="btn btn-out" onclick="copyTG()">Скопіювати для Telegram</button>
+    </div>
+    <div class="share-box">
+      <p>Зберегти як PDF</p>
+      <button class="btn btn-out" style="font-size:10px;padding:10px 18px;" onclick="window.print()">⬇ Зберегти PDF</button>
+    </div>
+  </div>
+</section>
+
+<div class="issue-nav">
+  <a href="index.html">← Всі випуски</a>
+  <span class="issue-badge">Випуск № 05</span>
+  <a href="chem_povitria.html">← Випуск 04: Чим ми дихаємо</a>
+</div>
+
+<footer>
+  <div class="container">
+    Джерела: AllTrials Campaign / Sense About Science; Turner et al., NEJM 2008 (antidepressant publication bias); Union of Concerned Scientists — Vioxx / Merck (2005); NPR Timeline: Rise and Fall of Vioxx; Le Noury et al., BMJ 2015 (Study 329 reanalysis); Brownstone Institute — Study 329 Under Review (2025); Kirsch et al., PLoS Medicine 2008 (antidepressant placebo effect); BMJ Investigation — FDA Revolving Door (2024); Science Magazine — FDA Staff to Pharma (2018); STAT News — FDA Revolving Door (2025); Ben Goldacre, Bad Pharma (2012); Peter Gøtzsche, Deadly Medicines and Organised Crime (2013); WMA Declaration of Helsinki Update, October 2024. Матеріал науково-популярний. Не є медичною консультацією. Не відмовляйтесь від призначених ліків без консультації з лікарем.
+  </div>
+</footer>
+
+<script>
+// Dissolving pills
+const db = document.getElementById('dissolve');
+const colors = ['rgba(59,130,246,.08)','rgba(168,85,247,.06)','rgba(239,68,68,.05)','rgba(245,158,11,.05)'];
+for(let i=0;i<8;i++){
+  const p = document.createElement('div');
+  p.className = 'pill-shape';
+  const w = Math.random()*40+20, h = w*0.4;
+  p.style.cssText = `
+    width:${w}px; height:${h}px;
+    left:${Math.random()*100}%;
+    background:${colors[i%colors.length]};
+    border:1px solid ${colors[i%colors.length].replace('.0','.2')};
+    animation-duration:${Math.random()*14+10}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  db.appendChild(p);
+}
+
+// Fade in
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), e.target.dataset.d||0);
+  });
+},{threshold:.07});
+document.querySelectorAll('.fi').forEach((el,i)=>{ el.dataset.d=(i%4)*80; obs.observe(el); });
+
+// Pub bias bars
+const pbObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.dv-fill').forEach((b,i)=>{
+        setTimeout(()=>{ b.style.width=b.dataset.w; },i*200);
+      });
+    }
+  });
+},{threshold:.3});
+const pbEl = document.getElementById('pub-bars');
+if(pbEl) pbObs.observe(pbEl);
+
+function copyLink(){
+  const btn=event.target;
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    btn.textContent='✓ Скопійовано!';
+    setTimeout(()=>btn.textContent='↗ Поділитись сторінкою',2000);
+  });
+}
+
+function copyTG(){
+  const text = `💊 ФАРМА ПРАВДА — випуск 05
+
+Як фармацевтична індустрія маніпулює наукою і що з цим робити.
+
+📊 ПРИХОВАНІ ДАНІ
+97% позитивних досліджень антидепресантів публікуються. Лише 39% негативних. Від 1/3 до 1/2 всіх клінічних досліджень зникають назавжди. Лікар призначає на основі цієї вибірки.
+
+☠ VIOXX / MERCK: 55 000 СМЕРТЕЙ
+Merck знав про серцевий ризик ще до 1999. Видалив дані про інфаркти з публікації в NEJM. 84 млн людей прийняли препарат. 55 000 смертей. Штраф $4.85 млрд. Вироків: 0.
+
+⚠ STUDY 329 / GSK: СУЇЦИД ДІТЕЙ ПРИХОВАНИЙ
+Paxil для підлітків. GSK знав що не працює і підвищує суїцидальність. Найняли PR-фірму написати статтю. Академічні підписанти не бачили даних. 2 млн рецептів дітям. Штраф $3 млрд. Стаття досі не відкликана.
+
+💉 PURDUE / OXYCONTIN: 500 000 СМЕРТЕЙ
+Опіоїдна криза. "Менше 1% ризику залежності" — на основі 5 рядків у журналі, не дослідження. Родина Саклер: $6 млрд і жодного дня у в'язниці.
+
+🚪 FDA: 65% БЮДЖЕТУ ВІД ФАРМКОМПАНІЙ
+15 з 26 FDA-онкологів потім пішли в ту саму фармацевтичну індустрію. "Обертові двері" задокументовані BMJ 2024.
+
+✅ ЩО РОБИТИ:
+→ Не кидати ліки без лікаря
+→ Питати хто фінансував дослідження
+→ Cochrane Library — незалежні огляди
+→ ClinicalTrials.gov — перевіряти реєстрацію
+→ Для нового рецепту — питати про NNT
+
+$33 млрд+ штрафів за 1991–2017. Це &lt;5% доходів. Математично вигідніше обманювати і платити штраф. Система не зламана — вона так і задумана.
+
+Перешли далі 👇`;
+  const btn=event.target;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Скопійовано!';
+    setTimeout(()=>btn.textContent='Скопіювати для Telegram',2500);
+  });
+}
+</script>
+</body>
+</html>

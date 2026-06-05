@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПРАВДА — Незручні факти про наш світ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@300;400;700;900&family=Literata:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0C0A;
+    --paper: #F2EDE4;
+    --paper2: #EAE4DA;
+    --paper3: #DDD6C9;
+    --red: #C9291E;
+    --muted: #8A8278;
+    --faint: #C4BDB4;
+    --border: rgba(13,12,10,0.1);
+    --border-strong: rgba(13,12,10,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRAIN TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    border-bottom: 3px solid var(--ink);
+    padding: 0 3rem;
+  }
+
+  .masthead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .masthead-meta {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .masthead-issues {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .masthead-issues a {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .masthead-issues a:hover { color: var(--ink); }
+
+  .masthead-main {
+    padding: 1.5rem 0 1rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    letter-spacing: 0.04em;
+    line-height: 0.85;
+    color: var(--ink);
+    display: block;
+  }
+
+  .logo-sub {
+    font-family: 'Literata', serif;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  .logo-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .logo-rule hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--border-strong);
+  }
+  .logo-rule span {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* ─── LAYOUT ─── */
+  .page { max-width: 1160px; margin: 0 auto; padding: 0 3rem; }
+  @media (max-width: 700px) { .page { padding: 0 1.5rem; } .masthead { padding: 0 1.5rem; } }
+
+  /* ─── FEATURED STRIP ─── */
+  .featured-strip {
+    padding: 3rem 0 0;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 0;
+  }
+
+  .strip-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .strip-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 700px) { .featured-grid { grid-template-columns: 1fr; } }
+
+  .featured-main {
+    padding: 2rem 2rem 2rem 0;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .featured-main:hover { background: rgba(13,12,10,0.02); }
+
+  .feat-issue-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+
+  .feat-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .feat-deck {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 440px;
+    margin-bottom: 1.5rem;
+  }
+
+  .feat-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag {
+    padding: 3px 10px;
+    border: 1px solid var(--border-strong);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 1px;
+  }
+  .tag-red { border-color: rgba(201,41,30,0.3); color: var(--red); }
+
+  .feat-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 2px;
+    transition: gap 0.2s;
+  }
+  .feat-read:hover { gap: 14px; }
+
+  .featured-side {
+    padding: 2rem 0 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .side-card {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.15s;
+  }
+  .side-card:last-child { border-bottom: none; }
+  .side-card:hover { background: rgba(13,12,10,0.02); }
+
+  .side-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .side-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .side-deck {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ─── ALL ISSUES ─── */
+  .issues-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .section-count {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .issue-row {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .issue-row:last-child { border-bottom: none; }
+  .issue-row:hover { background: rgba(13,12,10,0.025); }
+  .issue-row:hover .issue-arrow { opacity: 1; transform: translateX(0); }
+
+  .issue-num-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--faint);
+    padding-top: 4px;
+  }
+
+  .issue-body { padding-right: 1rem; }
+
+  .issue-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.4rem;
+  }
+
+  .issue-cat {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .issue-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--faint);
+    flex-shrink: 0;
+  }
+
+  .issue-date {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .issue-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .issue-deck {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.55;
+    max-width: 520px;
+  }
+
+  .issue-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.75rem;
+  }
+
+  .issue-pill {
+    padding: 2px 9px;
+    border: 1px solid var(--border-strong);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 1px;
+  }
+
+  .issue-arrow {
+    font-size: 20px;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.2s;
+    padding-top: 8px;
+    align-self: center;
+  }
+
+  /* ─── COMING SOON ─── */
+  .coming-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .coming-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 1.5rem;
+  }
+
+  .coming-card {
+    background: var(--paper);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .coming-card::before {
+    content: 'НЕЗАБАРОМ';
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--faint);
+  }
+
+  .coming-icon {
+    font-size: 28px;
+    margin-bottom: 0.75rem;
+    opacity: 0.4;
+  }
+
+  .coming-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    line-height: 0.95;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .coming-desc {
+    font-size: 12px;
+    color: var(--faint);
+    font-style: italic;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ─── MANIFESTO ─── */
+  .manifesto {
+    padding: 4rem 0;
+    border-bottom: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 700px) { .manifesto { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .manifesto-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    line-height: 0.9;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .manifesto-label span { color: var(--red); }
+
+  .manifesto-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .manifesto-text p { margin-bottom: 0.85rem; }
+  .manifesto-text p:last-child { margin-bottom: 0; }
+  .manifesto-text strong { color: var(--ink); font-weight: 600; }
+
+  /* ─── SUBSCRIBE ─── */
+  .subscribe-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .sub-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .sub-text span { color: #A0B8FF; }
+
+  .sub-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .sub-btn {
+    padding: 10px 22px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid;
+    background: transparent;
+    transition: all 0.2s;
+    border-radius: 1px;
+  }
+
+  .sub-btn-primary {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .sub-btn-primary:hover { background: transparent; color: var(--paper); }
+
+  .sub-btn-outline {
+    color: rgba(242,237,228,0.5);
+    border-color: rgba(242,237,228,0.2);
+  }
+  .sub-btn-outline:hover { color: var(--paper); border-color: var(--paper); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--faint);
+    font-style: italic;
+    font-family: 'Literata', serif;
+    font-weight: 300;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.in { opacity: 1; transform: translateY(0); }
+
+  /* ─── TOOLTIP on hover ─── */
+  .issue-row:hover .issue-num-big { color: var(--ink); transition: color 0.2s; }
+
+  @media (max-width: 700px) {
+    .issue-row { grid-template-columns: 36px 1fr; }
+    .issue-arrow { display: none; }
+    .subscribe-bar { padding: 2rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .masthead-issues { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── MASTHEAD ─── -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-meta">Незручні факти · Відкрита журналістика</span>
+    <ul class="masthead-issues">
+      <li><a href="#issues">Всі випуски</a></li>
+      <li><a href="#coming">Незабаром</a></li>
+      <li><a href="#about">Про проєкт</a></li>
+    </ul>
+  </div>
+
+  <div class="masthead-main">
+    <span class="logo">ПРАВДА</span>
+    <span class="logo-sub">Факти про наш світ, які ніхто не виносить на упаковку</span>
+    <div class="logo-rule">
+      <hr>
+      <span>Незалежне видання · Без реклами · Без цензури</span>
+      <hr>
+    </div>
+  </div>
+</header>
+
+<!-- ─── FEATURED ─── -->
+<main class="page">
+  <div class="featured-strip fade-up">
+    <div class="strip-label">Останні випуски</div>
+    <div class="featured-grid">
+
+      <!-- FEATURED MAIN — Їжа -->
+      <a class="featured-main" href="yizha_pravda.html">
+        <div class="feat-issue-num">Випуск № 01 &nbsp;·&nbsp; Харчова безпека</div>
+        <div class="feat-title">ЩО МИ<br>КЛАДЕМО<br>У РОТ</div>
+        <div class="feat-deck">Від копченої ковбаси (канцероген 1 групи) до чіпсів (акриламід ×500 від норми) — повний путівник по сучасному столу. І хто за цим стоїть.</div>
+        <div class="feat-tags">
+          <span class="tag tag-red">Смертельно небезпечно</span>
+          <span class="tag">Нітрозаміни</span>
+          <span class="tag">Трансжири</span>
+          <span class="tag">Чіпси</span>
+          <span class="tag">Енергетики</span>
+          <span class="tag">Корисна їжа</span>
+        </div>
+        <span class="feat-read">Читати випуск →</span>
+      </a>
+
+      <!-- SIDE CARDS -->
+      <div class="featured-side">
+        <a class="side-card" href="vyprominyuvannya_pravda.html">
+          <div class="side-num">Випуск № 02 &nbsp;·&nbsp; Технологічна безпека</div>
+          <div class="side-title">НЕВИДИМИЙ<br>СИГНАЛ</div>
+          <div class="side-deck">Мобільне випромінювання, 5G і те що NTP знайшла — а потім закрила без пояснень.</div>
+        </a>
+
+        <a class="side-card" href="nevidymi_vbyvtsi.html">
+          <div class="side-num">Випуск № 03 &nbsp;·&nbsp; Хімічна безпека</div>
+          <div class="side-title">НЕВИДИМІ<br>ВБИВЦІ</div>
+          <div class="side-deck">Пластик у мозку, PFAS у крові, гліфосат у сечі 87% дітей. Все це — зараз, всередині нас.</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ALL ISSUES ─── -->
+  <section class="issues-section" id="issues">
+    <div class="section-header">
+      <span class="section-title">Усі випуски</span>
+      <span class="section-count" id="issue-count">2 матеріали опубліковано</span>
+    </div>
+
+    <div class="issues-list" id="issues-list">
+
+      <!-- ISSUE 01 -->
+      <a class="issue-row fade-up" href="yizha_pravda.html">
+        <div class="issue-num-big">01</div>
+        <div class="issue-body">
+          <div class="issue-meta">
+            <span class="issue-cat">Харчова безпека</span>
+            <span class="issue-dot"></span>
+            <span class="issue-date">2024</span>
+          </div>
+          <div class="issue-title">ЩО МИ КЛАДЕМО У РОТ</div>
+          <div class="issue-deck">Повна шкала небезпечності — від смертельного (копчене, нітрити, ботулотоксин) до надзвичайно корисного. Окрема тема: чіпси та енергетики як інженерія залежності для молоді. І абзац про виробників яких ніхто не заарештовує.</div>
+          <div class="issue-pills">
+            <span class="issue-pill">ВООЗ Гр.1</span>
+            <span class="issue-pill">Нітрозаміни</span>
+            <span class="issue-pill">Акриламід</span>
+            <span class="issue-pill">Трансжири</span>
+            <span class="issue-pill">Enергетики</span>
+            <span class="issue-pill">Середземноморська дієта</span>
+            <span class="issue-pill">Nestlé / Mondelēz</span>
+          </div>
+        </div>
+        <div class="issue-arrow">→</div>
+      </a>
+
+      <!-- ISSUE 02 -->
+      <a class="issue-row fade-up" href="vyprominyuvannya_pravda.html">
+        <div class="issue-num-big">02</div>
+        <div class="issue-body">
+          <div class="issue-meta">
+            <span class="issue-cat">Технологічна безпека</span>
+            <span class="issue-dot"></span>
+            <span class="issue-date">2024</span>
+          </div>
+          <div class="issue-title">НЕВИДИМИЙ СИГНАЛ</div>
+          <div class="issue-deck">Мобільне випромінювання, 5G і три десятки мільйонів доларів досліджень, які знайшли рак — і були тихо закриті урядом США. Що таке ICNIRP, чому діти під найбільшою загрозою і як захиститись прямо зараз.</div>
+          <div class="issue-pills">
+            <span class="issue-pill">IARC Гр.2B</span>
+            <span class="issue-pill">NTP закрито</span>
+            <span class="issue-pill">5G ×100 000</span>
+            <span class="issue-pill">Діти ×30 гіпокамп</span>
+            <span class="issue-pill">ICNIRP конфлікт</span>
+            <span class="issue-pill">ДНК пошкодження</span>
+          </div>
+        </div>
+        <div class="issue-arrow">→</div>
+      </a>
+
+      <!-- ISSUE 03 -->
+      <a class="issue-row fade-up" href="nevidymi_vbyvtsi.html">
+        <div class="issue-num-big">03</div>
+        <div class="issue-body">
+          <div class="issue-meta">
+            <span class="issue-cat">Хімічна безпека</span>
+            <span class="issue-dot"></span>
+            <span class="issue-date">2024</span>
+          </div>
+          <div class="issue-title">НЕВИДИМІ ВБИВЦІ</div>
+          <div class="issue-deck">Пластик у мозку (+50% за 8 років), PFAS у крові 97% людей, гліфосат у сечі 87% дітей. 3M знала з 1970-х. DuPont — з 1960-х. Штрафи менші за прибуток. Вирок: нуль.</div>
+          <div class="issue-pills">
+            <span class="issue-pill">PFAS вічні хімікати</span>
+            <span class="issue-pill">Nature Medicine 2024</span>
+            <span class="issue-pill">Мікропластик мозок</span>
+            <span class="issue-pill">Гліфосат CDC 87%</span>
+            <span class="issue-pill">BPA фталати</span>
+            <span class="issue-pill">3M / DuPont / Bayer</span>
+          </div>
+        </div>
+        <div class="issue-arrow">→</div>
+      </a>
+
+      <!-- ISSUE 04 -->
+      <a class="issue-row fade-up" href="chem_povitria.html">
+        <div class="issue-num-big">04</div>
+        <div class="issue-body">
+          <div class="issue-meta">
+            <span class="issue-cat">Якість повітря</span>
+            <span class="issue-dot"></span>
+            <span class="issue-date">2024</span>
+          </div>
+          <div class="issue-title">ЧИМ МИ ДИХАЄМО</div>
+          <div class="issue-deck">Освіжувачі повітря (бензол, формальдегід), туалетні блоки (1,4-ДХБ — IARC Гр.2B), парафінові свічки (≈пасивне куріння), побутова хімія і новий ремонт. Ваш дім у 10 разів токсичніший за вулицю — дані EPA.</div>
+          <div class="issue-pills">
+            <span class="issue-pill">EPA ×10 ЛОС</span>
+            <span class="issue-pill">Бензол IARC Гр.1</span>
+            <span class="issue-pill">1,4-ДХБ ECHA заборона</span>
+            <span class="issue-pill">Парафін vs бджолиний віск</span>
+            <span class="issue-pill">«Fragrance» таємниця</span>
+            <span class="issue-pill">P&G / SC Johnson / Reckitt</span>
+          </div>
+        </div>
+        <div class="issue-arrow">→</div>
+      </a>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           ШАБЛОН ДЛЯ НОВИХ МАТЕРІАЛІВ — просто скопіюй цей блок
+           і заміни дані: номер, категорію, назву, анотацію, теги, посилання
+      ════════════════════════════════════════════════════════════════
+      <a class="issue-row fade-up" href="НАЗВА_ФАЙЛУ.html">
+        <div class="issue-num-big">03</div>
+        <div class="issue-body">
+          <div class="issue-meta">
+            <span class="issue-cat">КАТЕГОРІЯ</span>
+            <span class="issue-dot"></span>
+            <span class="issue-date">2024</span>
+          </div>
+          <div class="issue-title">НАЗВА МАТЕРІАЛУ</div>
+          <div class="issue-deck">Короткий анонс матеріалу — 2-3 речення про що він і чому важливо прочитати.</div>
+          <div class="issue-pills">
+            <span class="issue-pill">Тег 1</span>
+            <span class="issue-pill">Тег 2</span>
+            <span class="issue-pill">Тег 3</span>
+          </div>
+        </div>
+        <div class="issue-arrow">→</div>
+      </a>
+      ─────────────────────────────────────────────────────────────── -->
+
+    </div>
+  </section>
+
+  <!-- ─── COMING SOON ─── -->
+  <section class="coming-section" id="coming">
+    <div class="section-header">
+      <span class="section-title">У розробці</span>
+      <span class="section-count">Підписуйтесь щоб не пропустити</span>
+    </div>
+
+    <div class="coming-grid">
+      <div class="coming-card">
+        <div class="coming-icon">🍜</div>
+        <div class="coming-title">МІВІНА І РАМЕН</div>
+        <div class="coming-desc">TBHQ, надсіль, акриламід і чому Гарвард виявив +68% ризику метаболічного синдрому при регулярному вживанні.</div>
+      </div>
+      <div class="coming-card">
+        <div class="coming-icon">💊</div>
+        <div class="coming-title">ФАРМАЦЕВТИЧНА ПРАВДА</div>
+        <div class="coming-desc">Клінічні випробування, приховані результати і як регулятори стали партнерами а не контролерами індустрії.</div>
+      </div>
+      <div class="coming-card">
+        <div class="coming-icon">🌊</div>
+        <div class="coming-title">ПЛАСТИК В КРОВІ</div>
+        <div class="coming-desc">Мікропластик знаходять уже в плаценті і серці. Що ми знаємо — і що замовчується.</div>
+      </div>
+      <div class="coming-card">
+        <div class="coming-icon">💧</div>
+        <div class="coming-title">ЩО В КРАННІЙ ВОДІ</div>
+        <div class="coming-desc">Хлор, фторид, важкі метали і фармацевтичні залишки. Стан водопостачання і реальний ризик.</div>
+      </div>
+      <div class="coming-card">
+        <div class="coming-icon">🌾</div>
+        <div class="coming-title">ГЛІФОСАТ СКРІЗЬ</div>
+        <div class="coming-desc">Найпоширеніший гербіцид у світі знаходять у хлібі, вівсянці і сечі дітей. Monsanto / Bayer проти науки.</div>
+      </div>
+      <div class="coming-card">
+        <div class="coming-icon">🧠</div>
+        <div class="coming-title">СОЦІАЛЬНІ МЕРЕЖІ — ЗБРОЯ</div>
+        <div class="coming-desc">Внутрішні документи Facebook знають про депресію підлітків — і вибирають ріст. Алгоритми розроблені як казино.</div>
+      </div>
+      <div class="coming-card">
+        <div class="coming-icon">+</div>
+        <div class="coming-title" style="color:var(--faint);">ВАША ТЕМА</div>
+        <div class="coming-desc">Є тема яку варто розкрити? Пишіть — ми досліджуємо.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MANIFESTO ─── -->
+  <section class="manifesto" id="about">
+    <div class="manifesto-label">ПРО<br><span>ЦЕ</span><br>ВИ-<br>ДАН-<br>НЯ</div>
+    <div class="manifesto-text">
+      <p><strong>«ПРАВДА»</strong> — незалежний проєкт про факти, які існують, але не потрапляють у мейнстримні медіа. Не тому що вони секретні — а тому що вони незручні для рекламодавців і лобістів.</p>
+      <p>Кожен матеріал будується виключно на <strong>задокументованих джерелах</strong>: рецензованих наукових публікаціях, офіційних урядових звітах, розсекреченій внутрішній переписці корпорацій і парламентських розслідуваннях.</p>
+      <p>Ми не конспірологи. Ми не говоримо «всі вмруть». Ми говоримо: <strong>ось дані, ось джерела, ось хто заробляє на вашому незнанні</strong> — і ось що можна зробити прямо зараз.</p>
+      <p>Жодної реклами. Жодного корпоративного фінансування. Тільки факти які ніхто не виносить на упаковку.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ─── SUBSCRIBE BAR ─── -->
+<div class="subscribe-bar">
+  <div class="sub-text">Новий випуск?<br><span>Дізнайтесь першими</span></div>
+  <div class="sub-actions">
+    <button class="sub-btn sub-btn-primary" onclick="copyTG()">Поділитись у Telegram</button>
+    <button class="sub-btn sub-btn-outline" onclick="window.print()">Зберегти PDF</button>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">ПРАВДА</div>
+  <div class="footer-copy">Матеріали базуються на відкритих наукових і урядових джерелах · Не є медичною консультацією</div>
+</footer>
+
+<script>
+// Fade in on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), e.target.dataset.delay || 0);
+    }
+  });
+}, { threshold: 0.06 });
+
+document.querySelectorAll('.fade-up').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 80;
+  obs.observe(el);
+});
+
+// Update count dynamically
+const rows = document.querySelectorAll('.issue-row');
+const countEl = document.getElementById('issue-count');
+if (countEl) countEl.textContent = rows.length + ' ' + (rows.length === 1 ? 'матеріал опубліковано' : rows.length < 5 ? 'матеріали опубліковано' : 'матеріалів опубліковано');
+
+// Copy TG
+function copyTG() {
+  const text = `📰 ПРАВДА — незалежне видання про факти які ніхто не виносить на упаковку
+
+Вже опубліковано:
+
+🍽 Випуск 01: ЩО МИ КЛАДЕМО У РОТ
+Від смертельно небезпечного (копчене = канцероген 1 групи) до корисного. Чіпси, енергетики, хто за цим стоїть.
+
+📡 Випуск 02: НЕВИДИМИЙ СИГНАЛ
+Мобільне випромінювання. $30 млн досліджень знайшли рак — і були закриті урядом США без пояснень.
+
+Незабаром: фармацевтика, пластик в крові, гліфосат у хлібі, соцмережі як зброя.
+
+Без реклами. Без цензури. Тільки задокументовані факти. 👇`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ Скопійовано!';
+    setTimeout(() => btn.textContent = 'Поділитись у Telegram', 2500);
+  });
+}
+</script>
+</body>
+</html>
